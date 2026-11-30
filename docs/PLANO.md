@@ -48,7 +48,7 @@ Textos da imagem que **não** serão usados porque são dados não verificados: 
 | # | Tela | Conteúdo | Fase |
 |---|---|---|---|
 | T1 | Início | Saudação fixa "Olá!", busca, destaques com selo, "Novidades" (só itens verificados ou EXEMPLO marcado), acesso rápido a Explorar, Agenda, Salvos | 2 |
-| T2 | Explorar | Grade de categorias: ENEM, SISU e Prouni, UECE, Olimpíadas, Estágio, Cursos e Faculdades (uma ou duas categorias: depende de P6) | 2 |
+| T2 | Explorar | Grade de categorias: ENEM, SISU e Prouni, UECE, Olimpíadas, Estágio, **Cursos** e **Faculdades** (duas categorias separadas) | 2 |
 | T3 | Categoria (Central de Conhecimentos) | Guias ("o que é", "como funciona", "passo a passo") e oportunidades da categoria | 2 |
 | T4 | Detalhe do item | Título, resumo, corpo em Markdown, selo de verificação, fonte oficial (abre navegador), datas, botão Salvar (Fase 2) e Adicionar à Agenda (só a partir da Fase 3; botão sem função não aparece) | 2 |
 | T5 | Busca | Campo, resultados, filtros por categoria, público e situação | 2 |
@@ -90,7 +90,7 @@ Cada item é um `.md` com cabeçalho YAML (front matter) e corpo em Markdown. O 
 | `resumo` | sim | texto | até 200 caracteres |
 | `publico` | sim | lista: `fundamental`, `medio`, `jovem_adulto` | |
 | `interesses` | não | lista | olimpiadas, estagios, enem, faculdades, tecnologia, ciencias, arte_cultura |
-| `fonte_url` | sim, exceto estágio | URL `https` | página oficial; em estágio é opcional (ver 2.5) |
+| `fonte_url` | sim, exceto estágio | URL `https` | página oficial; em estágio é opcional (ver 2.4) |
 | `fonte_nome` | sim, exceto estágio | texto | ex.: "Página oficial do órgão" |
 | `origem_referencia` | sim, exceto EXEMPLO | texto | **rastreabilidade:** de onde o curador tirou a informação (ex.: "edital nº … publicado em …", "contato com o RH da empresa em …") |
 | `verificado_em` | sim, exceto EXEMPLO | data `AAAA-MM-DD` | **rastreabilidade:** data da última verificação |
@@ -115,7 +115,7 @@ Exibição de datas: formato brasileiro, sempre com a hora quando ela existir, n
 
 O importador falha (erro, não aviso) se: faltar campo obrigatório, `fonte_url` não for https, data inválida, prazo sem fuso, `id` repetido, item não EXEMPLO sem `origem_referencia`, `verificado_em` ou `responsavel_cadastro`.
 
-### 2.5 Dados reais: quem escreve e de onde vêm
+### 2.4 Dados reais: quem escreve e de onde vêm
 
 - **O assistente não escreve nem pesquisa dado real.** Nenhuma vaga, prazo, data, link ou regra sai do assistente. Ele cria só itens com `exemplo: true`, com texto visivelmente fictício e `fonte_url` em domínio reservado de exemplo (`https://example.org/...`).
 - **Locais de estágio são cadastrados pelo curador.** Não existe fonte oficial automática para estágio. Por isso, em estágio, `fonte_url` é opcional (link da empresa ou do agente de integração, se houver) e os três campos de rastreabilidade (`origem_referencia`, `verificado_em`, `responsavel_cadastro`) são obrigatórios.
@@ -123,7 +123,7 @@ O importador falha (erro, não aviso) se: faltar campo obrigatório, `fonte_url`
 - A regra continua: **item EXEMPLO ou com verificação vencida nunca aparece como aberto**, em nenhuma categoria.
 - O arquivo-modelo do curador e o guia de preenchimento entram na Fase 1, junto com o importador que os valida.
 
-### 2.4 Dados locais (só no aparelho)
+### 2.5 Dados locais (só no aparelho)
 
 - `interesses` (Fase 2): lista de ids. Sem nome, sem idade, sem outro dado pessoal.
 - `salvos` (Fase 2): lista de `id` de itens.
@@ -136,59 +136,61 @@ Nada disso sai do aparelho até a Fase 4.
 
 ## 3. Tokens visuais
 
-**Todos os valores marcados ESTIMADO** foram tirados das imagens a olho e valem até chegarem os arquivos-fonte do design (seção 9). Valores marcados DECIDIDO vêm de decisão sua e não mudam com os arquivos-fonte.
+Status de cada valor:
+- **EXTRAÍDO DA IMAGEM:** medido nos pixels das imagens de referência (`docs/referencia/`), pela mediana de uma área sem texto ou, em texto, pela mediana dos pixels mais escuros do traço.
+- **AJUSTADO (Dn):** a cor da imagem reprova no contraste; o valor é a troca registrada em 3.3.1.
+- **PROPOSTO:** não existe nas imagens (erro, sucesso, selo EXEMPLO).
+- **DECIDIDO:** decisão do responsável. Se chegar o Figma ou o Canva, os valores EXTRAÍDOS são trocados pelos reais e passam a DECIDIDO.
+- **ESTIMADO:** avaliado a olho (só medidas).
 
 ### 3.1 Cores
 
-| Token | Valor | Status | Uso |
-|---|---|---|---|
-| `marinho` | `#1B2A5E` | ESTIMADO | títulos, texto principal, ícones, **rótulo de todo botão laranja** (DECIDIDO), contorno do botão laranja (DECIDIDO) |
-| `laranja` | `#F58A2B` | ESTIMADO | fundo de botão de ação, indicador da aba ativa |
-| `laranjaEscuro` | `#A84A0A` | ESTIMADO | texto e ícone laranja sobre fundo claro (não aparece nas imagens; criado para contraste) |
-| `creme` | `#FBF6EE` | ESTIMADO | fundo das telas |
-| `branco` | `#FFFFFF` | — | cartões, campos |
-| `azulClaro` | `#DCE8FB` | ESTIMADO | cartão em destaque, fundo de chip |
-| `azulDecor` | `#A9C4F0` | ESTIMADO | manchas decorativas (sem texto por cima) |
-| `azulLink` | `#2457C5` | ESTIMADO | links ("Ver todas", "Ver mais") |
-| `cinzaTexto` | `#525A72` | ESTIMADO | texto secundário e placeholder |
-| `borda` | `#7A8096` | ESTIMADO | contorno de campo e botão secundário (escurecido em relação às imagens) |
-| `bordaSuave` | `#E4DED3` | ESTIMADO | divisória decorativa (nunca única indicação de limite) |
-| `erro` | `#B3261E` | ESTIMADO | mensagens de erro |
-| `sucesso` | `#1E6B3A` | ESTIMADO | confirmação |
-| `exemploFundo` / `exemploTexto` | `#FFF1C2` / `#6B4A00` | ESTIMADO | selo EXEMPLO |
+| Token | Valor | Status | De onde | Uso |
+|---|---|---|---|---|
+| `marinho` | `#051744` | EXTRAÍDO DA IMAGEM | traço do título "Mapuja" (login) | títulos, texto principal, ícones, rótulo de todo botão laranja (DECIDIDO), contorno do botão laranja (DECIDIDO) |
+| `laranja` | `#F58421` | EXTRAÍDO DA IMAGEM | fundo do botão "Entrar" (o "Continuar" mede `#F98B2A`) | fundo de botão de ação, indicador da aba ativa |
+| `creme` | `#FBF5F3` | EXTRAÍDO DA IMAGEM | fundo das telas; campos e cartões das imagens medem a mesma cor (`#FBF5F3` a `#FBF6F4`) | fundo das telas, campos e cartões |
+| `azulClaro` | `#D6E7F6` | EXTRAÍDO DA IMAGEM | cartão "Olimpíada Brasileira…" (tela inicial) | cartão em destaque, fundo de chip |
+| `azulDecor` | `#82AAEE` | EXTRAÍDO DA IMAGEM | mancha do canto superior (login) | só decoração, sem texto por cima |
+| `azulLink` | `#1156CB` | EXTRAÍDO DA IMAGEM | link "Cadastre-se" | links ("Ver todas", "Ver mais") |
+| `cinzaTexto` | `#5A6589` | EXTRAÍDO DA IMAGEM | subtítulo "Conta pra gente sobre você…" | texto secundário **e placeholder** (D6) |
+| `laranjaClaro` | `#FDECDC` | EXTRAÍDO DA IMAGEM | fundo do botão "Ver detalhes" (mapa) | fundo de botão secundário |
+| `laranjaEscuro` | `#A84A0A` | AJUSTADO (D4) | — | texto e ícone laranja sobre fundo claro |
+| `borda` | `#7A8096` | AJUSTADO (D2) | a imagem mede `#EBE9EB` | contorno de campo, cartão e botão secundário |
+| `branco` | `#FFFFFF` | PROPOSTO | — | cartão elevado, quando precisar destacar do creme |
+| `erro` | `#B3261E` | PROPOSTO | — | mensagens de erro |
+| `sucesso` | `#1E6B3A` | PROPOSTO | — | confirmação |
+| `exemploFundo` / `exemploTexto` | `#FFF1C2` / `#6B4A00` | PROPOSTO | — | selo EXEMPLO |
 
-Regra DECIDIDA: **texto sobre laranja é sempre marinho, nunca branco.** O botão laranja tem **contorno marinho de 1 dp**.
+Cores do mascote (EXTRAÍDO DA IMAGEM, por agrupamento de cores do desenho): corpo `#2B4382`, aro dos olhos `#1A2E62`, pupila `#0A1A4C`, rosto `#FBE4D3`, branco `#FFFFFF`. O laranja do mascote (medido `#F6892A`) foi unificado com o token `laranja` `#F58421`.
 
-### 3.2 Tabela de contraste (WCAG 2.x, calculada com a fórmula de luminância relativa)
+Regras DECIDIDAS: **texto sobre laranja é sempre marinho, nunca branco.** O botão laranja tem **contorno marinho de 1 dp**.
+
+### 3.2 Tabela de contraste (WCAG 2.x, sobre as cores extraídas)
 
 | Frente | Fundo | Razão | Mínimo | Resultado |
 |---|---|---|---|---|
-| marinho | creme | 12,68 | 4,5 | passa |
-| marinho | branco | 13,64 | 4,5 | passa |
-| marinho | laranja (rótulo do botão) | 5,56 | 4,5 | passa |
-| **branco** | **laranja** (como na imagem) | **2,46** | 4,5 | **reprova: proibido** |
-| laranjaEscuro | creme | 5,35 | 4,5 | passa |
+| marinho `#051744` | creme | 16,05 | 4,5 | passa |
+| marinho | azulClaro | 13,71 | 4,5 | passa |
+| marinho (rótulo do botão) | laranja | 6,77 | 4,5 | passa |
+| **branco** (como na imagem) | **laranja** | **2,56** | 4,5 | **reprova: proibido (D1)** |
+| laranja da imagem em texto `#F48746` | creme | 2,32 | 4,5 | reprova (D4) |
+| laranjaEscuro | creme | 5,33 | 4,5 | passa |
 | laranjaEscuro | branco | 5,76 | 4,5 | passa |
-| azulLink | creme | 6,02 | 4,5 | passa |
-| azulLink | branco | 6,47 | 4,5 | passa |
-| azulLink | azulClaro | 5,23 | 4,5 | passa |
-| marinho | azulClaro | 11,03 | 4,5 | passa |
-| cinzaTexto | creme | 6,37 | 4,5 | passa |
-| cinzaTexto | branco | 6,85 | 4,5 | passa |
-| erro | creme | 6,08 | 4,5 | passa |
-| sucesso | creme | 6,06 | 4,5 | passa |
+| laranjaEscuro | laranjaClaro | 4,99 | 4,5 | passa |
+| azulLink | creme | 6,05 | 4,5 | passa |
+| azulLink | azulClaro | 5,17 | 4,5 | passa |
+| cinzaTexto | creme | 5,32 | 4,5 | passa |
+| placeholder da imagem `#979BB0` | creme | 2,55 | 4,5 | reprova (D6) |
+| erro | creme | 6,06 | 4,5 | passa |
+| sucesso | creme | 6,04 | 4,5 | passa |
 | exemploTexto | exemploFundo | 7,15 | 4,5 | passa |
-| borda (contorno de campo) | branco | 3,92 | 3 | passa |
-| borda (contorno de campo) | creme | 3,64 | 3 | passa |
-| bordaSuave (como na imagem) | branco | 1,34 | 3 | reprova: só decorativa |
-| laranja (botão, sem contorno) | creme | 2,28 | 3 | reprova como limite |
-| azulDecor | creme | 1,65 | — | decorativo, sem texto |
-
-| marinho (contorno do botão laranja) | creme | 12,68 | 3 | passa (DECIDIDO, resolve a linha acima) |
-
-Todas as razões desta tabela foram calculadas sobre valores ESTIMADOS e serão recalculadas quando chegarem os arquivos-fonte.
-
-Na Fase 1 esta tabela vira teste automático: o teste lê os tokens, recalcula cada par e falha se algum par de uso real ficar abaixo do mínimo.
+| borda da imagem `#EBE9EB` | creme | 1,12 | 3 | reprova (D2) |
+| borda | creme | 3,63 | 3 | passa |
+| borda | branco | 3,92 | 3 | passa |
+| laranja (botão, sem contorno) | creme | 2,37 | 3 | reprova como limite (D3) |
+| marinho (contorno do botão laranja) | creme | 16,05 | 3 | passa |
+| azulDecor | creme | 2,18 | — | decorativo, sem texto |
 
 ### 3.3 Medidas
 
@@ -204,29 +206,42 @@ Na Fase 1 esta tabela vira teste automático: o teste lê os tokens, recalcula c
 | Contorno do botão laranja | 1 dp marinho | DECIDIDO |
 | Sombra | leve (elevation 1 a 2), nunca única indicação de limite | ESTIMADO |
 
+As medidas continuam ESTIMADAS: as imagens não têm escala conhecida em dp. Elas serão conferidas no aparelho na Fase 1.
+
 ### 3.3.1 Desvios do design da equipe
 
-Mudanças em relação às imagens de referência, feitas para cumprir o contraste mínimo (WCAG 2.x: 4,5:1 para texto, 3:1 para texto grande, ícones e limites de componentes). Cores das imagens são ESTIMADAS; as razões serão recalculadas com os arquivos-fonte.
+Mudanças em relação às imagens de referência, feitas para cumprir o contraste mínimo (WCAG 2.x: 4,5:1 para texto, 3:1 para texto grande, ícones e limites de componentes). As cores "antes" são EXTRAÍDAS DA IMAGEM.
 
 | # | Onde nas imagens | Como estava | Razão antes | Como fica | Razão depois | Mínimo |
 |---|---|---|---|---|---|---|
-| D1 | Botões "Entrar", "Continuar", "Finalizar cadastro", "Salvar vaga", "Sair da conta" | texto branco `#FFFFFF` sobre laranja `#F58A2B` | 2,46:1 | texto marinho `#1B2A5E` sobre o mesmo laranja | 5,56:1 | 4,5:1 |
-| D2 | Contorno dos campos (nome, e-mail, senha, busca, seletores) | borda clara `#E4DED3` sobre branco (campo) e creme (fundo) | 1,34:1 (branco) e 1,24:1 (creme) | borda `#7A8096` | 3,92:1 (branco) e 3,64:1 (creme) | 3:1 |
-| D3 | Limite do botão laranja contra o fundo | laranja `#F58A2B` sem contorno sobre creme `#FBF6EE` | 2,28:1 | contorno marinho de 1 dp `#1B2A5E` | 12,68:1 | 3:1 |
-| D4 | Texto e ícone laranja sobre claro (aba ativa "Início", "Ver detalhes") | laranja `#F58A2B` sobre branco | 2,46:1 | laranja escuro `#A84A0A` | 5,76:1 (branco) e 5,35:1 (creme) | 4,5:1 |
+| D1 | Botões "Entrar", "Continuar", "Finalizar cadastro", "Salvar vaga", "Sair da conta" | texto branco `#FFFFFF` sobre laranja `#F58421` | 2,56:1 | texto marinho `#051744` sobre o mesmo laranja | 6,77:1 | 4,5:1 |
+| D2 | Contorno dos campos e cartões (nome, e-mail, senha, busca, seletores, interesses) | borda `#EBE9EB` sobre creme `#FBF5F3` | 1,12:1 | borda `#7A8096` | 3,63:1 | 3:1 |
+| D3 | Limite do botão laranja contra o fundo | laranja `#F58421` sem contorno sobre creme | 2,37:1 | contorno marinho de 1 dp `#051744` | 16,05:1 | 3:1 |
+| D4 | Texto e ícone laranja sobre claro (aba ativa "Início", "Ver detalhes") | laranja `#F48746` sobre creme | 2,32:1 | laranja escuro `#A84A0A` | 5,33:1 (creme), 4,99:1 (laranjaClaro) | 4,5:1 |
 | D5 | Textos com erro de digitação | "conectdo", "Quais sao seus interesses?" | — | "conectado", "Quais são seus interesses?" | — | — |
+| D6 | Placeholder dos campos ("Nome de usuário ou Email", "Senha") | cinza claro `#979BB0` sobre creme | 2,55:1 | cinza do subtítulo `#5A6589` (também extraído da imagem) | 5,32:1 | 4,5:1 |
 
 Como as razões foram calculadas: luminância relativa de cada cor (fórmula da WCAG 2.x) e razão (L1 + 0,05) / (L2 + 0,05), onde L1 é a mais clara. Na Fase 1 o mesmo cálculo vira teste automático.
 
 ### 3.4 Tipografia
 
-- Fonte do sistema (Roboto no Android) até eu confirmar direitos da fonte das imagens.
+- **Fonte do sistema** (Roboto no Android). Nenhum arquivo de fonte no repositório.
+- Motivo: a fonte das imagens **não foi identificada com segurança**. A mais parecida é a **Outfit** (Google Fonts, licença SIL Open Font License 1.1, que permite embutir em app): mesmo "a" de um andar, "M" de hastes retas e "j" com cauda curva. Mas o traço das imagens tem pontas arredondadas que a Outfit não tem, e nenhuma das 30 fontes comparadas por sobreposição (Outfit, Golos Text, Fredoka, Figtree, League Spartan, Poppins, Inter e outras) encaixou bem o bastante. Confiança: **baixa a média**. As imagens parecem geradas por ferramenta de imagem, e nesse caso pode não existir uma fonte real por trás do texto.
+- Se você quiser adotar a Outfit mesmo assim (P10), ela entra na Fase 1 com o arquivo `OFL.txt` ao lado, em `design/fontes/outfit/`.
 - Escala: título 28, subtítulo 20, corpo 16, legenda 14 (mínimo). Peso 700 para títulos.
 - `allowFontScaling` ligado em todo texto. Nenhuma altura fixa em contêiner com texto; teste manual a 150% e 200%.
 
-### 3.5 Mascote
+### 3.5 Mascote e logo
 
-Componente `<Mascote />` com espaço reservado (caixa vazia com dimensões), `accessibilityElementsHidden` e `importantForAccessibility="no-hide-descendants"`. Nenhuma imagem incluída.
+- **Uso autorizado pelo professor Ericson, responsável pelo projeto, em 30/11/2026** (logo e mascote, criação da equipe).
+- **Mascote: PROVISÓRIO: vetorizado da imagem**, até sua aprovação. Arquivos em `design/mascote/`: `mascote.svg` e `mascote@1x.png` (160 px), `@2x` (320 px), `@3x` (480 px), transparentes.
+  - Origem: mascote da tela de login (`docs/referencia/telas-login-cadastro.png`), vetorizado com vtracer (licença MIT/Apache-2.0, usado só como ferramenta, não entra no app). As cores foram reduzidas à paleta da seção 3.1 antes do traçado; olhos, pupilas e brilhos foram ajustados a círculos medidos nos próprios pixels (centro e raio), sem redesenho.
+  - SVG sem fundo, 8 caminhos e 8 círculos, cerca de 12 KB, `viewBox` recortado ao desenho, `aria-hidden="true"`.
+  - Comparação lado a lado: `docs/comparacao-mascote-logo.png`.
+- **Logo:** não foi vetorizado como um todo. Ele é o mascote mais a palavra "Mapuja", e letras não são vetorizadas. No app, o logo será o componente `<Mascote />` mais o texto "Mapuja" em marinho, na fonte escolhida (hoje a do sistema).
+- No app, `<Mascote />` continua oculto para leitor de tela (`accessibilityElementsHidden`, `importantForAccessibility="no-hide-descendants"`).
+- Imagens de referência guardadas em `docs/referencia/` (só documentação; não entram no app).
+
 
 ---
 
@@ -268,7 +283,8 @@ Scripts na raiz (npm workspaces): `setup`, `content`, `mobile`, `test`. `api` s�
 | Item EXEMPLO lido como real | engano | selo forte em lista e detalhe, datas fictícias marcadas |
 | LGPD art. 14 (dados de menores) | problema jurídico | nenhum dado pessoal antes da Fase 4 e da revisão jurídica |
 | Cores estimadas | visual diferente do original, contraste muda | tokens em um único arquivo + teste de contraste; recalcular com os arquivos-fonte (seção 9) |
-| Fonte e mascote sem direito confirmado | uso indevido | fonte do sistema e espaço reservado |
+| Fonte sem identificação segura | licença errada | fonte do sistema até decisão (P10) |
+| Mascote vetorizado diferente do original | marca descaracterizada | PROVISÓRIO até aprovação; comparação em `docs/comparacao-mascote-logo.png` |
 | Nome "Mapuja" ocupado ou registrado | troca tardia | nada fixado no identificador de pacote |
 | Versão do Expo Go no celular diferente do SDK | app não abre | fixar SDK que o Expo Go atual da Play Store aceita; README diz como conferir |
 | Windows/PowerShell (CRLF, caminhos) | importador quebra | `.gitattributes`, normalização de fim de linha, scripts só da raiz, `path.join` |
@@ -290,13 +306,15 @@ Scripts na raiz (npm workspaces): `setup`, `content`, `mobile`, `test`. `api` s�
 | P5 | Saudação da Início | "Olá!" fixo |
 | P7 | Fuso | America/Fortaleza; prazos guardados com fuso explícito e exibidos no formato brasileiro (seção 2.2) |
 | P8 | O que são "arquivos-fonte" | Os originais do design da equipe (seção 9) |
+| P6 | Cursos e Faculdades | Duas categorias separadas |
+| P9 | Arquivos de design e autorização | Uso do logo e do mascote autorizado pelo professor Ericson, responsável pelo projeto, em 30/11/2026. Sem os originais, cores extraídas das imagens e mascote vetorizado (seção 3) |
 
 ### 7.2 Abertas
 
 | # | Pergunta | Recomendação |
 |---|---|---|
-| P6 | Cursos e Faculdades: duas categorias separadas, ou uma só com filtro por tipo (curso / instituição)? A resposta da revisão veio sem a escolha preenchida | Uma categoria com filtro por tipo: menos itens na grade do Explorar e um só caminho para quem ainda não sabe se procura curso ou instituição |
-| P9 | Quem envia os arquivos-fonte do design (seção 9) e se a equipe autoriza o uso da fonte, do logo e do mascote no app | Pedir à equipe os itens 1 a 4 da seção 9 com uma autorização escrita de uso |
+| P10 | Fonte: ficar com a do sistema ou adotar a Outfit (OFL 1.1), que é parecida mas não idêntica (seção 3.4)? | Fonte do sistema na Fase 1; decidir a Outfit depois de ver o app no celular |
+| P11 | Aprovar o mascote vetorizado (`docs/comparacao-mascote-logo.png`)? | Aprovar como PROVISÓRIO, com as diferenças listadas na seção 9 |
 
 ---
 
@@ -306,22 +324,32 @@ Scripts na raiz (npm workspaces): `setup`, `content`, `mobile`, `test`. `api` s�
 2. Neste arquivo, confira a seção 1.1 (o que entra e o que sai das imagens).
 3. Confira a seção 2.3 (regra de "vencido nunca aberto").
 4. Confira a tabela de contraste (3.2) e os desvios do design (3.3.1).
-5. Responda as perguntas abertas (7.2) e libere (ou não) a Fase 1.
+5. Abra `docs/comparacao-mascote-logo.png` e leia a seção 9.1 (o que ficou fiel e o que não ficou).
+6. Responda as perguntas abertas (7.2) e libere (ou não) a Fase 1.
 
 ---
 
 ## 9. Arquivos-fonte do design
 
-"Arquivos-fonte" aqui são **os originais do design da equipe**, não o conteúdo do curador. O conteúdo (vagas, prazos, guias) tem um caminho próprio: arquivo-modelo e guia do curador, criados na Fase 1 (seção 2.5).
+"Arquivos-fonte" são os originais do design da equipe, não o conteúdo do curador (o conteúdo tem arquivo-modelo e guia próprios, na Fase 1, seção 2.4). A equipe pode não ter os originais; por isso o projeto segue com as imagens de `docs/referencia/`.
 
-Até estes arquivos chegarem, o app segue com os valores ESTIMADOS das seções 3.1 a 3.4.
+| # | Arquivo | Situação |
+|---|---|---|
+| 1 | Projeto do design (Figma ou Canva) com cores e medidas | **Não recebido.** Cores EXTRAÍDAS DA IMAGEM; medidas ESTIMADAS (seção 3). Se chegar, troca pelos valores reais (DECIDIDO) e recálculo do contraste |
+| 2 | Logo | **Não vetorizado como um todo**: é mascote + texto. Texto em fonte, não em curvas (seção 3.5) |
+| 3 | Mascote | **PROVISÓRIO: vetorizado da imagem**, em `design/mascote/`, aguardando aprovação (P11) |
+| 4 | Fonte tipográfica | **Não identificada com segurança.** Fonte do sistema; candidata Outfit (P10) |
+| 5 | Autorização de uso de logo e mascote | **Resolvido:** uso autorizado pelo professor Ericson, responsável pelo projeto, em 30/11/2026. A fonte segue a licença de quem a criou |
 
-| # | Arquivo | Formato | O que fica bloqueado sem ele |
-|---|---|---|---|
-| 1 | Projeto do design (arquivo do Figma, link com permissão de leitura, ou exportação) com as cores, espaçamentos, raios e tamanhos de texto definidos pela equipe | link do Figma ou `.fig`; na falta, uma tabela com os códigos hexadecimais e as medidas em dp | Valores exatos de cor e medida. Com ele, a tabela de contraste e os desvios (3.3.1) são recalculados com números reais. Nada da Fase 1 para |
-| 2 | Logo "Mapuja" | `.svg` (vetor); se não houver, `.png` com fundo transparente em 1x, 2x e 3x | Logo real no app. Até lá, o nome aparece em texto marinho, sem a forma desenhada |
-| 3 | Mascote (coruja com capelo), nas poses usadas nas telas | `.svg`; se não houver, `.png` transparente em 1x, 2x e 3x | O mascote. Até lá, `<Mascote />` é só um espaço reservado vazio |
-| 4 | Fonte tipográfica usada nas imagens | `.ttf` ou `.otf` (pesos regular e negrito), **com a licença** que permite embutir em app | A fonte da marca. Até lá, fonte do sistema (Roboto no Android) |
-| 5 | Autorização de uso de 2, 3 e 4 pela equipe (e-mail ou documento curto) | texto | Inclusão de qualquer um dos itens 2 a 4 no repositório, mesmo que os arquivos já tenham chegado |
+### 9.1 Fidelidade do mascote vetorizado
 
-Os arquivos 2 a 4 entram no repositório só depois do item 5 (regra: nada de imagem ou fonte sem direito confirmado).
+Medida sobrepondo o SVG renderizado à imagem original (fonte: 238 × 156 px, ampliada 6 vezes):
+- Contorno geral (silhueta): 98% de sobreposição. Capelo e faíscas: 98%. Branco dos olhos: 84%.
+- Fiel: formato do capelo, orelhas, posição e tamanho dos olhos e pupilas, brilhos, bico, faíscas, cores.
+- Não fiel:
+  - O sombreado cinza dentro do branco dos olhos e o degradê suave do corpo viraram cor chapada.
+  - O aro escuro dos olhos é um círculo regular; no original ele é um pouco irregular e mais fino embaixo.
+  - A borla do capelo ficou mais "ondulada" que a do original.
+  - A base do rosto (pêssego) termina num degradê, porque no original ela se funde com o título "Mapuja" e não tem borda definida.
+  - O contorno esquerdo da cabeça tem pequenas ondulações que não existem no original.
+- Nenhuma deformação em olhos, contorno ou proporções acima de cerca de 1 px da imagem original; por isso o arquivo foi mantido como PROVISÓRIO em vez de descartado.

@@ -8,14 +8,18 @@ Fonte única de verdade. Atualizado ao fim de cada fase. Última atualização: 
 ## Pronto
 - `main` com só o `.gitattributes` (`* text=auto eol=lf`)
 - `docs/ESTADO.md` (este arquivo)
-- `docs/PLANO.md`: telas, modelo de conteúdo com rastreabilidade, tokens visuais (ESTIMADO/DECIDIDO), tabela de contraste, desvios do design da equipe, riscos, perguntas, arquivos-fonte do design
+- `docs/PLANO.md`: telas, modelo de conteúdo com rastreabilidade, cores EXTRAÍDAS DA IMAGEM com contraste recalculado, desvios do design (D1 a D6), mascote, tipografia, riscos, perguntas
+- `docs/referencia/`: as 2 imagens de referência
+- `design/mascote/`: mascote em SVG e PNG 1x/2x/3x, **PROVISÓRIO: vetorizado da imagem**
+- `docs/comparacao-mascote-logo.png`: original x recriado
 
 ## Validado em Android real
 - Nada. Não há código ainda.
 
 ## NÃO validado
-- Cores e medidas marcadas ESTIMADO: tiradas das imagens, aguardando os arquivos-fonte do design (PLANO, seção 9).
-- Razões de contraste: calculadas sobre valores estimados.
+- Cores: extraídas dos pixels das imagens, não dos originais da equipe. Medidas ainda ESTIMADAS.
+- Mascote vetorizado: aguardando sua aprovação (P11).
+- Fonte das imagens: não identificada com segurança; fonte do sistema (P10).
 - Versão do Expo SDK: definida na Fase 1 conforme o Expo Go da Play Store.
 
 ## Decisões fechadas (texto integral no prompt inicial e no PLANO)
@@ -27,14 +31,16 @@ Fonte única de verdade. Atualizado ao fim de cada fase. Última atualização: 
 6. 4 abas (Início, Explorar, Agenda, Perfil), busca no topo, Salvos em até 2 toques, sem menu lateral.
 7. Acessibilidade: 4,5:1 e 3:1 com teste automático, fonte 150%, TalkBack, 48 dp, sem rolagem horizontal.
 8. Sem mapa, push, API do governo ou área administrativa nas primeiras fases.
-9. Tema único. Texto sobre laranja sempre marinho; botão laranja com contorno marinho de 1 dp. Mascote só como espaço reservado. Fonte do sistema.
+9. Tema único. Texto sobre laranja sempre marinho; botão laranja com contorno marinho de 1 dp. Fonte do sistema até decisão.
+13. Cursos e Faculdades são duas categorias separadas.
+14. Uso do logo e do mascote autorizado pelo professor Ericson, responsável pelo projeto, em 30/11/2026.
 10. Fase 2 inclui "Meus interesses" (só no aparelho, sem dado pessoal) e Salvar funcionando localmente. Botão sem função não entra.
 11. Saudação "Olá!" fixa.
 12. Fuso America/Fortaleza; prazos com fuso explícito, exibidos no formato brasileiro.
 
 ## Perguntas abertas (detalhes em `docs/PLANO.md`, seção 7.2)
-- P6 Cursos e Faculdades: separados ou uma categoria com filtro por tipo
-- P9 Envio dos arquivos-fonte do design e autorização de uso
+- P10 Fonte: sistema ou Outfit (parecida, não idêntica)
+- P11 Aprovar o mascote vetorizado
 
 ## Fases
 0 plano (em revisão) · 1 base · 2 conteúdo · 3 planejamento local · 4 API e conta · 5 dados reais e mapa
