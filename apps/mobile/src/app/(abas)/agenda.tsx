@@ -9,7 +9,7 @@ export default function Agenda() {
       <Text accessibilityRole="header" style={texto.titulo}>
         Agenda
       </Text>
-      <EmConstrucao tela="A agenda e os objetivos" fase="Fase 3" />
+      <EmConstrucao tela="A agenda, os objetivos e os itens salvos" fase="Fase 3" />
     </Tela>
   );
 }

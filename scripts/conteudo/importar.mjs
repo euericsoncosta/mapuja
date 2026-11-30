@@ -20,6 +20,7 @@ const CAMPOS = [
   'id', 'tipo', 'categoria', 'titulo', 'resumo', 'publico', 'interesses', 'exemplo',
   'fonte_url', 'fonte_nome', 'origem_referencia', 'verificado_em', 'responsavel_cadastro',
   'validade_dias', 'data_a_confirmar', 'inscricao_inicio', 'inscricao_fim', 'local',
+  'etapas', 'requisitos', 'destaque',
 ];
 const DOMINIOS_EXEMPLO = ['example.org', 'example.com', 'example.net'];
 const RE_DATA = /^\d{4}-\d{2}-\d{2}$/;
@@ -130,6 +131,16 @@ export function validarItem(d, { arquivo, idArquivo, categorias }) {
     erro('inscricao_fim', 'é obrigatório em oportunidade ou evento verificado. Se a data oficial ainda não saiu, use "data_a_confirmar: true" (nunca invente data).');
   }
 
+  for (const c of ['etapas', 'requisitos']) {
+    if (d[c] === undefined || d[c] === null) continue;
+    if (!Array.isArray(d[c]) || d[c].length === 0) { erro(c, 'precisa ser uma lista com pelo menos 1 linha (ex.: - Primeiro passo).'); continue; }
+    d[c].forEach((linha, n) => {
+      if (typeof linha !== 'string' || linha.trim() === '') erro(c, `linha ${n + 1} está vazia ou não é texto.`);
+      else if (linha.length > 200) erro(c, `linha ${n + 1} tem ${linha.length} caracteres; o máximo é 200.`);
+    });
+  }
+  if (d.destaque !== undefined && typeof d.destaque !== 'boolean') erro('destaque', 'precisa ser true ou false.');
+
   if (d.local !== undefined && d.local !== null) {
     const l = d.local;
     const chaves = typeof l === 'object' && !Array.isArray(l) ? Object.keys(l) : [];
@@ -191,6 +202,7 @@ export function importar({ dirConteudo = PADRAO.dirConteudo, saida = PADRAO.said
       origem_referencia: d.origem_referencia ?? null, verificado_em: d.verificado_em ?? null,
       responsavel_cadastro: d.responsavel_cadastro ?? null, validade_dias: d.validade_dias,
       data_a_confirmar: d.data_a_confirmar === true,
+      etapas: d.etapas ?? [], requisitos: d.requisitos ?? [], destaque: d.destaque === true,
       inscricao_inicio: d.inscricao_inicio ?? null, inscricao_fim: d.inscricao_fim ?? null,
       local: d.local ?? null, corpo: partes.corpo,
     });

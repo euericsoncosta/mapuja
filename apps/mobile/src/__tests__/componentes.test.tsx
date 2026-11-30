@@ -67,9 +67,10 @@ describe('Mascote', () => {
 });
 
 describe('conteúdo empacotado', () => {
-  it('tem de 3 a 5 itens, todos EXEMPLO', async () => {
-    expect(conteudo.itens.length).toBeGreaterThanOrEqual(3);
-    expect(conteudo.itens.length).toBeLessThanOrEqual(5);
+  it('tem pelo menos 2 itens por categoria, todos EXEMPLO', async () => {
+    for (const c of conteudo.categorias) {
+      expect(conteudo.itens.filter((i) => i.categoria === c.id).length).toBeGreaterThanOrEqual(2);
+    }
     expect(conteudo.itens.every((i) => i.exemplo)).toBe(true);
   });
 });

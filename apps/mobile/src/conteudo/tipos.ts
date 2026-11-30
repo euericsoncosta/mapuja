@@ -23,6 +23,12 @@ export type ItemConteudo = {
   inscricao_inicio: string | null;
   inscricao_fim: string | null;
   local: { online: true } | { uf: string; municipio?: string } | null;
+  /** Passo a passo (opcional). */
+  etapas: string[];
+  /** Requisitos (opcional). */
+  requisitos: string[];
+  /** Aparece em "Destaques" na Início. */
+  destaque: boolean;
   corpo: string;
 };
 
