@@ -327,6 +327,8 @@ Scripts na raiz: `setup`, `content`, `mobile`, `mobile:tunel`, `test`, `typechec
 | P6 | Cursos e Faculdades | Duas categorias separadas |
 | P10 | Fonte | Fonte do sistema na Fase 1; Outfit candidata, decisão depois de ver no celular |
 | P11 | Mascote vetorizado | Aprovado como PROVISÓRIO; base com corte reto |
+| P13 | Regra "todo item é EXEMPLO" | Sim: no PR do primeiro item real vira "item real só com rastreabilidade completa e verificação dentro da validade" |
+| P14 | Datas dos EXEMPLO | Ficam no ano 2099 |
 | P12 | Selo "aguardando" | Confirmado: item real sem `verificado_em`, visível só em desenvolvimento e oculto em release. Criado o estado "Data a confirmar" (seção 2.3) |
 | D1–D6 | Desvios do design | Todos aprovados; cores medidas viram tokens oficiais; pares de contraste viram teste automático na Fase 1 |
 | P9 | Arquivos de design e autorização | Uso do logo e do mascote autorizado pelo professor Ericson, responsável pelo projeto, em 30/11/2026. Sem os originais, cores extraídas das imagens e mascote vetorizado (seção 3) |
@@ -335,8 +337,7 @@ Scripts na raiz: `setup`, `content`, `mobile`, `mobile:tunel`, `test`, `typechec
 
 | # | Pergunta | Recomendação |
 |---|---|---|
-| P13 | Hoje um teste exige que **todo** item seja EXEMPLO. Quando você trouxer o primeiro item real, troco essa regra por "item real só com rastreabilidade completa e verificação dentro da validade"? | Sim, no mesmo PR do primeiro item real |
-| P14 | Datas dos itens EXEMPLO estão no ano 2099, para ninguém confundir com data real. Pode ficar assim? | Sim |
+| — | Nenhuma | — |
 
 ---
 

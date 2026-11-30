@@ -3,7 +3,7 @@
 Fonte única de verdade. Atualizado ao fim de cada fase. Última atualização: 2026-11-30.
 
 ## Fase atual
-**Fase 2 (conteúdo) entregue no PR da branch `claude/fase-2-conteudo`, aguardando seu teste no Android e o merge.** A Fase 3 não começa antes disso.
+**Fase 2 (conteúdo) validada em Android real em 30/11/2026.** Fase 3 (planejamento local) liberada.
 
 ## Pronto
 - Fase 0 e Fase 1 (base) mescladas na `main`.
@@ -18,11 +18,11 @@ Fonte única de verdade. Atualizado ao fim de cada fase. Última atualização: 
 
 ## Validado em Android real
 - **Fase 1, em 30/11/2026**, pelo responsável, no Expo Go, seguindo `docs/TESTES-FASE-1.md`. Comandos de PowerShell do README funcionaram no Windows.
-- Fase 2: ainda não. Falta rodar `docs/TESTES-FASE-2.md`.
+- **Fase 2, em 30/11/2026**, pelo responsável, no Expo Go, seguindo `docs/TESTES-FASE-2.md` (commit testado `2184309`).
+- P12 vista no aparelho junto com a Fase 2 (selos "Data a confirmar" e "Aguardando verificação" em desenvolvimento).
 
 ## NÃO validado
-- Fase 2 inteira no aparelho, inclusive os ajustes da P12 (só testes automáticos).
-- Esconder "aguardando verificação" em release: coberto por teste automático; não há build de release ainda.
+- **Ocultar "aguardando verificação" em release: SEM validação em aparelho**, porque ainda não existe build de release (só teste automático).
 - Medidas (raios, espaçamentos, alturas): ainda ESTIMADAS.
 - Mascote: **provisório**. A origem das imagens de referência precisa ser confirmada com a equipe **antes de qualquer publicação em loja**.
 - Fonte: **ainda não definida**. Fonte do sistema; Outfit é candidata.
@@ -47,10 +47,12 @@ Fonte única de verdade. Atualizado ao fim de cada fase. Última atualização: 
 17. Fonte do sistema na Fase 1; nenhum arquivo de fonte no repositório.
 18. P12: "Aguardando verificação" só em desenvolvimento, oculto em release; "Data a confirmar" para item verificado sem data oficial, nunca aberto.
 19. Interesses e etapa só ordenam, nunca escondem conteúdo. Botão Salvar só na Fase 3.
+20. P13: no PR do primeiro item real, a regra de teste "todo item é EXEMPLO" vira "item real só com rastreabilidade completa e verificação dentro da validade".
+21. P14: datas dos itens EXEMPLO ficam no ano 2099.
+22. Tags: `fase-1-validada` no commit `08469c0`.
 
-## Perguntas abertas (detalhes em `docs/PLANO.md`, 7.2)
-- P13 Regra do teste "tudo EXEMPLO" quando entrar o primeiro item real
-- P14 Datas fictícias dos EXEMPLO no ano 2099
+## Perguntas abertas
+- Nenhuma.
 
 ## Fases
-0 plano (aprovada) · 1 base (validada em Android) · 2 conteúdo (entregue, em teste) · 3 planejamento local · 4 API e conta · 5 dados reais e mapa
+0 plano (aprovada) · 1 base (validada em Android) · 2 conteúdo (validada em Android) · 3 planejamento local · 4 API e conta · 5 dados reais e mapa
