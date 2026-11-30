@@ -9,6 +9,7 @@ Fonte única de verdade. Atualizado ao fim de cada fase. Última atualização: 
 - `docs/PLANO.md`: telas, modelo de conteúdo com rastreabilidade, tokens de cor oficiais (medidos nas imagens), desvios D1 a D6 aprovados, mascote, tipografia, riscos
 - `docs/referencia/`: as 2 imagens de referência
 - `design/mascote/`: mascote em SVG e PNG 1x/2x/3x, **provisório** (vetorizado da imagem), base com corte reto
+- `design/brasoes/`: brasões dos cursos (Enfermagem, Finanças, Informática, Segurança do Trabalho, Agronegócio) em SVG e PNG 1x/2x/3x, **propostos**, aguardando aprovação (PLANO 3.6)
 
 ## Validado em Android real
 - Nada. Não há código ainda.

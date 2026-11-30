@@ -241,6 +241,23 @@ Como as razões foram calculadas: luminância relativa de cada cor (fórmula da 
 - No app, `<Mascote />` continua oculto para leitor de tela (`accessibilityElementsHidden`, `importantForAccessibility="no-hide-descendants"`).
 - Imagens de referência guardadas em `docs/referencia/` (só documentação; não entram no app).
 
+### 3.6 Brasões dos cursos
+
+- **PROPOSTO em 30/11/2026, aguardando aprovação da equipe.** Desenho original (não vetorizado de imagem), feito para o Mapuja.
+- Arquivos em `design/brasoes/`: um SVG por curso e PNG 1x (160 px de largura), 2x e 3x, transparentes. Prévia: `docs/brasoes-cursos.png`.
+- Mesma estrutura nos cinco: escudo creme com contorno marinho, faixa superior na cor do curso com capelo e duas faíscas laranja (ligação com o mascote), símbolo do curso no centro.
+- **Sem texto no desenho.** O nome do curso aparece como texto no app (mesma regra do logo, seção 3.5). Como o mascote, o brasão é decorativo (`aria-hidden`) e nunca é o único portador de informação.
+
+| Curso | Arquivo | Cor do curso | Contraste com creme | Símbolo |
+|---|---|---|---|---|
+| Enfermagem | `enfermagem.svg` | `#0B6E5F` | 5,71 | lamparina (Florence Nightingale). Sem cruz vermelha: o emblema é protegido por lei |
+| Finanças | `financas.svg` | `#7A5600` | 6,16 | moedas empilhadas e seta de crescimento |
+| Informática | `informatica.svg` | `#1156CB` (`azulLink`) | 6,05 | monitor com `</>` |
+| Segurança do Trabalho | `seguranca-do-trabalho.svg` | `#B3261E` (`erro`) | 6,06 | capacete e visto |
+| Agronegócio | `agronegocio.svg` | `#3F6E14` | 5,64 | espiga de trigo e folhas |
+
+Todas as cores de curso passam 3:1 (gráfico) e 4,5:1 contra o creme. O dourado das moedas e do trigo (`#F2B632`) só aparece com contorno marinho (9,5:1).
+
 
 ---
 

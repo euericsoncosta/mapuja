@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="14 14 172 218" aria-hidden="true">
+<!-- Brasão do curso de Enfermagem (Mapuja). PROPOSTO: desenho original, sem texto; o nome do curso aparece como texto no app. Cor do curso: #0B6E5F. -->
+<defs><clipPath id="escudo-enfermagem"><path d="M20 20 H180 V118 C180 172 146 204 100 226 C54 204 20 172 20 118 Z"/></clipPath></defs>
+<path fill="#FBF5F3" d="M20 20 H180 V118 C180 172 146 204 100 226 C54 204 20 172 20 118 Z"/>
+<g clip-path="url(#escudo-enfermagem)"><rect x="0" y="0" width="200" height="70" fill="#0B6E5F"/></g>
+<path fill="none" stroke="#051744" stroke-width="5" d="M20 70 H180"/>
+<path fill="#F58421" d="M44 36 Q45.62 43.38 53 45 Q45.62 46.62 44 54 Q42.38 46.62 35 45 Q42.38 43.38 44 36 Z"/><path fill="#F58421" d="M156 36 Q157.62 43.38 165 45 Q157.62 46.62 156 54 Q154.38 46.62 147 45 Q154.38 43.38 156 36 Z"/>
+<path fill="#FBF5F3" stroke="#051744" stroke-width="3" stroke-linejoin="round" d="M82 44 V56 Q100 64 118 56 V44 Z"/><path fill="#FBF5F3" stroke="#051744" stroke-width="3" stroke-linejoin="round" d="M100 27 L131 40 L100 53 L69 40 Z"/><path fill="none" stroke="#F58421" stroke-width="3" stroke-linecap="round" d="M100 40 L125 45 V57"/><circle cx="125" cy="58" r="3.5" fill="#F58421"/>
+<path fill="none" stroke="#051744" stroke-width="6" stroke-linecap="round" d="M60 152 C38 152 38 128 64 137"/><path fill="#051744" d="M88 156 H112 L120 176 H80 Z"/><path fill="#0B6E5F" stroke="#051744" stroke-width="5" stroke-linejoin="round" d="M58 148 C58 132 90 128 110 136 L140 124 C146 122 148 128 144 131 L122 152 C112 166 58 166 58 148 Z"/><path fill="#FBF5F3" stroke="#051744" stroke-width="3" d="M86 133 h18 v6 h-18 Z"/><path fill="#F58421" stroke="#051744" stroke-width="3.5" stroke-linejoin="round" d="M143 119 C132 112 134 98 146 86 C147 98 158 103 152 115 C150 119 147 121 143 119 Z"/>
+<path fill="none" stroke="#051744" stroke-width="8" stroke-linejoin="round" d="M20 20 H180 V118 C180 172 146 204 100 226 C54 204 20 172 20 118 Z"/>
+</svg>
