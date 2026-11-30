@@ -67,6 +67,16 @@ Tarefas pequenas, para um aluno concluir em poucos dias. A ordem e o motivo de c
 - **Dificuldade:** iniciante.
 - **Antes:** T01.
 
+### T09. Rótulo da categoria: "SISU, Prouni e FIES" (decisão D10)
+- **Descrição:** trocar só o **nome visível** da categoria `sisu-prouni` em `content/categorias.yaml` para "SISU, Prouni e FIES". O identificador `sisu-prouni` **não muda**, para não quebrar itens salvos nem filtros. Conferir onde o nome aparece: grade de categorias do Explorar, nome da categoria nos cartões e título da tela de detalhe.
+- **Arquivos:** `content/categorias.yaml`; testes que citem o nome da categoria, se houver.
+- **Aceite:**
+  - o rótulo cabe nos chips e na grade do Explorar com **fonte a 150%** (conferido em Android real), sem texto cortado e **sem rolagem horizontal**;
+  - os testes de busca continuam passando (`npm run test`), e a busca por "fies" encontra itens da categoria pelo nome dela;
+  - o `id` continua `sisu-prouni`.
+- **Dificuldade:** iniciante.
+- **Antes:** T01.
+
 ---
 
 ## Bloco 1. Painel web do curador, Etapa P1: API e banco (PLANO B2)
@@ -228,7 +238,7 @@ Tarefas pequenas, para um aluno concluir em poucos dias. A ordem e o motivo de c
 
 ## Bloco 4. Rascunhos de conteúdo para verificação do curador (PLANO B3, depois da P2)
 
-Regras e texto integral: PLANO, B3.1. Antes do bloco: respostas às perguntas D10 (categoria do FIES) e D11 ("data a confirmar" em rascunho).
+Regras e texto integral: PLANO, B3.1. Decisões que valem para o bloco: **D10** (FIES entra em `sisu-prouni`, rótulo "SISU, Prouni e FIES") e **D11** (rascunho de evento: "aguardando verificação", sem data e sem o campo `data_a_confirmar`).
 
 ### T50. Marca com descrição e bloqueio de verificado com marca
 - **Descrição:** aceitar `[CONFIRMAR NA FONTE: o que conferir]` além da forma curta; o importador e a API **recusam** item com `verificado_em` preenchido que ainda tenha a marca.
@@ -241,12 +251,12 @@ Regras e texto integral: PLANO, B3.1. Antes do bloco: respostas às perguntas D1
 - **Aceite:** teste provando que o comentário nunca chega ao `gerado.json` nem às rotas públicas.
 - **Dificuldade:** intermediária. **Antes:** T50.
 
-### T52. Regra P13 e "data a confirmar" em rascunho
+### T52. Regra P13 e rascunho sem "data a confirmar" (D11)
 - **Descrição:**
   - trocar o teste "todo item é EXEMPLO" por "item real só com rastreabilidade completa e verificação dentro da validade" (P13);
-  - aplicar a resposta da D11 (aceitar ou não `data_a_confirmar: true` em item sem `verificado_em`).
-- **Aceite:** testes das duas regras; nenhum item aguardando aparece em release (teste existente continua passando).
-- **Dificuldade:** intermediária. **Antes:** T50; resposta da D11.
+  - D11: **não mudar** a regra P12. Escrever um teste que prove que o importador recusa `data_a_confirmar: true` em item sem `verificado_em`, e aceita evento "aguardando verificação" sem data e sem esse campo.
+- **Aceite:** testes das regras; nenhum item aguardando aparece em release (o teste existente continua passando).
+- **Dificuldade:** intermediária. **Antes:** T50.
 
 ### T53. Comando de pendências do curador
 - **Descrição:** `npm run content:pendencias` lista, por arquivo, os itens aguardando verificação e todas as marcas `[CONFIRMAR NA FONTE]` (com a descrição). Se a API já existir, o painel mostra a mesma lista.
@@ -266,17 +276,17 @@ Um PR por guia, cada um seguindo **todas** as regras do B3.1: sem `verificado_em
 | T55 | ENEM: o que é e como se inscrever |
 | T56 | SISU |
 | T57 | Prouni |
-| T58 | FIES (categoria conforme D10) |
+| T58 | FIES (categoria `sisu-prouni`, conforme D10) |
 | T59 | Vestibular da UECE |
 | T60 | Olimpíadas científicas (guia geral) |
 | T61 | Estágio para estudante de curso técnico |
 
 - **Aceite de cada uma:** importador aceita; o item aparece só em desenvolvimento, como "Aguardando verificação"; o comando da T53 lista as marcas; um colega revisou se sobrou algum dado escrito de memória sem marca.
-- **Dificuldade:** iniciante (redação), com revisão cuidadosa. **Antes:** T51, T52.
+- **Dificuldade:** iniciante (redação), com revisão cuidadosa. **Antes:** T51, T52; para a T56 a T58, também a T09.
 
-### T62. Eventos de inscrição só como estrutura
-- **Descrição:** eventos de inscrição do ENEM, SISU, Prouni e UECE em "data a confirmar", **sem nenhuma data**.
-- **Aceite:** importador aceita (conforme D11); nenhuma data no arquivo.
+### T62. Eventos de inscrição só como estrutura (D11)
+- **Descrição:** eventos de inscrição do ENEM, SISU, Prouni e UECE como **"aguardando verificação"**: sem `verificado_em`, **sem nenhuma data** e **sem o campo `data_a_confirmar`**. Quem define a data, ou marca "data a confirmar", é o curador, ao verificar.
+- **Aceite:** o importador aceita; nenhum dos campos `inscricao_inicio`, `inscricao_fim`, `data_a_confirmar` ou `verificado_em` no arquivo; o item só aparece em desenvolvimento.
 - **Dificuldade:** iniciante. **Antes:** T52.
 
 ### T63. Modelos de estágio, curso e faculdade
