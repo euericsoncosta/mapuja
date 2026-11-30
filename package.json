@@ -1,0 +1,21 @@
+{
+  "name": "mapuja-monorepo",
+  "private": true,
+  "workspaces": [
+    "apps/mobile"
+  ],
+  "engines": {
+    "node": "^22.13.0 || ^24.3.0 || >=26.0.0"
+  },
+  "scripts": {
+    "setup": "npm install && npm run content",
+    "content": "node scripts/conteudo/importar.mjs",
+    "mobile": "npm run content && npm run start -w apps/mobile",
+    "mobile:tunel": "npm run content && npm run start -w apps/mobile -- --tunnel",
+    "typecheck": "npm run content && npm run typecheck -w apps/mobile",
+    "test": "npm run content && node --test scripts/conteudo/importar.test.mjs && npm run test -w apps/mobile"
+  },
+  "devDependencies": {
+    "js-yaml": "^4.3.2"
+  }
+}

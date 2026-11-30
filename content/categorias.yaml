@@ -1,0 +1,16 @@
+# Categorias do Explorar (PLANO 1.3). A ordem aqui é a ordem na tela.
+categorias:
+  - id: enem
+    nome: ENEM
+  - id: sisu-prouni
+    nome: SISU e Prouni
+  - id: uece
+    nome: UECE
+  - id: olimpiadas
+    nome: Olimpíadas
+  - id: estagio
+    nome: Estágio
+  - id: cursos
+    nome: Cursos
+  - id: faculdades
+    nome: Faculdades

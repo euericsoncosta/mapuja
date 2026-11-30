@@ -93,7 +93,7 @@ Cada item é um `.md` com cabeçalho YAML (front matter) e corpo em Markdown. O 
 | `fonte_url` | sim, exceto estágio | URL `https` | página oficial; em estágio é opcional (ver 2.4) |
 | `fonte_nome` | sim, exceto estágio | texto | ex.: "Página oficial do órgão" |
 | `origem_referencia` | sim, exceto EXEMPLO | texto | **rastreabilidade:** de onde o curador tirou a informação (ex.: "edital nº … publicado em …", "contato com o RH da empresa em …") |
-| `verificado_em` | sim, exceto EXEMPLO | data `AAAA-MM-DD` | **rastreabilidade:** data da última verificação |
+| `verificado_em` | não | data `AAAA-MM-DD` | **rastreabilidade:** data da última verificação. Vazio em item real = "Aguardando verificação" |
 | `responsavel_cadastro` | sim, exceto EXEMPLO | texto | **rastreabilidade:** quem cadastrou e verificou (hoje: o curador) |
 | `validade_dias` | sim | inteiro > 0 | |
 | `exemplo` | sim | booleano | `true` em tudo que o curador não verificou |
@@ -107,13 +107,14 @@ Exibição de datas: formato brasileiro, sempre com a hora quando ela existir, n
 | Situação | Regra | Como aparece |
 |---|---|---|
 | EXEMPLO | `exemplo: true` | Selo "EXEMPLO, não use como informação real". Nunca "aberto". Datas ocultas ou marcadas como fictícias |
+| Aguardando verificação | item real (`exemplo: false`) sem `verificado_em` | Selo "Aguardando verificação". **Nunca aparece como aberto** |
 | Verificação vencida | hoje > `verificado_em` + `validade_dias` | Selo "Verificação vencida, confira na fonte". **Nunca aparece como aberto** |
 | Aberto | verificado, não vencido, hoje entre início e fim de inscrição | Selo "Inscrições abertas" |
 | Em breve | verificado, não vencido, hoje < início | "Inscrições a partir de …" |
 | Encerrado | verificado, não vencido, hoje > fim | "Inscrições encerradas" |
 | Guia | `tipo: guia`, verificado e não vencido | "Verificado em …" |
 
-O importador falha (erro, não aviso) se: faltar campo obrigatório, `fonte_url` não for https, data inválida, prazo sem fuso, `id` repetido, item não EXEMPLO sem `origem_referencia`, `verificado_em` ou `responsavel_cadastro`.
+O importador falha (erro, não aviso) se: faltar campo obrigatório, existir campo fora do modelo, `fonte_url` não for https, item EXEMPLO apontar para domínio que não seja de exemplo (`example.org/.com/.net`), data inválida, prazo sem fuso, `id` repetido ou diferente do nome do arquivo, `local` com endereço ou coordenada, item não EXEMPLO sem `origem_referencia` ou `responsavel_cadastro`. Com erro, nada é gerado.
 
 ### 2.4 Dados reais: quem escreve e de onde vêm
 
@@ -256,21 +257,23 @@ Como as razões foram calculadas: luminância relativa de cada cor (fórmula da 
 
 ---
 
-## 5. Pacote técnico previsto para a Fase 1
+## 5. Pacote técnico (instalado na Fase 1)
 
-Só listo; nada é instalado na Fase 0. Licenças a confirmar na hora da instalação.
+Expo SDK 58 (a estável em 30/11/2026). Versões exatas no `package-lock.json`.
 
-| Dependência | Para quê | Licença esperada |
+| Dependência | Para quê | Licença |
 |---|---|---|
-| expo (SDK compatível com o Expo Go da loja na data) | base do app | MIT |
-| expo-router | navegação por arquivos, abas | MIT |
-| react-native, react | base | MIT |
+| expo, expo-status-bar, expo-constants, expo-linking | base do app e dependências exigidas pelo Expo Router | MIT |
+| expo-router, react-native-screens, react-native-safe-area-context | navegação por arquivos, abas, áreas seguras | MIT |
+| react, react-native | base | MIT |
+| @expo/vector-icons | ícones das abas, selos e estados (já vem no Expo Go) | MIT |
 | typescript | tipos | Apache-2.0 |
-| js-yaml | ler cabeçalho YAML no importador | MIT |
-| jest + jest-expo, @testing-library/react-native | testes | MIT |
-| @react-native-async-storage/async-storage | dados locais: Salvos e Interesses (Fase 2), Agenda (Fase 3) | MIT |
+| js-yaml (raiz) | ler o cabeçalho YAML no importador | MIT |
+| jest, jest-expo, @react-native/jest-preset, @testing-library/react-native, test-renderer, @types/jest, @types/node | testes e tipos dos testes | MIT |
 
-Scripts na raiz (npm workspaces): `setup`, `content`, `mobile`, `test`. `api` só a partir da Fase 4.
+Testes do importador usam o executor nativo do Node (`node --test`), sem dependência extra. `@react-native-async-storage/async-storage` entra só na Fase 2 (Salvos e Interesses).
+
+Scripts na raiz: `setup`, `content`, `mobile`, `mobile:tunel`, `test`, `typecheck`. `api` só a partir da Fase 4.
 
 ---
 
@@ -315,7 +318,7 @@ Scripts na raiz (npm workspaces): `setup`, `content`, `mobile`, `test`. `api` s�
 
 | # | Pergunta | Recomendação |
 |---|---|---|
-| — | Nenhuma pergunta aberta na Fase 0 | — |
+| P12 | O selo "aguardando" pedido na Fase 1 foi entendido como "item real sem data de verificação" (seção 2.3). Está certo? | Sim: evita item real sem verificação aparecer sem selo, e ele nunca aparece como aberto |
 
 ---
 
