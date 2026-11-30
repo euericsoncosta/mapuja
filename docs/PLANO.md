@@ -243,21 +243,23 @@ Como as razões foram calculadas: luminância relativa de cada cor (fórmula da 
 
 ### 3.6 Brasões dos cursos
 
-- **PROPOSTO em 30/11/2026, aguardando aprovação da equipe.** Desenho original (não vetorizado de imagem), feito para o Mapuja.
-- Arquivos em `design/brasoes/`: um SVG por curso e PNG 1x (160 px de largura), 2x e 3x, transparentes. Prévia: `docs/brasoes-cursos.png`.
-- Mesma estrutura nos cinco: escudo creme com contorno marinho, faixa superior na cor do curso com capelo e duas faíscas laranja (ligação com o mascote), símbolo do curso no centro.
-- **Sem texto no desenho.** O nome do curso aparece como texto no app (mesma regra do logo, seção 3.5). Como o mascote, o brasão é decorativo (`aria-hidden`) e nunca é o único portador de informação.
+- **PROPOSTO em 30/11/2026 (versão 2, refeita após revisão), aguardando aprovação da equipe.** Desenho original, sem copiar brasão de nenhuma instituição.
+- Arquivos em `design/brasoes/`, dois por curso, cada um com PNG 1x, 2x e 3x transparentes:
+  - `<curso>.svg`: brasão completo (louros, capelo, escudo e faixa com o nome). PNG 1x com 260 px de largura. Para telas grandes, material impresso e divulgação.
+  - `<curso>-escudo.svg`: só o escudo, sem texto. PNG 1x com 120 px. Para tamanhos pequenos no app (cartões, listas).
+- Prévia: `docs/brasoes-cursos.png`.
+- Padrão seguido (brasões acadêmicos): escudo com contorno marinho e bordadura dourada, símbolo em dourado sobre o campo na cor do curso, ramos de louro (conquista acadêmica), capelo com borla laranja (ligação com o mascote) e faixa creme com o nome.
+- Nome na faixa: letras convertidas em curvas, fonte **Cinzel** (Google Fonts, SIL Open Font License 1.1). Nenhum arquivo de fonte entra no app. No app o nome do curso continua aparecendo como texto; o brasão é decorativo (`aria-hidden`) e nunca é o único portador de informação (mesma regra do mascote, seção 3.5).
 
-| Curso | Arquivo | Cor do curso | Contraste com creme | Símbolo |
-|---|---|---|---|---|
-| Enfermagem | `enfermagem.svg` | `#0B6E5F` | 5,71 | lamparina (Florence Nightingale). Sem cruz vermelha: o emblema é protegido por lei |
-| Finanças | `financas.svg` | `#7A5600` | 6,16 | moedas empilhadas e seta de crescimento |
-| Informática | `informatica.svg` | `#1156CB` (`azulLink`) | 6,05 | monitor com `</>` |
-| Segurança do Trabalho | `seguranca-do-trabalho.svg` | `#B3261E` (`erro`) | 6,06 | capacete e visto |
-| Agronegócio | `agronegocio.svg` | `#3F6E14` | 5,64 | espiga de trigo e folhas |
+| Curso | Cor do campo | Símbolo | Base da escolha |
+|---|---|---|---|
+| Enfermagem | verde-esmeralda `#0B6E4F` | lâmpada e seringa | Resolução COFEN 218/1999: lâmpada e seringa para técnico e auxiliar; verde-esmeralda é a cor da enfermagem. Sem cruz vermelha (emblema protegido por lei) |
+| Finanças | bordô `#6E1A37` | caduceu de Hermes | símbolo do comércio e das Ciências Contábeis. Não há cor oficial; bordô escolhido para diferenciar dos outros |
+| Informática | azul-safira `#1150B5` | processador com circuito e `</>` | circuito é o símbolo usual da computação; safira azul é a pedra associada |
+| Segurança do Trabalho | vermelho-rubi `#A3201A` | engrenagem, capacete e cruz verde | não existe logotipo oficial da profissão; cruz verde é o símbolo mais associado à área e rubi a pedra associada ao curso técnico |
+| Agronegócio | verde-oliva `#4A6614` | feixe de trigo | não existe símbolo oficial; trigo é o símbolo usual das ciências agrárias |
 
-Todas as cores de curso passam 3:1 (gráfico) e 4,5:1 contra o creme. O dourado das moedas e do trigo (`#F2B632`) só aparece com contorno marinho (9,5:1).
-
+Os símbolos dourados têm contorno marinho; o nome na faixa é marinho sobre creme (16:1).
 
 ---
 
