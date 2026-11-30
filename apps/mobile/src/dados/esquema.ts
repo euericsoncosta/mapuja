@@ -1,3 +1,11 @@
+// ⚠️ ATENÇÃO, EQUIPE: este arquivo define o que fica guardado no celular do estudante.
+// NÃO mude o formato de DadosLocais (renomear, remover ou mudar o tipo de um campo) sem:
+//   1. criar a versão seguinte (VERSAO_ATUAL + 1) e uma função em MIGRACOES;
+//   2. escrever teste de migração em src/__tests__/migracao.test.ts com dados da versão anterior;
+//   3. pedir revisão do professor no PR.
+// Mudar sem migração APAGA ou corrompe a agenda e os objetivos de quem atualizar o app.
+// Ver docs/GUIA-DA-EQUIPE.md, seção "Cuidados para a equipe".
+
 import type { Publico } from '../conteudo/tipos';
 import { dataValida, horaValida } from './datas';
 

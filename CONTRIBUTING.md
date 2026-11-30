@@ -1,5 +1,7 @@
 # Como contribuir
 
+> ⚠️ **O REPOSITÓRIO É PÚBLICO.** Tudo o que você enviar (código, commits, comentários, nome de usuário) fica visível na internet. Nunca envie senha, chave, `.env` ou dado pessoal. A verificação automática falha se um `.env`, um `node_modules` ou uma pasta gerada entrar no Git.
+
 Guia completo: [`docs/GUIA-DA-EQUIPE.md`](docs/GUIA-DA-EQUIPE.md). Resumo:
 
 1. **Uma tarefa por branch.** Abra (ou pegue) uma issue com o modelo "Tarefa". Tarefas em [`docs/TAREFAS.md`](docs/TAREFAS.md).

@@ -29,6 +29,8 @@ jobs:
         with:
           node-version: 22
           cache: npm
+      - name: Arquivos proibidos no Git (repositório público)
+        run: node --test scripts/verificar/repositorio.test.mjs
       - name: Instalar dependências
         run: npm ci
       - name: Typecheck

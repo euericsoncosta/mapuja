@@ -71,14 +71,33 @@ Tarefas pequenas, para um aluno concluir em poucos dias. A ordem e o motivo de c
 
 ## Bloco 1. Painel web do curador, Etapa P1: API e banco (PLANO B2)
 
-Antes do bloco: decisão D3 do PLANO (aproveitar ou não o branch `claude/p1-api-conteudo`). As tarefas supõem "aproveitar o que for revisado".
+**Decisão D3: APROVEITAR** o branch `claude/p1-api-conteudo`. Ele fica preservado e a equipe continua a partir dele. O que existe, o que falta e o que nunca foi testado está no PLANO, seção B2.3.
 
-### T10. Trazer o pacote compartilhado de regras para a main
-- **Descrição:** revisar `packages/conteudo` do branch `claude/p1-api-conteudo` (regras do importador extraídas para um pacote) e trazê-lo à `main` por um PR. O importador passa a usar o pacote.
-- **Arquivos:** `packages/conteudo/`, `scripts/conteudo/importar.mjs`, `package.json` (workspaces).
-- **Aceite:** os testes do importador passam sem mudar nenhuma expectativa; `npm run content` gera o mesmo `gerado.json` de antes (compare os dois).
+### T10. Atualizar o branch da P1 e abrir PR só do pacote de regras
+- **Descrição:**
+  1. Crie `tarefa/T10-pacote-conteudo` a partir de `claude/p1-api-conteudo`.
+  2. Traga a `main` atualizada para ele (`git merge main`).
+  3. Revise o esquema Prisma e a migração inicial, anotando dúvidas no PR.
+  4. Abra um PR **só do pacote `packages/conteudo`** e da troca do importador para usá-lo: pequeno e **separado** do resto da API. Para isso, deixe fora do PR `apps/api` (o esquema e as dependências da API entram nas tarefas seguintes).
+- **Arquivos:** `packages/conteudo/`, `scripts/conteudo/importar.mjs`, `package.json` (workspaces), `package-lock.json`.
+- **Aceite:**
+  - os testes do importador passam **sem mudar nenhuma expectativa**;
+  - `npm run content` gera o mesmo `gerado.json` de antes (compare os dois arquivos);
+  - **testes novos** para as funções do pacote que nunca foram testadas (`situacaoPrazo`, `diasParaVencer`, `camposComMarcaPendente`, `motivosParaNaoPublicar`);
+  - as anotações da revisão do esquema estão no PR.
 - **Dificuldade:** intermediária.
-- **Antes:** bloco 0; decisão D3.
+- **Antes:** bloco 0.
+
+### T10b. Uma só fonte das regras de selo e situação (app, importador e API)
+- **Descrição:** fazer o app (`apps/mobile/src/conteudo/situacao.ts`) usar o pacote `@mapuja/conteudo` em vez da própria cópia das regras. Confira que o Metro (empacotador do Expo) e o Jest resolvem o pacote do workspace, e escreva um teste que **falhe se importador, app e API divergirem**: a mesma tabela de casos (EXEMPLO, aguardando, vencido, verificado, data a confirmar, aberto, em breve, encerrado; viradas de dia em Fortaleza) passa pelas funções de todos.
+- **Arquivos:** `apps/mobile/src/conteudo/situacao.ts`, `packages/conteudo/src/situacao.mjs`, `apps/mobile/package.json`, novos testes.
+- **Aceite:**
+  - não existe mais uma segunda implementação das regras de selo e situação no app;
+  - o teste de equivalência passa e **falha** se você mudar uma regra num lugar só (mostre isso no PR);
+  - `npm run test` e `npm run typecheck` passam;
+  - o app abre no Expo Go com os mesmos selos de antes (roteiro A da Fase 3).
+- **Dificuldade:** **avançada**. **Revisão obrigatória do responsável.**
+- **Antes:** T10. **Vem antes das rotas** (T14 em diante).
 
 ### T11. Banco local com Docker Compose
 - **Descrição:** `docker-compose.yml` na raiz com PostgreSQL, porta só em `127.0.0.1`, senha vinda de `.env`; `.env.example` sem segredo real; scripts `npm run banco` e `npm run banco:parar`.
@@ -88,7 +107,7 @@ Antes do bloco: decisão D3 do PLANO (aproveitar ou não o branch `claude/p1-api
 - **Antes:** nada.
 
 ### T12. Esquema Prisma e migração inicial
-- **Descrição:** revisar o `apps/api/prisma/schema.prisma` do branch da P1 (conteúdo, categoria, curador, sessão, auditoria; estados rascunho, publicado e arquivado) e criar a migração. Script `npm run banco:migrar`.
+- **Descrição:** trazer para a `main` o `apps/api/prisma/schema.prisma` e a migração do branch da P1 (revisados na T10), com o script `npm run banco:migrar`.
 - **Arquivos:** `apps/api/prisma/`, `apps/api/prisma.config.ts`, `apps/api/package.json`.
 - **Aceite:** `npm run banco:migrar` cria as tabelas num banco vazio; nenhum campo de dado de aluno.
 - **Dificuldade:** intermediária.
@@ -106,7 +125,7 @@ Antes do bloco: decisão D3 do PLANO (aproveitar ou não o branch `claude/p1-api
 - **Arquivos:** `routes`, `controllers`, `services`, `models` de conteúdo.
 - **Aceite:** testes provando que rascunho nunca aparece; validação de parâmetros com mensagem no formato único.
 - **Dificuldade:** intermediária.
-- **Antes:** T13.
+- **Antes:** T13, T10b.
 
 ### T15. Sincronização incremental
 - **Descrição:** `GET /api/v1/sync?desde=<carimbo>` com `versao_esquema`, `carimbo`, `alterados` e `removidos`.
@@ -127,7 +146,7 @@ Antes do bloco: decisão D3 do PLANO (aproveitar ou não o branch `claude/p1-api
 - **Antes:** T13, T16.
 
 ### T18. Criar e editar conteúdo (curador)
-- **Descrição:** `POST` e `PUT` de conteúdo usando as regras do pacote compartilhado (T10); auditoria de cada mudança.
+- **Descrição:** `POST` e `PUT` de conteúdo usando as regras do pacote compartilhado (T10, T10b); auditoria de cada mudança.
 - **Aceite:** testes: item inválido devolve 422 com erros por campo; edição registrada na auditoria.
 - **Dificuldade:** avançada.
 - **Antes:** T10, T17.
@@ -207,9 +226,69 @@ Antes do bloco: decisão D3 do PLANO (aproveitar ou não o branch `claude/p1-api
 
 ---
 
+## Bloco 4. Rascunhos de conteúdo para verificação do curador (PLANO B3, depois da P2)
+
+Regras e texto integral: PLANO, B3.1. Antes do bloco: respostas às perguntas D10 (categoria do FIES) e D11 ("data a confirmar" em rascunho).
+
+### T50. Marca com descrição e bloqueio de verificado com marca
+- **Descrição:** aceitar `[CONFIRMAR NA FONTE: o que conferir]` além da forma curta; o importador e a API **recusam** item com `verificado_em` preenchido que ainda tenha a marca.
+- **Arquivos:** `packages/conteudo/`, testes do importador e da API.
+- **Aceite:** testes para as duas formas da marca, com e sem `verificado_em`.
+- **Dificuldade:** intermediária. **Antes:** T10, T19.
+
+### T51. Lista "PARA O CURADOR CONFERIR" que o app não mostra
+- **Descrição:** definir o formato (sugestão: comentário HTML `<!-- PARA O CURADOR CONFERIR ... -->` no topo do corpo) e fazer o importador e a API retirarem esse comentário antes de entregar ao app.
+- **Aceite:** teste provando que o comentário nunca chega ao `gerado.json` nem às rotas públicas.
+- **Dificuldade:** intermediária. **Antes:** T50.
+
+### T52. Regra P13 e "data a confirmar" em rascunho
+- **Descrição:**
+  - trocar o teste "todo item é EXEMPLO" por "item real só com rastreabilidade completa e verificação dentro da validade" (P13);
+  - aplicar a resposta da D11 (aceitar ou não `data_a_confirmar: true` em item sem `verificado_em`).
+- **Aceite:** testes das duas regras; nenhum item aguardando aparece em release (teste existente continua passando).
+- **Dificuldade:** intermediária. **Antes:** T50; resposta da D11.
+
+### T53. Comando de pendências do curador
+- **Descrição:** `npm run content:pendencias` lista, por arquivo, os itens aguardando verificação e todas as marcas `[CONFIRMAR NA FONTE]` (com a descrição). Se a API já existir, o painel mostra a mesma lista.
+- **Aceite:** teste com arquivos de exemplo; saída clara no PowerShell.
+- **Dificuldade:** iniciante. **Antes:** T50.
+
+### T54. GUIA-CURADOR com o fluxo de verificação
+- **Descrição:** documentar o fluxo: ler, abrir a fonte, corrigir, apagar as marcas, preencher `verificado_em`, importar (ou publicar no painel), conferir no celular.
+- **Aceite:** o responsável segue o guia com um rascunho e consegue publicar.
+- **Dificuldade:** iniciante. **Antes:** T53.
+
+### T55 a T61. Rascunhos dos guias (um por tarefa)
+Um PR por guia, cada um seguindo **todas** as regras do B3.1: sem `verificado_em`; nenhuma data, taxa, nota de corte, número de vagas, percentual ou regra de edição escrita de memória (usar a marca); `fonte_url` só com o portal que se acredita oficial, marcado "a confirmar pelo curador"; lista "PARA O CURADOR CONFERIR" no topo; etapas numeradas e requisitos; linguagem simples.
+
+| Tarefa | Guia |
+|---|---|
+| T55 | ENEM: o que é e como se inscrever |
+| T56 | SISU |
+| T57 | Prouni |
+| T58 | FIES (categoria conforme D10) |
+| T59 | Vestibular da UECE |
+| T60 | Olimpíadas científicas (guia geral) |
+| T61 | Estágio para estudante de curso técnico |
+
+- **Aceite de cada uma:** importador aceita; o item aparece só em desenvolvimento, como "Aguardando verificação"; o comando da T53 lista as marcas; um colega revisou se sobrou algum dado escrito de memória sem marca.
+- **Dificuldade:** iniciante (redação), com revisão cuidadosa. **Antes:** T51, T52.
+
+### T62. Eventos de inscrição só como estrutura
+- **Descrição:** eventos de inscrição do ENEM, SISU, Prouni e UECE em "data a confirmar", **sem nenhuma data**.
+- **Aceite:** importador aceita (conforme D11); nenhuma data no arquivo.
+- **Dificuldade:** iniciante. **Antes:** T52.
+
+### T63. Modelos de estágio, curso e faculdade
+- **Descrição:** não criar vaga, curso recomendado nem faculdade (escolha do curador); deixar só os modelos em `content/_modelos/`, cada um com um exemplo marcado EXEMPLO.
+- **Dificuldade:** iniciante. **Antes:** T52.
+
+### T64. ESTADO com a contagem de itens aguardando verificação
+- **Descrição:** o `docs/ESTADO.md` informa quantos itens aguardam verificação (de preferência pela saída do comando da T53).
+- **Dificuldade:** iniciante. **Antes:** T55 a T62.
+
 ## Blocos seguintes (detalhar quando chegar a hora)
 
-- **Rascunhos de conteúdo (PLANO B3):** aguardam o texto do pedido do responsável (pergunta D1).
 - **Notificação local (PLANO B4):** quebrar em tarefas depois de confirmar o funcionamento no Expo Go.
 - **Conta de estudante (PLANO B5):** só depois da revisão jurídica.
 - **Oportunidades reais e mapa (PLANO B6):** dependem de fonte de dados e provedor aprovados.

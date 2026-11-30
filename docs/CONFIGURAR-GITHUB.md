@@ -6,11 +6,22 @@ O repositório `euericsoncosta/mapuja` é **público**: proteção de branch e v
 
 ## 1. Tornar a `main` o branch padrão (fazer primeiro)
 
-Hoje o branch padrão é `claude/compassionate-knuth-ol57yc` (Fase 0). Quem clona o repositório cai nele, e não na `main`.
+**Conferido em 30/11/2026, depois do aviso de troca: o branch padrão ainda é `claude/compassionate-knuth-ol57yc`** (Fase 0). Um clone sem `-b` abriu esse branch, e a API do GitHub mostra o mesmo. Quem clona cai nele, e não na `main`. Provavelmente a troca não foi confirmada na última janela.
 
 1. No repositório: **Settings > General**.
 2. Em **Default branch**, clique no ícone de trocar (duas setas).
-3. Escolha `main` e confirme em **Update** e depois em **I understand, update the default branch**.
+3. Escolha `main` e confirme em **Update** e depois em **I understand, update the default branch**. A troca só vale depois desse segundo botão.
+4. Confira: na página inicial do repositório, o seletor de branch deve mostrar `main`. Ou, no PowerShell, numa pasta vazia:
+
+```powershell
+git clone https://github.com/euericsoncosta/mapuja.git conferencia
+```
+
+```powershell
+git -C conferencia branch --show-current
+```
+
+O resultado precisa ser `main`.
 
 ## 2. Proteger a `main`
 
@@ -45,7 +56,9 @@ Alternativa sem convite: os alunos trabalham em **fork** e abrem PR a partir del
 
 ## 4. Verificação automática (GitHub Actions)
 
-O arquivo `.github/workflows/verificacao.yml` roda `npm ci`, `npm run typecheck` e `npm run test` em Linux e em Windows, a cada PR e a cada merge na `main`.
+O arquivo `.github/workflows/verificacao.yml` roda, em Linux e em Windows, a cada PR e a cada merge na `main`:
+- **Arquivos proibidos no Git** (`.env`, `node_modules`, cliente gerado do Prisma, conteúdo gerado do app);
+- `npm ci`, `npm run typecheck` e `npm run test`.
 
 1. **Settings > Actions > General**:
    - **Actions permissions**: "Allow all actions and reusable workflows" (ou só as do GitHub e verificadas);
