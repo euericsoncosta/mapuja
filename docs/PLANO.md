@@ -42,6 +42,8 @@ Textos da imagem que **não** serão usados porque são dados não verificados: 
 - **Salvos em 2 toques:** aba Perfil > Salvos. Todo item tem botão "Salvar" no detalhe.
 - Sem menu lateral, sem gaveta, sem rolagem horizontal (as categorias da imagem viram grade que quebra linha).
 - Botão "Voltar" com rótulo acessível em toda tela empilhada.
+- Primeiro acesso (Fase 2): etapa de ensino e interesses em 2 passos, com "Pular". Guardado só no aparelho. **Interesses e etapa só ordenam; nunca escondem conteúdo.**
+- Botão Salvar só na Fase 3 (nenhum botão sem função).
 
 ### 1.3 Lista de telas
 
@@ -100,6 +102,9 @@ Cada item é um `.md` com cabeçalho YAML (front matter) e corpo em Markdown. O 
 | `data_a_confirmar` | não | booleano | **P12:** item já verificado cuja data oficial ainda não foi divulgada. Proibido junto com datas e em guia; exige `verificado_em` em item real |
 | `inscricao_inicio`, `inscricao_fim` | só oportunidade/evento | data e hora **com fuso explícito**, ISO 8601: `2026-12-15T23:59:00-03:00` | sem fuso, o importador recusa |
 | `local` | não | `UF` e `municipio` ou `online` | nunca endereço ou coordenada |
+| `etapas` | não | lista de textos (até 200 caracteres cada) | passo a passo mostrado no detalhe |
+| `requisitos` | não | lista de textos (até 200 caracteres cada) | mostrado no detalhe |
+| `destaque` | não | booleano | aparece em "Destaques" na Início |
 
 Exibição de datas: formato brasileiro, sempre com a hora quando ela existir, no fuso America/Fortaleza. Exemplo: "15/12/2026 às 23h59 (horário de Fortaleza)". Datas sem hora aparecem só como "15/12/2026".
 
@@ -273,7 +278,16 @@ Expo SDK 58 (a estável em 30/11/2026). Versões exatas no `package-lock.json`.
 | js-yaml (raiz) | ler o cabeçalho YAML no importador | MIT |
 | jest, jest-expo, @react-native/jest-preset, @testing-library/react-native, test-renderer, @types/jest, @types/node | testes e tipos dos testes | MIT |
 
-Testes do importador usam o executor nativo do Node (`node --test`), sem dependência extra. `@react-native-async-storage/async-storage` entra só na Fase 2 (Salvos e Interesses).
+Testes do importador usam o executor nativo do Node (`node --test`), sem dependência extra.
+
+Acrescentadas na Fase 2 (ambas já vêm no Expo Go):
+
+| Dependência | Para quê | Licença |
+|---|---|---|
+| @react-native-async-storage/async-storage | guardar etapa e interesses só no aparelho (e, na Fase 3, agenda e salvos) | MIT |
+| expo-network | saber se o aparelho está sem conexão, para avisar que o link da fonte precisa de internet | MIT |
+
+O corpo em Markdown é mostrado por um interpretador simples próprio (títulos, listas, negrito), sem biblioteca.
 
 Scripts na raiz: `setup`, `content`, `mobile`, `mobile:tunel`, `test`, `typecheck`. `api` só a partir da Fase 4.
 
@@ -321,7 +335,8 @@ Scripts na raiz: `setup`, `content`, `mobile`, `mobile:tunel`, `test`, `typechec
 
 | # | Pergunta | Recomendação |
 |---|---|---|
-| — | Nenhuma | — |
+| P13 | Hoje um teste exige que **todo** item seja EXEMPLO. Quando você trouxer o primeiro item real, troco essa regra por "item real só com rastreabilidade completa e verificação dentro da validade"? | Sim, no mesmo PR do primeiro item real |
+| P14 | Datas dos itens EXEMPLO estão no ano 2099, para ninguém confundir com data real. Pode ficar assim? | Sim |
 
 ---
 

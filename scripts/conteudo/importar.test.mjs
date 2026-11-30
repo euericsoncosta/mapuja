@@ -151,11 +151,13 @@ test('separarCabecalho recusa arquivo sem cabeçalho', () => {
   assert.equal(separarCabecalho('sem cabeçalho'), null);
 });
 
-test('o conteúdo real do repositório (content/) é válido e só tem EXEMPLO', () => {
+test('o conteúdo do repositório (content/) é válido, tem 2+ itens por categoria e só EXEMPLO', () => {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'mapuja-real-'));
   const r = importar({ dirConteudo: PADRAO.dirConteudo, saida: path.join(dir, 'gerado.json') });
   assert.equal(r.ok, true, r.erros.join('\n'));
-  assert.ok(r.itens.length >= 3 && r.itens.length <= 5, `esperado 3 a 5 itens, há ${r.itens.length}`);
+  for (const c of ['enem', 'sisu-prouni', 'uece', 'olimpiadas', 'estagio', 'cursos', 'faculdades']) {
+    assert.ok(r.itens.filter((i) => i.categoria === c).length >= 2, `categoria ${c} precisa de pelo menos 2 itens`);
+  }
   assert.ok(r.itens.every((i) => i.exemplo === true), 'na Fase 1 todo item precisa ser EXEMPLO');
 });
 
@@ -217,4 +219,18 @@ test('P12: item real sem verificado_em ("aguardando") é aceito pelo importador'
   const r = importar(pastaTemporaria({ 'enem/evento-teste.md': BASE_REAL.replace('verificado_em: 2026-11-30\n', '').replace('EXTRA\n', '') }));
   assert.equal(r.ok, true, r.erros.join('\n'));
   assert.equal(r.itens[0].verificado_em, null);
+});
+
+test('Fase 2: etapas, requisitos e destaque', () => {
+  const ok = VALIDO.replace('validade_dias: 30\n', 'validade_dias: 30\netapas:\n  - Passo um\n  - Passo dois\nrequisitos: [Ter 16 anos]\ndestaque: true\n');
+  const r = importar(pastaTemporaria({ 'enem/guia-teste.md': ok }));
+  assert.equal(r.ok, true, r.erros.join('\n'));
+  assert.deepEqual(r.itens[0].etapas, ['Passo um', 'Passo dois']);
+  assert.deepEqual(r.itens[0].requisitos, ['Ter 16 anos']);
+  assert.equal(r.itens[0].destaque, true);
+  const ruim = VALIDO.replace('validade_dias: 30\n', 'validade_dias: 30\netapas: texto solto\nrequisitos: []\ndestaque: sim\n');
+  const e = importar(pastaTemporaria({ 'enem/guia-teste.md': ruim })).erros.join('\n');
+  assert.match(e, /campo "etapas" precisa ser uma lista/);
+  assert.match(e, /campo "requisitos" precisa ser uma lista/);
+  assert.match(e, /campo "destaque" precisa ser true ou false/);
 });

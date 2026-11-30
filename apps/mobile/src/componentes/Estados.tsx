@@ -12,17 +12,34 @@ export function EstadoCarregando({ mensagem = 'Carregando…' }: { mensagem?: st
   );
 }
 
-export function EstadoVazio({ titulo, mensagem }: { titulo: string; mensagem: string }) {
+export function EstadoVazio({
+  titulo,
+  mensagem,
+  acao,
+}: {
+  titulo: string;
+  mensagem: string;
+  acao?: { rotulo: string; aoTocar: () => void };
+}) {
   return (
     <View style={styles.caixa}>
       <Ionicons name="search" size={32} color={cores.marinho} accessibilityElementsHidden importantForAccessibility="no" />
       <Text style={[texto.subtitulo, styles.centro]}>{titulo}</Text>
       <Text style={[texto.secundario, styles.centro]}>{mensagem}</Text>
+      {acao ? <Botao rotulo={acao.rotulo} variante="secundario" aoTocar={acao.aoTocar} /> : null}
     </View>
   );
 }
 
-export function EstadoErro({ mensagem, aoTentarDeNovo }: { mensagem: string; aoTentarDeNovo: () => void }) {
+export function EstadoErro({
+  mensagem,
+  aoTentarDeNovo,
+  rotuloAcao = 'Tentar de novo',
+}: {
+  mensagem: string;
+  aoTentarDeNovo: () => void;
+  rotuloAcao?: string;
+}) {
   return (
     <View style={styles.caixa}>
       <Ionicons name="alert-circle" size={32} color={cores.erro} accessibilityElementsHidden importantForAccessibility="no" />
@@ -30,17 +47,19 @@ export function EstadoErro({ mensagem, aoTentarDeNovo }: { mensagem: string; aoT
         Algo deu errado
       </Text>
       <Text style={[texto.secundario, styles.centro]}>{mensagem}</Text>
-      <Botao rotulo="Tentar de novo" aoTocar={aoTentarDeNovo} />
+      <Botao rotulo={rotuloAcao} aoTocar={aoTentarDeNovo} />
     </View>
   );
 }
 
+const MENSAGEM_SEM_CONEXAO = 'Sem conexão. O conteúdo salvo no aparelho continua disponível.';
+
 /** Aviso informativo: o conteúdo do app funciona sem internet. */
-export function AvisoSemConexao() {
+export function AvisoSemConexao({ mensagem = MENSAGEM_SEM_CONEXAO }: { mensagem?: string }) {
   return (
-    <View style={styles.aviso} accessible accessibilityRole="alert" accessibilityLabel="Sem conexão. O conteúdo salvo no aparelho continua disponível.">
+    <View style={styles.aviso} accessible accessibilityRole="alert" accessibilityLabel={mensagem}>
       <Ionicons name="cloud-offline" size={20} color={cores.marinho} />
-      <Text style={[texto.corpo, styles.flex]}>Sem conexão. O conteúdo salvo no aparelho continua disponível.</Text>
+      <Text style={[texto.corpo, styles.flex]}>{mensagem}</Text>
     </View>
   );
 }

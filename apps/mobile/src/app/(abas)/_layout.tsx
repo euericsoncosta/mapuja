@@ -1,5 +1,9 @@
 import { Ionicons } from '@expo/vector-icons';
+import { Redirect } from 'expo-router';
 import { Tabs } from 'expo-router/js-tabs';
+import { SafeAreaView } from 'react-native-safe-area-context';
+import { EstadoCarregando, EstadoErro } from '../../componentes/Estados';
+import { usePreferencias } from '../../preferencias/PreferenciasContext';
 import { cores } from '../../tema/tokens';
 
 type NomeIcone = keyof typeof Ionicons.glyphMap;
@@ -13,6 +17,24 @@ const abas: { nome: string; titulo: string; icone: NomeIcone; iconeAtivo: NomeIc
 
 /** 4 abas com rótulo sempre visível. Aba ativa em laranja escuro (D4). */
 export default function LayoutAbas() {
+  const { estado, recarregar } = usePreferencias();
+  if (estado.tipo === 'carregando') {
+    return (
+      <SafeAreaView style={{ flex: 1, backgroundColor: cores.creme }}>
+        <EstadoCarregando />
+      </SafeAreaView>
+    );
+  }
+  if (estado.tipo === 'erro') {
+    return (
+      <SafeAreaView style={{ flex: 1, backgroundColor: cores.creme, paddingHorizontal: 20 }}>
+        <EstadoErro mensagem={estado.mensagem} aoTentarDeNovo={recarregar} />
+      </SafeAreaView>
+    );
+  }
+  // Primeiro acesso: etapa e interesses, em 2 passos.
+  if (!estado.preferencias.concluido) return <Redirect href="/boas-vindas" />;
+
   return (
     <Tabs
       screenOptions={{
