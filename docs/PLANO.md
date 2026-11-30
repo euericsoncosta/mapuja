@@ -258,15 +258,18 @@ Como as razões foram calculadas: luminância relativa de cada cor (fórmula da 
 | Informática | azul-safira `#1150B5` | processador com circuito e `</>` | circuito é o símbolo usual da computação; safira azul é a pedra associada |
 | Segurança do Trabalho | vermelho-rubi `#A3201A` | engrenagem, capacete e cruz verde | não existe logotipo oficial da profissão; cruz verde é o símbolo mais associado à área e rubi a pedra associada ao curso técnico |
 | Agronegócio | verde-oliva `#4A6614` | feixe de trigo | não existe símbolo oficial; trigo é o símbolo usual das ciências agrárias |
+| Eletrotécnica | laranja-escuro `#A84A0A` (`laranjaEscuro`) | lâmpada elétrica com raio | raio e lâmpada são os símbolos usuais da eletricidade; laranja liga à cor da energia e já é token do app |
 
 Os símbolos dourados têm contorno marinho; o nome na faixa é marinho sobre creme (16:1).
 
 #### Versão monocromática (estilo bordado)
 
-- **PROPOSTA em 30/11/2026**, feita a partir de uma referência de emblema de Enfermagem enviada pelo responsável (coroa de louros aberta no alto, símbolo ao centro, nome em arco embaixo, uma cor só). Desenho próprio, sem copiar a referência.
+- **PROPOSTA em 30/11/2026**, feita a partir de uma referência de emblema de Enfermagem enviada pelo responsável (símbolo ao centro, nome em arco embaixo, uma cor só). Desenho próprio, sem copiar a referência.
 - Arquivos em `design/brasoes/monocromatico/`: um SVG por curso e PNG 1x (240 px), 2x e 3x transparentes. Prévia: `docs/brasoes-cursos-monocromatico.png`.
+- **Sem louros** (pedido do responsável em 30/11/2026): só o símbolo e o nome em arco suave embaixo.
 - Uma cor só, na cor do curso (tabela acima). O desenho é recortado por máscara, então os vazados ficam transparentes e funcionam sobre qualquer fundo. Para trocar a cor, basta mudar o `fill` do retângulo no SVG (ex.: branco sobre fundo escuro, como na prévia).
 - Serve para bordado em uniforme, camiseta, carimbo e impressão em uma cor. Mesmos símbolos da versão com escudo; em Enfermagem só a lâmpada, como na referência.
+- Nomes longos (Segurança do Trabalho) ficam com letra menor para caber no arco.
 - Nome em arco: letras em curvas, fonte **Outfit** (SIL OFL 1.1), a mesma candidata da seção 3.4.
 - **Falta decidir:** qual estilo vira o oficial (escudo, monocromático ou os dois para usos diferentes).
 
