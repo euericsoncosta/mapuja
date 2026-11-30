@@ -162,7 +162,7 @@ test('o conteúdo real do repositório (content/) é válido e só tem EXEMPLO',
 test('os modelos do curador passam na validação quando preenchidos', () => {
   const base = path.join(PADRAO.dirConteudo, '_modelos');
   for (const [nome, pasta] of [['modelo-oportunidade.md', 'estagio'], ['modelo-guia.md', 'enem']]) {
-    const texto = fs.readFileSync(path.join(base, nome), 'utf8')
+    const texto = normalizarFimDeLinha(fs.readFileSync(path.join(base, nome), 'utf8'))
       .replace('id: nome-do-arquivo-sem-md', 'id: preenchido')
       .replace('fonte_url: https://  ', 'fonte_url: https://www.exemplo-oficial.br/x  ')
       .replace('fonte_url: https://\n', 'fonte_url: https://www.exemplo-oficial.br/x\n');
