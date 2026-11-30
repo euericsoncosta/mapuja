@@ -18,6 +18,8 @@ export type ItemConteudo = {
   verificado_em: string | null;
   responsavel_cadastro: string | null;
   validade_dias: number;
+  /** Item verificado cuja data oficial ainda não foi divulgada (P12). */
+  data_a_confirmar: boolean;
   inscricao_inicio: string | null;
   inscricao_fim: string | null;
   local: { online: true } | { uf: string; municipio?: string } | null;

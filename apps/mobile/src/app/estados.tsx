@@ -4,6 +4,7 @@ import { Botao } from '../componentes/Botao';
 import { Campo } from '../componentes/Campo';
 import { Cartao } from '../componentes/Cartao';
 import { AvisoSemConexao, EstadoCarregando, EstadoErro, EstadoVazio } from '../componentes/Estados';
+import { SeloPrazo } from '../componentes/SeloPrazo';
 import { SeloVerificacao } from '../componentes/SeloVerificacao';
 import { Tela } from '../componentes/Tela';
 import { espaco, texto } from '../tema/tokens';
@@ -67,6 +68,7 @@ export default function Estados() {
       <SeloVerificacao situacao="vencido" />
       <SeloVerificacao situacao="exemplo" />
       <SeloVerificacao situacao="aguardando" />
+      <SeloPrazo situacao="data_a_confirmar" />
 
       <Text accessibilityRole="header" style={texto.subtitulo}>
         Campo

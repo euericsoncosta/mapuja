@@ -3,7 +3,7 @@
 Fonte única de verdade. Atualizado ao fim de cada fase. Última atualização: 2026-11-30.
 
 ## Fase atual
-**Fase 1 (base) entregue no PR da branch `claude/fase-1-base`, aguardando seu teste no Android e o merge.** A Fase 2 não começa antes disso.
+**Fase 1 (base) validada em Android real em 30/11/2026.** Fase 2 (conteúdo) liberada.
 
 ## Pronto
 - Monorepo: `apps/mobile` (Expo SDK 58, TypeScript, Expo Router); `apps/api` só esqueleto documentado
@@ -16,12 +16,11 @@ Fonte única de verdade. Atualizado ao fim de cada fase. Última atualização: 
 - README com passo a passo para PowerShell; roteiro `docs/TESTES-FASE-1.md`
 
 ## Validado em Android real
-- Nada ainda. Falta rodar `docs/TESTES-FASE-1.md`.
+- **Fase 1, em 30/11/2026**, pelo responsável, no Expo Go, seguindo `docs/TESTES-FASE-1.md`.
+- Comandos de PowerShell do README funcionaram no Windows.
 
 ## NÃO validado
-- O app **não foi aberto em nenhum aparelho nem emulador**: só o pacote Android foi gerado sem erro (`expo export`).
-- Comandos no Windows/PowerShell: não executados aqui (ambiente Linux).
-- Fonte a 150%, tela de 360 dp e TalkBack: só no roteiro manual. Ponto de risco: rótulos da barra de abas com fonte grande.
+- Ajustes da P12 ("aguardando" só em desenvolvimento, "Data a confirmar"), feitos depois do teste no Android: cobertos por testes automáticos, ainda não vistos no aparelho.
 - Medidas (raios, espaçamentos, alturas): ainda ESTIMADAS.
 - Mascote: **provisório**. A origem das imagens de referência precisa ser confirmada com a equipe **antes de qualquer publicação em loja**.
 - Fonte: **ainda não definida**. Fonte do sistema na Fase 1; Outfit é candidata.
@@ -44,9 +43,10 @@ Fonte única de verdade. Atualizado ao fim de cada fase. Última atualização: 
 15. Mascote aprovado como provisório: oculto para leitor de tela, nunca único portador de informação.
 16. Logo = mascote + a palavra "Mapuja" em texto.
 17. Fonte do sistema na Fase 1; nenhum arquivo de fonte no repositório.
+18. P12: "Aguardando verificação" só em desenvolvimento, oculto em release; "Data a confirmar" para item verificado sem data oficial, nunca aberto.
 
 ## Perguntas abertas
-- P12 Selo "aguardando": entendido como item real sem data de verificação (PLANO 2.3). Confirmar.
+- Nenhuma.
 
 ## Fases
-0 plano (aprovada) · 1 base (entregue, em teste) · 2 conteúdo · 3 planejamento local · 4 API e conta · 5 dados reais e mapa
+0 plano (aprovada) · 1 base (validada em Android) · 2 conteúdo · 3 planejamento local · 4 API e conta · 5 dados reais e mapa

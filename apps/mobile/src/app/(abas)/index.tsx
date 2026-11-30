@@ -6,7 +6,7 @@ import { EstadoVazio } from '../../componentes/Estados';
 import { Mascote } from '../../componentes/Mascote';
 import { SeloVerificacao } from '../../componentes/SeloVerificacao';
 import { Tela } from '../../componentes/Tela';
-import { conteudo, situacaoVerificacao } from '../../conteudo';
+import { conteudo, itensVisiveis, situacaoVerificacao } from '../../conteudo';
 import { texto } from '../../tema/tokens';
 
 function normalizar(s: string) {
@@ -17,8 +17,9 @@ export default function Inicio() {
   const [busca, setBusca] = useState('');
   const itens = useMemo(() => {
     const termo = normalizar(busca.trim());
-    if (!termo) return conteudo.itens;
-    return conteudo.itens.filter((i) => normalizar(`${i.titulo} ${i.resumo}`).includes(termo));
+    const visiveis = itensVisiveis(conteudo.itens, { desenvolvimento: __DEV__ });
+    if (!termo) return visiveis;
+    return visiveis.filter((i) => normalizar(`${i.titulo} ${i.resumo}`).includes(termo));
   }, [busca]);
 
   return (

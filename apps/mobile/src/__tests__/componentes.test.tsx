@@ -48,7 +48,7 @@ describe('SeloVerificacao', () => {
     ['verificado', 'Verificado em 30/11/2026'],
     ['vencido', 'Verificação vencida: confira na fonte'],
     ['exemplo', 'EXEMPLO: não é informação real'],
-    ['aguardando', 'Aguardando verificação'],
+    ['aguardando', 'Aguardando verificação (só aparece em desenvolvimento)'],
   ] as const)('%s é dito em texto', async (situacao, rotulo) => {
     await render(<SeloVerificacao situacao={situacao} verificadoEm="2026-11-30" />);
     expect(screen.getByText(rotulo)).toBeTruthy();

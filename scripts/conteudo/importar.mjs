@@ -19,7 +19,7 @@ const INTERESSES = ['olimpiadas', 'estagios', 'enem', 'faculdades', 'cursos', 't
 const CAMPOS = [
   'id', 'tipo', 'categoria', 'titulo', 'resumo', 'publico', 'interesses', 'exemplo',
   'fonte_url', 'fonte_nome', 'origem_referencia', 'verificado_em', 'responsavel_cadastro',
-  'validade_dias', 'inscricao_inicio', 'inscricao_fim', 'local',
+  'validade_dias', 'data_a_confirmar', 'inscricao_inicio', 'inscricao_fim', 'local',
 ];
 const DOMINIOS_EXEMPLO = ['example.org', 'example.com', 'example.net'];
 const RE_DATA = /^\d{4}-\d{2}-\d{2}$/;
@@ -115,6 +115,21 @@ export function validarItem(d, { arquivo, idArquivo, categorias }) {
     erro('inscricao_fim', 'é anterior a inscricao_inicio.');
   }
 
+  // P12: "Data a confirmar" = item já verificado cuja data oficial ainda não foi divulgada.
+  if (d.data_a_confirmar !== undefined && typeof d.data_a_confirmar !== 'boolean') {
+    erro('data_a_confirmar', 'precisa ser true ou false.');
+  } else if (d.data_a_confirmar === true) {
+    if (d.tipo === 'guia') erro('data_a_confirmar', 'não existe em guia (guia não tem prazo).');
+    if (!vazio(d.inscricao_inicio) || !vazio(d.inscricao_fim)) {
+      erro('data_a_confirmar', 'não pode vir junto com inscricao_inicio ou inscricao_fim: ou a data é conhecida, ou está a confirmar.');
+    }
+    if (!exemplo && vazio(d.verificado_em)) {
+      erro('data_a_confirmar', 'só vale para item já verificado: preencha verificado_em.');
+    }
+  } else if (!exemplo && !vazio(d.verificado_em) && (d.tipo === 'oportunidade' || d.tipo === 'evento') && vazio(d.inscricao_fim)) {
+    erro('inscricao_fim', 'é obrigatório em oportunidade ou evento verificado. Se a data oficial ainda não saiu, use "data_a_confirmar: true" (nunca invente data).');
+  }
+
   if (d.local !== undefined && d.local !== null) {
     const l = d.local;
     const chaves = typeof l === 'object' && !Array.isArray(l) ? Object.keys(l) : [];
@@ -175,6 +190,7 @@ export function importar({ dirConteudo = PADRAO.dirConteudo, saida = PADRAO.said
       fonte_url: d.fonte_url ?? null, fonte_nome: d.fonte_nome ?? null,
       origem_referencia: d.origem_referencia ?? null, verificado_em: d.verificado_em ?? null,
       responsavel_cadastro: d.responsavel_cadastro ?? null, validade_dias: d.validade_dias,
+      data_a_confirmar: d.data_a_confirmar === true,
       inscricao_inicio: d.inscricao_inicio ?? null, inscricao_fim: d.inscricao_fim ?? null,
       local: d.local ?? null, corpo: partes.corpo,
     });

@@ -170,3 +170,51 @@ test('os modelos do curador passam na validação quando preenchidos', () => {
     assert.equal(r.ok, true, `${nome}:\n${r.erros.join('\n')}`);
   }
 });
+
+const BASE_REAL = `---
+id: evento-teste
+tipo: evento
+categoria: enem
+titulo: Evento de teste
+resumo: Resumo.
+publico: [medio]
+exemplo: false
+fonte_url: https://www.exemplo-oficial.br/x
+fonte_nome: Página oficial de teste
+origem_referencia: Página consultada no teste
+responsavel_cadastro: Curador de teste
+verificado_em: 2026-11-30
+validade_dias: 30
+EXTRA
+---
+Corpo.
+`;
+const real = (extra) => importar(pastaTemporaria({ 'enem/evento-teste.md': BASE_REAL.replace('EXTRA\n', extra) }));
+
+test('P12: "data a confirmar" é aceito em item verificado sem datas', () => {
+  const r = real('data_a_confirmar: true\n');
+  assert.equal(r.ok, true, r.erros.join('\n'));
+  assert.equal(r.itens[0].data_a_confirmar, true);
+});
+
+test('P12: "data a confirmar" recusa datas junto, guia e item sem verificação', () => {
+  const comData = real('data_a_confirmar: true\ninscricao_fim: 2026-12-15T23:59:00-03:00\n');
+  assert.match(comData.erros.join('\n'), /não pode vir junto com inscricao_inicio ou inscricao_fim/);
+  const guia = importar(pastaTemporaria({ 'enem/evento-teste.md': BASE_REAL.replace('tipo: evento', 'tipo: guia').replace('EXTRA\n', 'data_a_confirmar: true\n') }));
+  assert.match(guia.erros.join('\n'), /"data_a_confirmar" não existe em guia/);
+  const semVerificacao = importar(pastaTemporaria({ 'enem/evento-teste.md': BASE_REAL.replace('verificado_em: 2026-11-30\n', '').replace('EXTRA\n', 'data_a_confirmar: true\n') }));
+  assert.match(semVerificacao.erros.join('\n'), /só vale para item já verificado/);
+});
+
+test('P12: evento verificado sem data e sem "data a confirmar" é recusado (nunca inventar data)', () => {
+  const r = real('');
+  assert.equal(r.ok, false);
+  assert.match(r.erros.join('\n'), /use "data_a_confirmar: true" \(nunca invente data\)/);
+  assert.equal(real('inscricao_fim: 2026-12-15T23:59:00-03:00\n').ok, true);
+});
+
+test('P12: item real sem verificado_em ("aguardando") é aceito pelo importador', () => {
+  const r = importar(pastaTemporaria({ 'enem/evento-teste.md': BASE_REAL.replace('verificado_em: 2026-11-30\n', '').replace('EXTRA\n', '') }));
+  assert.equal(r.ok, true, r.erros.join('\n'));
+  assert.equal(r.itens[0].verificado_em, null);
+});

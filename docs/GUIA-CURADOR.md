@@ -14,7 +14,8 @@ Como cadastrar conteúdo real no Mapuja. Regras completas: `docs/PLANO.md`, seç
 
 - `exemplo: false` só para informação que **você verificou**. Tudo o que não foi verificado fica `exemplo: true` e aparece com o selo EXEMPLO.
 - Item real precisa de **rastreabilidade**: `origem_referencia` (de onde veio), `responsavel_cadastro` (quem cadastrou) e `verificado_em` (data da última verificação, AAAA-MM-DD).
-- Sem `verificado_em`, o item aparece como "Aguardando verificação". Passado `validade_dias` depois de `verificado_em`, aparece como "Verificação vencida". **Nos dois casos, e em todo EXEMPLO, ele nunca aparece como aberto.**
+- Sem `verificado_em`, o item fica "Aguardando verificação": aparece **só no app em desenvolvimento** (Expo Go) e **fica oculto na versão de loja**.
+- Já verificou, mas a data oficial ainda não saiu? Use `data_a_confirmar: true` e **não** preencha datas. O app mostra "Data a confirmar" com a fonte, nunca como aberto. Passado `validade_dias` depois de `verificado_em`, aparece como "Verificação vencida". **Nos dois casos, e em todo EXEMPLO, ele nunca aparece como aberto.**
 - `fonte_url` é obrigatório e precisa ser `https://`, exceto em estágio (não há fonte oficial automática; a origem vai em `origem_referencia`).
 - Prazos sempre com hora e fuso: `2026-12-15T23:59:00-03:00` (horário de Fortaleza).
 - `local`: só `online: true` ou `uf` (ex.: `CE`) e `municipio`. Endereço e coordenadas são recusados.
