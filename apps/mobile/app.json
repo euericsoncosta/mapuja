@@ -1,0 +1,12 @@
+{
+  "expo": {
+    "name": "Mapuja",
+    "slug": "mapuja",
+    "scheme": "mapuja",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "backgroundColor": "#FBF5F3",
+    "plugins": ["expo-router"]
+  }
+}

@@ -3,17 +3,24 @@
 Fonte única de verdade. Atualizado ao fim de cada fase. Última atualização: 2026-11-30.
 
 ## Fase atual
-**Fase 0 (plano) aprovada em 30/11/2026.** Fase 1 (base) liberada.
+**Fase 1 (base) validada em Android real em 30/11/2026.** Fase 2 (conteúdo) liberada.
 
 ## Pronto
-- `docs/PLANO.md`: telas, modelo de conteúdo com rastreabilidade, tokens de cor oficiais (medidos nas imagens), desvios D1 a D6 aprovados, mascote, tipografia, riscos
-- `docs/referencia/`: as 2 imagens de referência
-- `design/mascote/`: mascote em SVG e PNG 1x/2x/3x, **provisório** (vetorizado da imagem), base com corte reto
+- Monorepo: `apps/mobile` (Expo SDK 58, TypeScript, Expo Router); `apps/api` só esqueleto documentado
+- Tema único com os tokens medidos e os desvios D1 a D6
+- Componentes base: botão, campo, cartão, selo de verificação (verificado, vencido, EXEMPLO, aguardando), cabeçalho com busca, mascote, estados
+- 4 abas com rótulo; Explorar, Agenda e Perfil mostram "Em construção"
+- Estados carregando, vazio, erro e sem conexão na tela Perfil > Ver estados da interface
+- Importador `content/` com validação e 4 itens EXEMPLO; modelos e `docs/GUIA-CURADOR.md` para o curador
+- Testes automáticos (`npm run test`) e `npm run typecheck` passando neste ambiente (Linux), também em clone limpo com `core.autocrlf=true`
+- README com passo a passo para PowerShell; roteiro `docs/TESTES-FASE-1.md`
 
 ## Validado em Android real
-- Nada. Não há código ainda.
+- **Fase 1, em 30/11/2026**, pelo responsável, no Expo Go, seguindo `docs/TESTES-FASE-1.md`.
+- Comandos de PowerShell do README funcionaram no Windows.
 
 ## NÃO validado
+- Ajustes da P12 ("aguardando" só em desenvolvimento, "Data a confirmar"), feitos depois do teste no Android: cobertos por testes automáticos, ainda não vistos no aparelho.
 - Medidas (raios, espaçamentos, alturas): ainda ESTIMADAS.
 - Mascote: **provisório**. A origem das imagens de referência precisa ser confirmada com a equipe **antes de qualquer publicação em loja**.
 - Fonte: **ainda não definida**. Fonte do sistema na Fase 1; Outfit é candidata.
@@ -36,9 +43,10 @@ Fonte única de verdade. Atualizado ao fim de cada fase. Última atualização: 
 15. Mascote aprovado como provisório: oculto para leitor de tela, nunca único portador de informação.
 16. Logo = mascote + a palavra "Mapuja" em texto.
 17. Fonte do sistema na Fase 1; nenhum arquivo de fonte no repositório.
+18. P12: "Aguardando verificação" só em desenvolvimento, oculto em release; "Data a confirmar" para item verificado sem data oficial, nunca aberto.
 
 ## Perguntas abertas
 - Nenhuma.
 
 ## Fases
-0 plano (aprovada) · 1 base (liberada) · 2 conteúdo · 3 planejamento local · 4 API e conta · 5 dados reais e mapa
+0 plano (aprovada) · 1 base (validada em Android) · 2 conteúdo · 3 planejamento local · 4 API e conta · 5 dados reais e mapa
