@@ -45,9 +45,20 @@ export default function BoasVindas() {
           <Text style={texto.secundario}>Serve só para ordenar o conteúdo. Fica guardado neste aparelho.</Text>
           <View accessibilityRole="radiogroup" style={styles.grade}>
             {ETAPAS.map((e) => (
-              <Chip key={e.id} papel="radio" rotulo={e.nome} selecionado={etapa === e.id} aoTocar={() => setEtapa(e.id)} />
+              <Chip
+                key={e.id}
+                papel="radio"
+                rotulo={e.nome}
+                selecionado={etapa === e.id}
+                aoTocar={() => setEtapa(e.id)}
+              />
             ))}
-            <Chip papel="radio" rotulo="Prefiro não dizer" selecionado={etapa === null} aoTocar={() => setEtapa(null)} />
+            <Chip
+              papel="radio"
+              rotulo="Prefiro não dizer"
+              selecionado={etapa === null}
+              aoTocar={() => setEtapa(null)}
+            />
           </View>
           <Botao rotulo="Continuar" aoTocar={() => setPasso(2)} />
         </>

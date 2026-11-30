@@ -18,7 +18,11 @@ export function Chip({ rotulo, selecionado, aoTocar, papel = 'button' }: Props) 
       accessibilityState={estado}
       accessibilityLabel={rotulo}
       onPress={aoTocar}
-      style={({ pressed }) => [styles.chip, selecionado ? styles.ligado : styles.desligado, pressed && styles.pressionado]}
+      style={({ pressed }) => [
+        styles.chip,
+        selecionado ? styles.ligado : styles.desligado,
+        pressed && styles.pressionado,
+      ]}
     >
       <Text testID="chip-rotulo" style={[styles.texto, { color: selecionado ? cores.creme : cores.marinho }]}>
         {selecionado ? `✓ ${rotulo}` : rotulo}

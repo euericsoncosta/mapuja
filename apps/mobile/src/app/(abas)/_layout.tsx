@@ -17,7 +17,7 @@ const abas: { nome: string; titulo: string; icone: NomeIcone; iconeAtivo: NomeIc
 
 /** 4 abas com rótulo sempre visível. Aba ativa em laranja escuro (D4). */
 export default function LayoutAbas() {
-  const { estado, recarregar } = usePreferencias();
+  const { estado, preferencias, recarregar } = usePreferencias();
   if (estado.tipo === 'carregando') {
     return (
       <SafeAreaView style={{ flex: 1, backgroundColor: cores.creme }}>
@@ -33,7 +33,7 @@ export default function LayoutAbas() {
     );
   }
   // Primeiro acesso: etapa e interesses, em 2 passos.
-  if (!estado.preferencias.concluido) return <Redirect href="/boas-vindas" />;
+  if (!preferencias.concluido) return <Redirect href="/boas-vindas" />;
 
   return (
     <Tabs

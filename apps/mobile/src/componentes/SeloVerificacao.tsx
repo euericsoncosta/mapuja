@@ -11,9 +11,24 @@ const config: Record<
   { rotulo: string; frente: string; fundo: string; icone: keyof typeof Ionicons.glyphMap }
 > = {
   verificado: { rotulo: 'Verificado', frente: cores.sucesso, fundo: cores.sucessoFundo, icone: 'checkmark-circle' },
-  vencido: { rotulo: 'Verificação vencida: confira na fonte', frente: cores.erro, fundo: cores.erroFundo, icone: 'alert-circle' },
-  exemplo: { rotulo: 'EXEMPLO: não é informação real', frente: cores.exemploTexto, fundo: cores.exemploFundo, icone: 'flask' },
-  aguardando: { rotulo: 'Aguardando verificação (só aparece em desenvolvimento)', frente: cores.marinho, fundo: cores.azulClaro, icone: 'time' },
+  vencido: {
+    rotulo: 'Verificação vencida: confira na fonte',
+    frente: cores.erro,
+    fundo: cores.erroFundo,
+    icone: 'alert-circle',
+  },
+  exemplo: {
+    rotulo: 'EXEMPLO: não é informação real',
+    frente: cores.exemploTexto,
+    fundo: cores.exemploFundo,
+    icone: 'flask',
+  },
+  aguardando: {
+    rotulo: 'Aguardando verificação (só aparece em desenvolvimento)',
+    frente: cores.marinho,
+    fundo: cores.azulClaro,
+    icone: 'time',
+  },
 };
 
 /** Selo de verificação. A situação é dita em texto, nunca só pela cor. */

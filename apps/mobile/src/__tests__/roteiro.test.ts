@@ -1,6 +1,13 @@
 // Confere, com o conteúdo EXEMPLO empacotado, o que docs/TESTES-FASE-2.md promete.
 import { conteudo } from '../conteudo';
-import { buscar, categoriaParaDescobrir, filtrar, FILTROS_VAZIOS, ordenarPorInteresse, proximosPrazos } from '../conteudo/busca';
+import {
+  buscar,
+  categoriaParaDescobrir,
+  filtrar,
+  FILTROS_VAZIOS,
+  ordenarPorInteresse,
+  proximosPrazos,
+} from '../conteudo/busca';
 
 const p = { etapa: 'medio' as const, interesses: ['olimpiadas', 'ciencias'] };
 const itens = ordenarPorInteresse(conteudo.itens, p);
@@ -14,5 +21,13 @@ it('roteiro da Fase 2 bate com o conteúdo', () => {
   expect(buscar(itens, 'estagio', conteudo.categorias).map((i) => i.categoria)).toEqual(['estagio', 'estagio']);
   expect(buscar(itens, 'CIÊNCIAS', conteudo.categorias)).toEqual(buscar(itens, 'ciencias', conteudo.categorias));
   expect(filtrar(itens, { ...FILTROS_VAZIOS, situacao: 'exemplo' })).toHaveLength(14);
-  expect(conteudo.categorias.map((c) => c.id)).toEqual(['enem', 'sisu-prouni', 'uece', 'olimpiadas', 'estagio', 'cursos', 'faculdades']);
+  expect(conteudo.categorias.map((c) => c.id)).toEqual([
+    'enem',
+    'sisu-prouni',
+    'uece',
+    'olimpiadas',
+    'estagio',
+    'cursos',
+    'faculdades',
+  ]);
 });

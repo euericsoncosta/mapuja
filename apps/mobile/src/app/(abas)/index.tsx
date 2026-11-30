@@ -11,10 +11,16 @@ import { useSemConexao } from '../../componentes/useSemConexao';
 import { conteudo, itensVisiveis } from '../../conteudo';
 import { categoriaParaDescobrir, ordenarPorInteresse, proximosPrazos } from '../../conteudo/busca';
 import { usePreferencias } from '../../preferencias/PreferenciasContext';
+import { CartaoCompromisso, CartaoPrazo } from '../../componentes/CartoesAgenda';
+import { useDados } from '../../dados/DadosContext';
+import { hoje } from '../../dados/datas';
+import { proximosCompromissos } from '../../dados/operacoes';
+import { prazosDeSalvos } from '../../dados/sugestao';
 import { cores, espaco, medidas, texto } from '../../tema/tokens';
 
 export default function Inicio() {
   const { preferencias } = usePreferencias();
+  const { dados } = useDados();
   const semConexao = useSemConexao();
   const [busca, setBusca] = useState('');
   const nomes = useMemo(() => new Map(conteudo.categorias.map((c) => [c.id, c.nome])), []);
@@ -25,6 +31,11 @@ export default function Inicio() {
   );
   const destaques = itens.filter((i) => i.destaque).slice(0, 3);
   const prazos = proximosPrazos(itens);
+  const dia = hoje();
+  const meusProximos = proximosCompromissos(dados, dia);
+  const prazosSalvos = prazosDeSalvos(dados, itens)
+    .filter((p) => p.data && p.data >= dia)
+    .slice(0, 3);
   const descobrir = categoriaParaDescobrir(conteudo.categorias, itens, preferencias.interesses);
   const exemploDescoberta = descobrir ? itens.find((i) => i.categoria === descobrir.id) : undefined;
 
@@ -67,6 +78,21 @@ export default function Inicio() {
         autoCorrect={false}
       />
       {busca.trim() ? <Botao rotulo={`Buscar “${busca.trim()}”`} aoTocar={pesquisar} /> : null}
+
+      {meusProximos.length || prazosSalvos.length ? (
+        <>
+          <Text accessibilityRole="header" style={texto.subtitulo}>
+            Na sua agenda
+          </Text>
+          {meusProximos.map((c) => (
+            <CartaoCompromisso key={c.id} c={c} mostrarData />
+          ))}
+          {prazosSalvos.map((p) => (
+            <CartaoPrazo key={p.itemId} p={p} mostrarData />
+          ))}
+          <Botao rotulo="Abrir agenda" variante="secundario" aoTocar={() => router.navigate('/agenda')} />
+        </>
+      ) : null}
 
       <Text accessibilityRole="header" style={texto.subtitulo}>
         Destaques

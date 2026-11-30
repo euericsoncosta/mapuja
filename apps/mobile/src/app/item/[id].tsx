@@ -2,6 +2,9 @@ import { router, Stack, useLocalSearchParams } from 'expo-router';
 import type { ReactNode } from 'react';
 import { Linking, StyleSheet, Text, View } from 'react-native';
 import { Botao } from '../../componentes/Botao';
+import { BotaoSalvar } from '../../componentes/BotaoSalvar';
+import { useDados } from '../../dados/DadosContext';
+import { estaSalvo } from '../../dados/operacoes';
 import { AvisoSemConexao, EstadoErro } from '../../componentes/Estados';
 import { SeloPrazo } from '../../componentes/SeloPrazo';
 import { SeloVerificacao } from '../../componentes/SeloVerificacao';
@@ -58,6 +61,7 @@ function Datas({ item }: { item: ItemConteudo }) {
 export default function Detalhe() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const semConexao = useSemConexao();
+  const { dados } = useDados();
   const item = itensVisiveis(conteudo.itens, { desenvolvimento: __DEV__ }).find((i) => i.id === id);
 
   if (!item) {
@@ -83,12 +87,25 @@ export default function Detalhe() {
     <Tela>
       <Stack.Screen options={{ title: categoria }} />
       <SeloVerificacao situacao={verificacao} verificadoEm={item.verificado_em} />
-      <SeloPrazo situacao={situacaoPrazo(item)} inscricaoInicio={item.inscricao_inicio} inscricaoFim={item.inscricao_fim} />
+      <SeloPrazo
+        situacao={situacaoPrazo(item)}
+        inscricaoInicio={item.inscricao_inicio}
+        inscricaoFim={item.inscricao_fim}
+      />
       <Text accessibilityRole="header" style={texto.titulo}>
         {item.titulo}
       </Text>
       <Text style={texto.secundario}>{item.resumo}</Text>
       <Text style={texto.legenda}>Para: {publico}</Text>
+      <BotaoSalvar itemId={item.id} titulo={item.titulo} />
+      {estaSalvo(dados, item.id) && item.tipo !== 'guia' ? (
+        <Botao
+          rotulo="Adicionar à agenda"
+          variante="secundario"
+          dica="Mostra um rascunho do compromisso antes de adicionar"
+          aoTocar={() => router.push({ pathname: '/sugestao/[itemId]', params: { itemId: item.id } })}
+        />
+      ) : null}
 
       <Secao titulo="Explicação">
         <TextoMarkdown md={item.corpo} />
@@ -123,7 +140,9 @@ export default function Detalhe() {
             />
           </>
         ) : (
-          <Text style={texto.corpo}>Sem link público. Origem informada pelo curador: {item.origem_referencia ?? 'não informada'}.</Text>
+          <Text style={texto.corpo}>
+            Sem link público. Origem informada pelo curador: {item.origem_referencia ?? 'não informada'}.
+          </Text>
         )}
         {item.origem_referencia && item.fonte_url ? (
           <Text style={texto.legenda}>Origem: {item.origem_referencia}</Text>
@@ -147,6 +166,12 @@ const styles = StyleSheet.create({
     borderTopWidth: 1,
     borderTopColor: cores.borda,
   },
-  aviso: { color: cores.exemploTexto, fontWeight: '700', backgroundColor: cores.exemploFundo, padding: espaco.s, borderRadius: 8 },
+  aviso: {
+    color: cores.exemploTexto,
+    fontWeight: '700',
+    backgroundColor: cores.exemploFundo,
+    padding: espaco.s,
+    borderRadius: 8,
+  },
   verificacao: { fontWeight: '700', minHeight: medidas.toqueMinimo / 2 },
 });
