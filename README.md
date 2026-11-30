@@ -43,7 +43,7 @@ cd mapuja
 npm run setup
 ```
 
-No fim deve aparecer `Conteúdo OK: 4 item(ns) (4 EXEMPLO)`.
+No fim deve aparecer `Conteúdo OK: 14 item(ns) (14 EXEMPLO)`.
 
 ### 4. Abrir no celular
 
