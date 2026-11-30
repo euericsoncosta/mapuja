@@ -9,7 +9,8 @@ Fonte única de verdade, em no máximo 1 página. Atualizado ao fim de cada tare
 - App Android (Expo SDK 58, TypeScript, Expo Router), offline e sem login: tema único com contraste testado; 4 abas; primeiro acesso (etapa e interesses); Início; Explorar com filtros e busca sem acento; detalhe com selos; salvos; agenda; sugestão de compromisso; objetivos; "Apagar meus dados".
 - Dados do estudante só no aparelho, em esquema versionado (v2) com migração testada.
 - Conteúdo em `content/` (14 itens, **todos EXEMPLO**), importador com validação.
-- `npm run test` (17 testes de scripts e 128 do app) e `npm run typecheck` passando na `main`, em clone limpo com `core.autocrlf=true`.
+- `npm run test` e `npm run typecheck` passando, verificados no GitHub em Windows e Linux. A verificação inclui o passo "Arquivos proibidos no Git" (repositório público).
+- Conteúdo aguardando verificação: **0 itens** (todo o conteúdo é EXEMPLO).
 - Documentação da equipe: `GUIA-DA-EQUIPE`, `TAREFAS`, `PROMPT-BASE`, `CONFIGURAR-GITHUB`, `CONTRIBUTING`; modelos de PR e issue; verificação automática (`.github/workflows/verificacao.yml`).
 
 ## Validado em Android real (pelo responsável, no Expo Go)
@@ -29,13 +30,13 @@ Comandos de PowerShell do README funcionaram no Windows.
 - Mascote **provisório**: confirmar a origem das imagens com a equipe de design antes de qualquer loja. Fonte ainda não definida (sistema; Outfit candidata).
 
 ## Trabalho iniciado e não integrado
-- Branch `claude/p1-api-conteudo`: rascunho interrompido da Etapa P1 (pacote compartilhado de regras, esquema Prisma, migração inicial). Não revisado. Ver pergunta D3 do PLANO.
+- Branch `claude/p1-api-conteudo`, rascunho da Etapa P1. **Decisão D3: aproveitar.** A equipe continua a partir dele: primeiro a T10 (PR só de `packages/conteudo`), depois a T10b (uma fonte das regras de selo, revisão obrigatória do responsável). O que existe e o que nunca foi testado: PLANO, B2.3.
 
 ## Decisões fechadas
-Lista completa: `docs/PLANO.md`, Parte C. Em 30/11/2026 o responsável alterou a decisão "sem área administrativa nas primeiras fases": o painel web do curador foi antecipado e **não cria nenhum dado de aluno**.
+Lista completa: `docs/PLANO.md`, Parte C. Em 30/11/2026 o responsável alterou a decisão "sem área administrativa nas primeiras fases": o painel web do curador foi antecipado e **não cria nenhum dado de aluno**. Também em 30/11/2026: D3 (aproveitar o branch da P1) e o texto dos rascunhos de conteúdo (PLANO B3.1).
 
 ## Perguntas abertas
-`docs/PLANO.md`, Parte D. As mais urgentes: **D2** (trocar o branch padrão do GitHub para `main`), **D1** (colar o texto do pedido de rascunhos de conteúdo) e **D3** (aproveitar o rascunho da P1).
+`docs/PLANO.md`, Parte D. A mais urgente é a **D2**: em 30/11/2026, depois do aviso de troca, o branch padrão do GitHub **ainda era `claude/compassionate-knuth-ol57yc`** (clone sem `-b` e API). Antes dos rascunhos (B3): **D10** (categoria do FIES) e **D11** ("data a confirmar" em rascunho). D1 e D3 foram decididas em 30/11/2026.
 
 ## Fases
-0 plano · 1 base ✔ · 2 conteúdo ✔ · 3 planejamento local ✔ (✔ = validada em Android) · B1 primeiras tarefas · B2 painel do curador (P1, P2, P3) · B3 rascunhos · B4 notificação · B5 conta (após revisão jurídica) · B6 oportunidades e mapa
+0 plano · 1 base ✔ · 2 conteúdo ✔ · 3 planejamento local ✔ (✔ = validada em Android) · B1 primeiras tarefas · B2 painel do curador (P1, P2, P3) · B3 rascunhos (depois da P2) · B4 notificação · B5 conta (após revisão jurídica) · B6 oportunidades e mapa

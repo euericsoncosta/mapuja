@@ -37,7 +37,7 @@ Também validado em aparelho: comandos de PowerShell do README no Windows; corre
 
 ### Iniciado e NÃO integrado
 
-- Branch `claude/p1-api-conteudo`: rascunho interrompido da Etapa P1 (pacote compartilhado `packages/conteudo`, esquema Prisma e migração inicial). Não revisado. Ver `apps/api/README.md` nesse branch e a pergunta D3.
+- Branch `claude/p1-api-conteudo`: rascunho interrompido da Etapa P1. **Decisão D3 (30/11/2026): APROVEITAR.** O branch fica preservado e a equipe continua a partir dele (ver B2.3).
 
 ### Conteúdo
 
@@ -51,7 +51,7 @@ Ordem e motivo:
 
 1. **Boas primeiras tarefas** (`docs/TAREFAS.md`): a equipe conhece o código com risco baixo antes de mexer em servidor.
 2. **Painel web do curador (P1, P2, P3), uso local**: o app só tem valor com conteúdo real verificado, e o curador precisa de uma ferramenta melhor que editar arquivos. P1 vem antes de P2 (o painel precisa da API) e P3 por último (o app só lê da API quando ela existir).
-3. **Rascunhos de conteúdo para verificação do curador**: com o painel pronto, existe onde revisar rascunhos com segurança (marca `[CONFIRMAR NA FONTE]` bloqueia a publicação).
+3. **Rascunhos de conteúdo para verificação do curador** (depois da P2): com o painel pronto, a revisão dos rascunhos é feita por ele, com segurança (a marca `[CONFIRMAR NA FONTE]` bloqueia a publicação).
 4. **Notificação local**: melhora o lembrete, mas só faz sentido quando houver prazos reais na agenda.
 5. **Conta de estudante**: só depois da revisão jurídica (dados de menores, LGPD).
 6. **Oportunidades reais e mapa**: dependem de fonte de dados confiável e de provedor de mapa aprovado.
@@ -71,7 +71,7 @@ Esforço: **ESTIMATIVA** do assistente, em semanas de trabalho de uma equipe peq
 
 - **Objetivo:** o conteúdo passa a ser cadastrado, verificado e publicado por um painel web, com a API e o banco como fonte de verdade. Uso **apenas local**; nada é publicado na internet.
 - **Entregar, aceite e regras:** o texto integral do pedido do responsável está abaixo (B2.1). As etapas são P1 (API e banco), P2 (painel) e P3 (app lendo da API); ao fim de cada uma, PR sem merge e parada para revisão.
-- **Dependências:** B1; Docker Desktop instalado no Windows do responsável; decisão D3 (aproveitar ou não o rascunho da P1).
+- **Dependências:** B1; Docker Desktop instalado no Windows do responsável. Ponto de partida: branch `claude/p1-api-conteudo` (decisão D3, B2.3).
 - **Riscos:**
   - segurança do login (senha, sessão, limite de tentativas);
   - um painel aberto na internet sem proteção (por isso só local);
@@ -149,21 +149,68 @@ Ponto de partida para a equipe discutir com o responsável:
 - **Item EXEMPLO:** publicação controlada por variável de ambiente (`PUBLICAR_EXEMPLO`), ligada só em desenvolvimento (pergunta D4).
 - **Formato único de erro:** `{ "erro": { "codigo": "...", "mensagem": "...", "detalhes": [{ "campo": "...", "mensagem": "..." }] } }`.
 
+#### B2.3 Ponto de partida da P1: branch `claude/p1-api-conteudo` (decisão D3: aproveitar)
+
+| | Situação |
+|---|---|
+| **Existe** | `packages/conteudo`: regras do importador extraídas para um pacote compartilhado (`validarCampos`, `lerPasta`, `normalizarItem`), mais situação de verificação e prazo, marca `[CONFIRMAR NA FONTE]` e motivos para não publicar. O importador (`npm run content`) já usa o pacote |
+| **Existe** | `apps/api/prisma/schema.prisma` (conteúdo, categoria, curador, sessão, registro de auditoria; estados rascunho, publicado e arquivado) e a migração inicial `prisma/migrations/20261130135957_inicial` |
+| **Existe** | Dependências da API: Express 5, Prisma 7.10.1 com `@prisma/adapter-pg` e `pg`, zod, helmet, cors e express-rate-limit; para desenvolvimento, prisma, tsx, typescript, supertest e tipos. Todas MIT ou Apache-2.0 |
+| **Falta** | Docker Compose e `.env.example`; rotas, controllers, services e models; login e sessão; regras de publicação nas rotas; sincronização; carga inicial e exportação; `docs/API.md`; `docs/HOSPEDAGEM.md`; todos os testes da API |
+| **Testado** | Só o importador usando o pacote: os 15 testes do importador e os 2 de dependências passaram nesse branch. A migração foi aplicada uma vez num PostgreSQL 16 local temporário (sem Docker) |
+| **Nunca testado** | As funções novas do pacote (`situacao.mjs`: `situacaoPrazo`, `diasParaVencer`, `camposComMarcaPendente`, `motivosParaNaoPublicar`) não têm nenhum teste; o esquema Prisma não foi revisado por ninguém; nada rodou no Windows nem com Docker; o branch está atrás da `main` (não tem a documentação da passagem) |
+
+Ordem das primeiras tarefas da P1 (detalhe em `docs/TAREFAS.md`, bloco 1):
+1. **T10:** atualizar o branch com a `main`, revisar o esquema e a migração, e abrir um PR **só do pacote `packages/conteudo`**, pequeno e separado do resto.
+2. **T10b (avançada, revisão obrigatória do responsável):** o app (`apps/mobile/src/conteudo/situacao.ts`) passa a usar o mesmo pacote de regras. Fica **uma** fonte das regras de selo e situação, com teste que falha se importador, app e API divergirem. Vem **antes das rotas**.
+
 ### B3. Rascunhos de conteúdo para verificação do curador
 
-- **Objetivo:** acelerar o cadastro de conteúdo real. Rascunhos chegam ao painel com a marca `[CONFIRMAR NA FONTE]` em todo dado não conferido, e **só o curador** confirma na fonte e publica.
-- **Entregar, aceite e regras:** **A DEFINIR.** O texto integral do pedido do responsável sobre rascunhos de conteúdo **não está neste repositório nem no histórico disponível ao assistente**. O responsável precisa colar esse texto aqui, na seção B3.1 (pergunta D1).
-- **O que já está decidido e vale:**
-  - item com marca `[CONFIRMAR NA FONTE]` não publica;
-  - o painel nunca busca nem sugere dado real por conta própria;
-  - ninguém inventa dado real.
-- **Dependências:** B2 (P1 e P2).
-- **Riscos:** rascunho com dado errado ser publicado. Isso é mitigado pela marca obrigatória e pela confirmação do curador.
-- **Esforço:** a definir quando o texto existir (ESTIMATIVA impossível sem o escopo).
+- **Ordem:** **depois da Etapa P2** do painel, para a revisão dos rascunhos ser feita pelo painel.
+- **Objetivo:** acelerar o conteúdo inicial. Quem redige (aluno ou agente de IA) escreve rascunhos de conteúdo real **sem nunca marcá-los como verificados**; verificação e publicação são do curador.
+- **Entregar, regras e aceite:** texto integral do responsável em B3.1. Tarefas em `docs/TAREFAS.md`, bloco 4.
+- **Dependências:** B2 (P1 e P2). Perguntas D10 e D11.
+- **Riscos:**
+  - um dado escrito de memória (data, taxa, nota de corte) passar sem conferência; mitigado pela marca obrigatória, pelo bloqueio no importador e na API, e pela lista "PARA O CURADOR CONFERIR";
+  - a lista para o curador aparecer para o estudante; o app precisa esconder esse comentário.
+- **Esforço:** 2 a 3 semanas de redação e ferramenta, mais o tempo de conferência do curador (ESTIMATIVA).
 
 #### B3.1 Pedido integral do responsável (rascunhos de conteúdo)
 
-**PENDENTE:** o responsável cola aqui o texto original.
+> Texto enviado pelo responsável, copiado sem alteração.
+
+```
+CONTEÚDO INICIAL: RASCUNHOS PARA VERIFICAÇÃO DO CURADOR
+Quem redige (aluno ou agente de IA) pode escrever rascunhos de conteúdo real, mas nunca marcá-los como verificados. Verificação e publicação são do curador.
+
+O que redigir (texto explicativo, estável): guias de ENEM (o que é e como se inscrever), SISU, Prouni, FIES, vestibular da UECE, um guia geral de olimpíadas científicas e um de estágio para estudante de curso técnico. Linguagem simples, etapas numeradas, requisitos.
+
+Regras:
+1. Todo rascunho entra SEM verificado_em, em "aguardando verificação" (oculto em release).
+2. Não escrever de memória nenhuma data, prazo, taxa, nota de corte, número de vagas, percentual ou regra que mude por edição. Nesses pontos usar "data a confirmar" ou a marca [CONFIRMAR NA FONTE: o que conferir].
+3. Em fonte_url, apenas o endereço que se acredita ser o portal oficial do órgão responsável, marcado "a confirmar pelo curador".
+4. No topo de cada guia, em comentário que o app não mostra, a lista "PARA O CURADOR CONFERIR": cada afirmação factual a checar, em ordem, com o que procurar na fonte.
+5. Separar explicação geral de regra oficial. Na dúvida, tratar como regra oficial e marcar para conferência.
+6. Não criar vaga de estágio, curso recomendado nem faculdade: é escolha do curador. Deixar só os modelos, com um exemplo marcado EXEMPLO.
+
+Eventos: criar os de inscrição do ENEM, SISU, Prouni e UECE só como estrutura, em "data a confirmar", sem data.
+
+Ferramenta para o curador:
+- comando que lista os itens aguardando verificação e todas as marcas [CONFIRMAR NA FONTE], por arquivo;
+- o importador (e a API) recusam item com verificado_em preenchido que ainda contenha a marca;
+- GUIA-CURADOR.md com o fluxo: ler, abrir a fonte, corrigir, apagar as marcas, preencher verificado_em, importar, conferir no celular;
+- aplicar a decisão P13: item real só com rastreabilidade completa e verificação dentro da validade.
+
+Aceite: testes das regras acima, typecheck, clone limpo com autocrlf=true, e ESTADO.md informando quantos itens aguardam verificação.
+```
+
+#### B3.2 Pontos que o código atual ainda não atende (para a equipe saber antes de começar)
+
+- **Marca com descrição.** O texto pede `[CONFIRMAR NA FONTE: o que conferir]`. A regra do pacote compartilhado (branch da P1) só procura `[CONFIRMAR NA FONTE]` exato. É preciso aceitar a forma com dois-pontos e descrição.
+- **"Data a confirmar" em rascunho.** Hoje o importador **recusa** `data_a_confirmar: true` em item real sem `verificado_em` (regra P12: "data a confirmar" é de item já verificado). Os eventos de rascunho do texto precisam exatamente disso. Ver pergunta D11.
+- **Comentário que o app não mostra.** O corpo em Markdown não esconde comentários hoje. A lista "PARA O CURADOR CONFERIR" precisa de um formato (sugestão: comentário HTML `<!-- ... -->`) que o importador retira antes de gerar o conteúdo do app.
+- **FIES não tem categoria.** As 7 categorias atuais não incluem FIES. Ver pergunta D10.
+- **P13.** Hoje um teste exige que todo item seja EXEMPLO. Ele deve ser trocado pela regra "item real só com rastreabilidade completa e verificação dentro da validade", como decidido em P13.
 
 ### B4. Notificação local
 
@@ -225,6 +272,9 @@ Não reabrir sem o responsável. Detalhes na Parte E e no histórico (seção 7)
 | C15 | Notificação local: só em fase própria, nos termos de P15 |
 | C16 | Uma única cópia do React, fixada na raiz, com teste automático |
 | C17 | Fluxo: branch por tarefa, PR com revisão do professor, sem push direto na `main`, sem force push. Nada é "validado" sem teste em aparelho |
+| C18 | D3: aproveitar o branch `claude/p1-api-conteudo`; o primeiro PR da P1 traz só `packages/conteudo`; depois o app passa a usar o mesmo pacote (uma fonte das regras) |
+| C19 | Rascunhos de conteúdo (B3.1): quem redige nunca marca como verificado; nada de data, taxa, nota de corte ou regra de edição escrita de memória; vaga, curso e faculdade são escolha do curador. Começa depois da P2 |
+| C20 | Repositório público: nenhum `.env`, `node_modules` nem pasta gerada no Git, com verificação automática |
 
 ---
 
@@ -232,15 +282,16 @@ Não reabrir sem o responsável. Detalhes na Parte E e no histórico (seção 7)
 
 | # | Pergunta | Quem decide | Recomendação |
 |---|---|---|---|
-| D1 | Texto integral do pedido sobre "rascunhos de conteúdo" (B3.1) | Responsável (colar o texto) | Colar antes de iniciar B3 |
-| D2 | O branch padrão do GitHub é `claude/compassionate-knuth-ol57yc` (Fase 0), não a `main`. Trocar para `main`? | Responsável | Sim, antes da equipe clonar (ver `docs/CONFIGURAR-GITHUB.md`) |
-| D3 | Aproveitar o rascunho da P1 (branch `claude/p1-api-conteudo`) ou recomeçar? | Responsável, ouvindo a equipe | Aproveitar o pacote `packages/conteudo` (testado pelo importador) por um PR revisado; revisar o esquema Prisma antes de usar |
+| — | D1 (texto dos rascunhos) e D3 (aproveitar o branch da P1) foram decididas em 30/11/2026: ver B3.1, B2.3, C18 e C19 | — | — |
+| D2 | Branch padrão do GitHub para `main`. **Conferido em 30/11/2026, depois do aviso de troca: o GitHub ainda mostra `claude/compassionate-knuth-ol57yc`** (clone sem `-b` e API) | Responsável | Refazer o passo 1 de `docs/CONFIGURAR-GITHUB.md` e conferir com um clone sem `-b` |
 | D4 | Permitir publicar itens EXEMPLO no servidor? | Responsável | Só em desenvolvimento (`PUBLICAR_EXEMPLO=true` local; desligado em produção) |
 | D5 | Hospedagem de API, banco e painel (`docs/HOSPEDAGEM.md`, a escrever na P1) | Responsável | Só depois de P1 a P3 validadas localmente |
 | D6 | Origem e direitos das imagens de referência e do mascote antes de qualquer loja | Responsável, com a equipe de design | Confirmar por escrito |
 | D7 | Adotar a fonte Outfit | Responsável | Decidir vendo o app no celular |
 | D8 | Revisão jurídica para conta de estudante | Responsável (com assessoria jurídica) | Antes de qualquer código de conta |
 | D9 | Identificador de pacote e nome na loja | Responsável | Só depois de verificar disponibilidade e direitos |
+| D10 | Em que categoria entra o guia do FIES? As 7 categorias atuais não têm FIES | Responsável | Na categoria "SISU e Prouni", renomeada para "SISU, Prouni e FIES" (o id `sisu-prouni` não muda, para não quebrar itens salvos) |
+| D11 | Os eventos de rascunho do texto da B3 ficam em "data a confirmar" **sem** `verificado_em`, o que a regra P12 (C10) hoje proíbe. Liberar? | Responsável | Sim: aceitar `data_a_confirmar: true` em item "aguardando verificação" (oculto em release); publicar continua exigindo verificação |
 
 ---
 

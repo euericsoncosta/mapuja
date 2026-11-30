@@ -2,6 +2,8 @@
 
 Para quem vai continuar o Mapuja. Você precisa saber o básico de JavaScript, Node, Express e Git. Não precisa conhecer o projeto: este guia explica tudo.
 
+> ⚠️ **O REPOSITÓRIO É PÚBLICO.** Qualquer pessoa na internet vê o código, os commits, os comentários e o seu nome de usuário. **Nunca** coloque senha, chave, arquivo `.env`, dado pessoal ou print com dado pessoal. Se publicar um segredo por engano, avise o professor na hora: apagar não basta, o segredo precisa ser trocado. A verificação automática falha se um `.env`, um `node_modules` ou uma pasta gerada entrar no Git.
+
 Leia nesta ordem: este guia, depois `docs/ESTADO.md` (onde estamos), depois `docs/PLANO.md` (para onde vamos) e `docs/TAREFAS.md` (o que fazer).
 
 ---
@@ -53,6 +55,8 @@ cd mapuja
 ```powershell
 git checkout main
 ```
+
+O `git checkout main` garante que você está no branch certo: enquanto o branch padrão do GitHub não for a `main`, o clone abre outro branch (PLANO, pergunta D2).
 
 ### 3. Instalar dependências e gerar o conteúdo
 
@@ -137,7 +141,7 @@ mapuja/
 │  └─ _modelos/              modelos para o curador (não são importados)
 ├─ scripts/
 │  ├─ conteudo/              importador do conteúdo e seus testes
-│  └─ verificar/             teste que impede cópias duplicadas do React
+│  └─ verificar/             testes: React duplicado e arquivos proibidos no Git
 ├─ design/mascote/           mascote em SVG e PNG
 ├─ docs/                     ESTADO, PLANO, guias, roteiros de teste
 └─ .github/                  modelos de PR e issue, verificação automática
@@ -189,7 +193,7 @@ Hoje **todo o conteúdo é EXEMPLO**. Item real só entra pelas mãos do curador
 | **Nada de dado pessoal de estudante** (nome completo, CPF, endereço, localização precisa) | São dados de menores, protegidos por lei (LGPD); a conta só vem depois de revisão jurídica |
 | **Contraste e acessibilidade** (4,5:1 para texto, alvos de 48 dp, fonte a 150%, TalkBack) | O app precisa servir para quem enxerga pouco ou usa leitor de tela |
 | **Texto branco sobre laranja é proibido** | Dá contraste de 2,56:1, abaixo do mínimo; use marinho sobre laranja |
-| **Nenhum segredo no repositório** (senha, chave, `.env`) | O repositório é público; um segredo publicado precisa ser trocado na hora |
+| **Nenhum segredo no repositório** (senha, chave, `.env`) | **O repositório é público**; um segredo publicado precisa ser trocado na hora |
 | **Nada é "validado" sem teste em aparelho** | Teste automático passando não prova que a tela funciona no celular de verdade |
 
 ---
@@ -303,6 +307,55 @@ Regras para testes:
 - um teste confere **uma** ideia; o nome diz qual;
 - teste de tela usa `@testing-library/react-native` (ver `componentes.test.tsx`; `render` e `fireEvent` precisam de `await`);
 - teste do importador fica em `scripts/conteudo/importar.test.mjs` e usa o executor do próprio Node (`node:test`).
+
+---
+
+## Cuidados para a equipe
+
+Os três pontos em que é mais fácil errar sem perceber.
+
+### 1. Dados guardados no celular (`apps/mobile/src/dados/esquema.ts`)
+
+O que está em jogo: a agenda, os objetivos e os salvos do estudante. Eles existem **só no celular**, não há cópia em lugar nenhum.
+
+- **NÃO faça:**
+  - renomear, remover ou mudar o tipo de um campo de `DadosLocais` sem criar a versão seguinte (`VERSAO_ATUAL + 1`) e uma migração em `MIGRACOES`;
+  - "limpar" dados estranhos apagando o registro inteiro;
+  - testar só com dados novos.
+- **Faça:** nova versão, migração e teste em `src/__tests__/migracao.test.ts`, que parte de dados da versão anterior e confere que nada se perdeu. Peça revisão do professor.
+- **Como perceber que errou:**
+  - o teste de migração falha;
+  - no celular, depois de atualizar o app, a agenda aparece vazia ou volta o primeiro acesso;
+  - o app mostra "Seus dados foram gravados por uma versão mais nova" quando não deveria.
+
+### 2. Regras de selo e situação em mais de um lugar
+
+O que está em jogo: um item vencido, EXEMPLO ou não verificado aparecer como "inscrições abertas" e o estudante confiar numa data errada.
+
+- **NÃO faça:** mudar uma regra de selo só em `scripts/conteudo/importar.mjs` ou só em `apps/mobile/src/conteudo/situacao.ts` (ou só na API). Hoje as regras estão repetidas; a tarefa T10b junta tudo num pacote só.
+- **Faça:** mudar a regra no pacote compartilhado (depois da T10b) ou nos dois lugares ao mesmo tempo, com testes nos dois, e citar no PR.
+- **Como perceber que errou:**
+  - um item EXEMPLO ou vencido aparece com o selo "Inscrições abertas";
+  - o importador aceita um item que o app mostra de um jeito diferente do esperado;
+  - depois da T10b, o teste de equivalência falha.
+
+### 3. Segurança da API e do painel (Etapa P1 em diante)
+
+O que está em jogo: o login do curador e a confiança no conteúdo publicado, num repositório público.
+
+- **NÃO faça:**
+  - commitar `.env`, senha de banco ou chave;
+  - criar rota de curador sem exigir login;
+  - guardar senha sem hash forte;
+  - mostrar no erro se o e-mail existe;
+  - abrir CORS para qualquer origem;
+  - colocar a API ou o painel na internet (por enquanto o uso é **só local**).
+- **Faça:** segredos só em variáveis de ambiente (`.env` fora do Git, `.env.example` sem valores reais); um teste de "sem login responde 401" para cada rota de curador; revisão do professor nas tarefas T16 a T19.
+- **Como perceber que errou:**
+  - a verificação automática falha no passo "Arquivos proibidos no Git";
+  - o GitHub bloqueia o push por segredo (Push protection);
+  - uma rota de curador responde sem cookie de sessão;
+  - a mensagem de login muda conforme o e-mail existe ou não.
 
 ---
 
