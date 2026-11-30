@@ -131,14 +131,23 @@ O importador falha (erro, não aviso) se: faltar campo obrigatório, existir cam
 - A regra continua: **item EXEMPLO ou com verificação vencida nunca aparece como aberto**, em nenhuma categoria.
 - O arquivo-modelo do curador e o guia de preenchimento entram na Fase 1, junto com o importador que os valida.
 
-### 2.5 Dados locais (só no aparelho)
+### 2.5 Dados locais (só no aparelho, esquema versionado)
 
-- `interesses` (Fase 2): lista de ids. Sem nome, sem idade, sem outro dado pessoal.
-- `salvos` (Fase 2): lista de `id` de itens.
-- `agenda` (Fase 3): compromissos `{id, titulo, inicio (ISO 8601 com fuso), item_id?, confirmado}`.
-- `objetivos` (Fase 3): `{id, titulo, passos[{texto, feito}]}`.
+Código: `apps/mobile/src/dados/esquema.ts`. Uma chave no AsyncStorage, `mapuja.dados`, com `versao`.
 
-Nada disso sai do aparelho até a Fase 4.
+| Versão | Fase | Conteúdo |
+|---|---|---|
+| v1 | 2 | chave antiga `mapuja.preferencias.v1`: `{concluido, etapa, interesses}` |
+| v2 | 3 | `{versao: 2, preferencias, salvos[{itemId, salvoEm}], agenda[{id, titulo, tipo, data, hora, notas, concluido, itemId, criadoEm}], objetivos[{id, titulo, passos[{id, texto, feito}], criadoEm}]}` |
+
+- `data` e `hora` são locais de Fortaleza (`AAAA-MM-DD`, `HH:MM`). Tipos de compromisso: inscrição, prova, evento, lembrete, pessoal.
+- Migração: cada versão tem uma função `MIGRACOES[n]` (n → n+1), com teste. A versão nova é gravada **antes** de apagar a antiga.
+- Dado de versão mais nova que o app: nada é sobrescrito; o app pede para atualizar.
+- Dado ilegível: cópia em `mapuja.dados.backup` antes de recomeçar.
+- Campo opcional faltando ganha valor padrão; compromisso só é descartado se não tiver id, título e data válida.
+- Item salvo que sumiu do pacote de conteúdo: o app avisa; o compromisso ligado a ele continua.
+- Nenhum dado pessoal identificável. Título e anotações escritos pelo estudante nunca saem do aparelho e não vão para log (teste automático proíbe `console.*` e chamadas de rede no app).
+- "Apagar meus dados deste aparelho" (Perfil) remove as três chaves.
 
 ---
 
@@ -329,6 +338,7 @@ Scripts na raiz: `setup`, `content`, `mobile`, `mobile:tunel`, `test`, `typechec
 | P11 | Mascote vetorizado | Aprovado como PROVISÓRIO; base com corte reto |
 | P13 | Regra "todo item é EXEMPLO" | Sim: no PR do primeiro item real vira "item real só com rastreabilidade completa e verificação dentro da validade" |
 | P14 | Datas dos EXEMPLO | Ficam no ano 2099 |
+| — | Painel do curador | Em 30/11/2026 o responsável antecipou o painel web do curador (API, banco e painel), sem nenhum dado de aluno; altera a decisão 7 ("sem área administrativa"). Começa depois do merge da Fase 3 |
 | P12 | Selo "aguardando" | Confirmado: item real sem `verificado_em`, visível só em desenvolvimento e oculto em release. Criado o estado "Data a confirmar" (seção 2.3) |
 | D1–D6 | Desvios do design | Todos aprovados; cores medidas viram tokens oficiais; pares de contraste viram teste automático na Fase 1 |
 | P9 | Arquivos de design e autorização | Uso do logo e do mascote autorizado pelo professor Ericson, responsável pelo projeto, em 30/11/2026. Sem os originais, cores extraídas das imagens e mascote vetorizado (seção 3) |
@@ -337,7 +347,7 @@ Scripts na raiz: `setup`, `content`, `mobile`, `mobile:tunel`, `test`, `typechec
 
 | # | Pergunta | Recomendação |
 |---|---|---|
-| — | Nenhuma | — |
+| P15 | Lembrete por notificação do sistema (seção 10): implementar, quando e como? | Não agora. Numa fase própria depois da Fase 3 validada: só notificação **local**, opcional por compromisso, com texto genérico (sem o texto do estudante na tela bloqueada), testando primeiro no Expo Go |
 
 ---
 
@@ -376,3 +386,27 @@ Medida sobrepondo o SVG renderizado à imagem original (fonte: 238 × 156 px, am
   - A base do rosto (pêssego) termina em corte reto; no original ela se funde com o título "Mapuja" e não tem borda definida.
   - O contorno esquerdo da cabeça tem pequenas ondulações que não existem no original.
 - Nenhuma deformação em olhos, contorno ou proporções acima de cerca de 1 px da imagem original; por isso o arquivo foi mantido como PROVISÓRIO em vez de descartado.
+
+---
+
+## 10. Notificação local (só documentado; NÃO implementado na Fase 3)
+
+Na Fase 3, lembrete é só visual dentro do app ("Na sua agenda" na Início e a aba Agenda). Para avisar com notificação do sistema seria preciso:
+
+| Item | O que é | Observação |
+|---|---|---|
+| Dependência | `expo-notifications` (MIT), versão do SDK 58: `~58.1.10` | Faz parte do SDK do Expo |
+| Tipo | Notificação **local** agendada no aparelho | Não usa servidor nem push remoto; nada sai do aparelho |
+| Permissão Android 13+ | `POST_NOTIFICATIONS`, pedida em tempo de execução | O estudante pode negar; o app precisa funcionar igual sem ela |
+| Horário exato (Android 12+) | `SCHEDULE_EXACT_ALARM` / `USE_EXACT_ALARM` | Sem isso, o Android pode atrasar o aviso; para prazo, um aviso com antecedência (ex.: 1 dia antes) tolera atraso |
+| Canal de notificação (Android 8+) | Um canal "Lembretes da agenda" | O estudante controla nas configurações do Android |
+| Reinício do aparelho e app fechado | Comportamento dos agendamentos após reiniciar | **A confirmar no aparelho** |
+| Expo Go | Push **remoto** não funciona no Expo Go no Android desde o SDK 53. Notificação **local** agendada: pelo que conheço funciona no Expo Go | **A confirmar**: a documentação do SDK 58 não pôde ser consultada deste ambiente. Se não funcionar, seria preciso um *development build* (EAS), o que muda o fluxo de teste |
+
+Cuidados se for implementada:
+- Opcional por compromisso, desligada por padrão.
+- Texto genérico na notificação (ex.: "Você tem um compromisso hoje no Mapuja"), porque ela aparece na tela bloqueada; o título escrito pelo estudante não vai para a notificação.
+- Apagar ou editar o compromisso cancela ou reagenda o aviso; "Apagar meus dados" cancela todos.
+- Nunca agendar aviso a partir de data de item EXEMPLO, "data a confirmar", não verificado ou vencido.
+
+Pergunta P15 (seção 7.2).
