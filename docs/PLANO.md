@@ -261,6 +261,15 @@ Como as razões foram calculadas: luminância relativa de cada cor (fórmula da 
 
 Os símbolos dourados têm contorno marinho; o nome na faixa é marinho sobre creme (16:1).
 
+#### Versão monocromática (estilo bordado)
+
+- **PROPOSTA em 30/11/2026**, feita a partir de uma referência de emblema de Enfermagem enviada pelo responsável (coroa de louros aberta no alto, símbolo ao centro, nome em arco embaixo, uma cor só). Desenho próprio, sem copiar a referência.
+- Arquivos em `design/brasoes/monocromatico/`: um SVG por curso e PNG 1x (240 px), 2x e 3x transparentes. Prévia: `docs/brasoes-cursos-monocromatico.png`.
+- Uma cor só, na cor do curso (tabela acima). O desenho é recortado por máscara, então os vazados ficam transparentes e funcionam sobre qualquer fundo. Para trocar a cor, basta mudar o `fill` do retângulo no SVG (ex.: branco sobre fundo escuro, como na prévia).
+- Serve para bordado em uniforme, camiseta, carimbo e impressão em uma cor. Mesmos símbolos da versão com escudo; em Enfermagem só a lâmpada, como na referência.
+- Nome em arco: letras em curvas, fonte **Outfit** (SIL OFL 1.1), a mesma candidata da seção 3.4.
+- **Falta decidir:** qual estilo vira o oficial (escudo, monocromático ou os dois para usos diferentes).
+
 ---
 
 ## 4. Acessibilidade: como será verificado
