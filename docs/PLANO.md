@@ -169,7 +169,7 @@ Ordem das primeiras tarefas da P1 (detalhe em `docs/TAREFAS.md`, bloco 1):
 - **Ordem:** **depois da Etapa P2** do painel, para a revisão dos rascunhos ser feita pelo painel.
 - **Objetivo:** acelerar o conteúdo inicial. Quem redige (aluno ou agente de IA) escreve rascunhos de conteúdo real **sem nunca marcá-los como verificados**; verificação e publicação são do curador.
 - **Entregar, regras e aceite:** texto integral do responsável em B3.1. Tarefas em `docs/TAREFAS.md`, bloco 4.
-- **Dependências:** B2 (P1 e P2). Perguntas D10 e D11.
+- **Dependências:** B2 (P1 e P2). Decisões D10 e D11 (C21 e C22).
 - **Riscos:**
   - um dado escrito de memória (data, taxa, nota de corte) passar sem conferência; mitigado pela marca obrigatória, pelo bloqueio no importador e na API, e pela lista "PARA O CURADOR CONFERIR";
   - a lista para o curador aparecer para o estudante; o app precisa esconder esse comentário.
@@ -177,7 +177,7 @@ Ordem das primeiras tarefas da P1 (detalhe em `docs/TAREFAS.md`, bloco 1):
 
 #### B3.1 Pedido integral do responsável (rascunhos de conteúdo)
 
-> Texto enviado pelo responsável, copiado sem alteração.
+> Texto enviado pelo responsável. **Corrigido pela decisão D11 (30/11/2026)** na linha "Eventos" e com uma nota na regra 2; o texto original da linha corrigida está logo abaixo do bloco.
 
 ```
 CONTEÚDO INICIAL: RASCUNHOS PARA VERIFICAÇÃO DO CURADOR
@@ -188,12 +188,13 @@ O que redigir (texto explicativo, estável): guias de ENEM (o que é e como se i
 Regras:
 1. Todo rascunho entra SEM verificado_em, em "aguardando verificação" (oculto em release).
 2. Não escrever de memória nenhuma data, prazo, taxa, nota de corte, número de vagas, percentual ou regra que mude por edição. Nesses pontos usar "data a confirmar" ou a marca [CONFIRMAR NA FONTE: o que conferir].
+   [Nota D11: aqui "data a confirmar" é texto no corpo do guia. O CAMPO data_a_confirmar não é usado em rascunho; quem marca é o curador, ao verificar.]
 3. Em fonte_url, apenas o endereço que se acredita ser o portal oficial do órgão responsável, marcado "a confirmar pelo curador".
 4. No topo de cada guia, em comentário que o app não mostra, a lista "PARA O CURADOR CONFERIR": cada afirmação factual a checar, em ordem, com o que procurar na fonte.
 5. Separar explicação geral de regra oficial. Na dúvida, tratar como regra oficial e marcar para conferência.
 6. Não criar vaga de estágio, curso recomendado nem faculdade: é escolha do curador. Deixar só os modelos, com um exemplo marcado EXEMPLO.
 
-Eventos: criar os de inscrição do ENEM, SISU, Prouni e UECE só como estrutura, em "data a confirmar", sem data.
+Eventos: criar os de inscrição do ENEM, SISU, Prouni e UECE só como estrutura, em "aguardando verificação" (sem verificado_em), SEM data e SEM o campo data_a_confirmar. Só o curador, ao verificar, define a data ou marca "data a confirmar". [Corrigido pela decisão D11]
 
 Ferramenta para o curador:
 - comando que lista os itens aguardando verificação e todas as marcas [CONFIRMAR NA FONTE], por arquivo;
@@ -204,12 +205,14 @@ Ferramenta para o curador:
 Aceite: testes das regras acima, typecheck, clone limpo com autocrlf=true, e ESTADO.md informando quantos itens aguardam verificação.
 ```
 
+Linha "Eventos" no texto original, antes da D11: *Eventos: criar os de inscrição do ENEM, SISU, Prouni e UECE só como estrutura, em "data a confirmar", sem data.*
+
 #### B3.2 Pontos que o código atual ainda não atende (para a equipe saber antes de começar)
 
 - **Marca com descrição.** O texto pede `[CONFIRMAR NA FONTE: o que conferir]`. A regra do pacote compartilhado (branch da P1) só procura `[CONFIRMAR NA FONTE]` exato. É preciso aceitar a forma com dois-pontos e descrição.
-- **"Data a confirmar" em rascunho.** Hoje o importador **recusa** `data_a_confirmar: true` em item real sem `verificado_em` (regra P12: "data a confirmar" é de item já verificado). Os eventos de rascunho do texto precisam exatamente disso. Ver pergunta D11.
+- **"Data a confirmar" em rascunho (resolvido pela D11).** A regra P12 prevalece: o importador continua recusando `data_a_confirmar: true` em item sem `verificado_em`. Eventos de rascunho entram só como "aguardando verificação", sem data e sem o campo. Nenhuma mudança de regra é necessária, só um teste que prove isso (T52).
 - **Comentário que o app não mostra.** O corpo em Markdown não esconde comentários hoje. A lista "PARA O CURADOR CONFERIR" precisa de um formato (sugestão: comentário HTML `<!-- ... -->`) que o importador retira antes de gerar o conteúdo do app.
-- **FIES não tem categoria.** As 7 categorias atuais não incluem FIES. Ver pergunta D10.
+- **FIES (resolvido pela D10).** Entra na categoria existente `sisu-prouni`, com o rótulo visível trocado para "SISU, Prouni e FIES" (tarefa T09).
 - **P13.** Hoje um teste exige que todo item seja EXEMPLO. Ele deve ser trocado pela regra "item real só com rastreabilidade completa e verificação dentro da validade", como decidido em P13.
 
 ### B4. Notificação local
@@ -275,6 +278,8 @@ Não reabrir sem o responsável. Detalhes na Parte E e no histórico (seção 7)
 | C18 | D3: aproveitar o branch `claude/p1-api-conteudo`; o primeiro PR da P1 traz só `packages/conteudo`; depois o app passa a usar o mesmo pacote (uma fonte das regras) |
 | C19 | Rascunhos de conteúdo (B3.1): quem redige nunca marca como verificado; nada de data, taxa, nota de corte ou regra de edição escrita de memória; vaga, curso e faculdade são escolha do curador. Começa depois da P2 |
 | C20 | Repositório público: nenhum `.env`, `node_modules` nem pasta gerada no Git, com verificação automática |
+| C21 | D10: o FIES não ganha categoria nova; entra em `sisu-prouni`, cujo rótulo visível passa a ser "SISU, Prouni e FIES". O identificador interno não muda |
+| C22 | D11: a regra P12 prevalece. Rascunho de evento entra como "aguardando verificação", sem data e sem o campo `data_a_confirmar`; só o curador, ao verificar, define a data ou marca "data a confirmar" |
 
 ---
 
@@ -282,7 +287,7 @@ Não reabrir sem o responsável. Detalhes na Parte E e no histórico (seção 7)
 
 | # | Pergunta | Quem decide | Recomendação |
 |---|---|---|---|
-| — | D1 (texto dos rascunhos) e D3 (aproveitar o branch da P1) foram decididas em 30/11/2026: ver B3.1, B2.3, C18 e C19 | — | — |
+| — | D1 (texto dos rascunhos), D3 (aproveitar o branch da P1), D10 (FIES) e D11 (eventos de rascunho) foram decididas em 30/11/2026: ver B3.1, B2.3 e C18 a C22 | — | — |
 | D2 | Branch padrão do GitHub para `main`. **Conferido em 30/11/2026, depois do aviso de troca: o GitHub ainda mostra `claude/compassionate-knuth-ol57yc`** (clone sem `-b` e API) | Responsável | Refazer o passo 1 de `docs/CONFIGURAR-GITHUB.md` e conferir com um clone sem `-b` |
 | D4 | Permitir publicar itens EXEMPLO no servidor? | Responsável | Só em desenvolvimento (`PUBLICAR_EXEMPLO=true` local; desligado em produção) |
 | D5 | Hospedagem de API, banco e painel (`docs/HOSPEDAGEM.md`, a escrever na P1) | Responsável | Só depois de P1 a P3 validadas localmente |
@@ -290,8 +295,6 @@ Não reabrir sem o responsável. Detalhes na Parte E e no histórico (seção 7)
 | D7 | Adotar a fonte Outfit | Responsável | Decidir vendo o app no celular |
 | D8 | Revisão jurídica para conta de estudante | Responsável (com assessoria jurídica) | Antes de qualquer código de conta |
 | D9 | Identificador de pacote e nome na loja | Responsável | Só depois de verificar disponibilidade e direitos |
-| D10 | Em que categoria entra o guia do FIES? As 7 categorias atuais não têm FIES | Responsável | Na categoria "SISU e Prouni", renomeada para "SISU, Prouni e FIES" (o id `sisu-prouni` não muda, para não quebrar itens salvos) |
-| D11 | Os eventos de rascunho do texto da B3 ficam em "data a confirmar" **sem** `verificado_em`, o que a regra P12 (C10) hoje proíbe. Liberar? | Responsável | Sim: aceitar `data_a_confirmar: true` em item "aguardando verificação" (oculto em release); publicar continua exigindo verificação |
 
 ---
 
