@@ -338,6 +338,7 @@ Scripts na raiz: `setup`, `content`, `mobile`, `mobile:tunel`, `test`, `typechec
 | P11 | Mascote vetorizado | Aprovado como PROVISÓRIO; base com corte reto |
 | P13 | Regra "todo item é EXEMPLO" | Sim: no PR do primeiro item real vira "item real só com rastreabilidade completa e verificação dentro da validade" |
 | P14 | Datas dos EXEMPLO | Ficam no ano 2099 |
+| P15 | Notificação do sistema | Não agora. Fase própria: local, opcional por compromisso, desligada por padrão, texto genérico na tela bloqueada. Expo Go: a confirmar |
 | — | Painel do curador | Em 30/11/2026 o responsável antecipou o painel web do curador (API, banco e painel), sem nenhum dado de aluno; altera a decisão 7 ("sem área administrativa"). Começa depois do merge da Fase 3 |
 | P12 | Selo "aguardando" | Confirmado: item real sem `verificado_em`, visível só em desenvolvimento e oculto em release. Criado o estado "Data a confirmar" (seção 2.3) |
 | D1–D6 | Desvios do design | Todos aprovados; cores medidas viram tokens oficiais; pares de contraste viram teste automático na Fase 1 |
@@ -347,7 +348,7 @@ Scripts na raiz: `setup`, `content`, `mobile`, `mobile:tunel`, `test`, `typechec
 
 | # | Pergunta | Recomendação |
 |---|---|---|
-| P15 | Lembrete por notificação do sistema (seção 10): implementar, quando e como? | Não agora. Numa fase própria depois da Fase 3 validada: só notificação **local**, opcional por compromisso, com texto genérico (sem o texto do estudante na tela bloqueada), testando primeiro no Expo Go |
+| — | Nenhuma | — |
 
 ---
 
@@ -409,4 +410,4 @@ Cuidados se for implementada:
 - Apagar ou editar o compromisso cancela ou reagenda o aviso; "Apagar meus dados" cancela todos.
 - Nunca agendar aviso a partir de data de item EXEMPLO, "data a confirmar", não verificado ou vencido.
 
-Pergunta P15 (seção 7.2).
+Decisão P15 (seção 7.1): fica para uma fase própria.

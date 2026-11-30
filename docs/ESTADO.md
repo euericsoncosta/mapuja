@@ -3,7 +3,7 @@
 Fonte única de verdade. Atualizado ao fim de cada fase. Última atualização: 2026-11-30.
 
 ## Fase atual
-**Fase 3 (planejamento local) entregue no PR da branch `claude/fase-3-planejamento`, aguardando seu teste no Android e o merge.** Depois do merge: Etapa P1 do painel web do curador.
+**Fase 3 (planejamento local) validada em Android real em 30/11/2026.** Em andamento: Etapa P1 do painel web do curador (API de conteúdo e banco).
 
 ## Pronto
 - Fases 0, 1 e 2 mescladas na `main`.
@@ -22,13 +22,13 @@ Fonte única de verdade. Atualizado ao fim de cada fase. Última atualização: 
 ## Validado em Android real
 - **Fase 1, em 30/11/2026** (`docs/TESTES-FASE-1.md`). Comandos de PowerShell do README funcionaram no Windows.
 - **Fase 2, em 30/11/2026** (`docs/TESTES-FASE-2.md`, commit testado `2184309`). P12 vista no aparelho junto com a Fase 2.
-- Fase 3: ainda não. Falta rodar `docs/TESTES-FASE-3.md` (inclui regressão das Fases 1 e 2, por causa da correção do React).
+- **Fase 3, em 30/11/2026** (`docs/TESTES-FASE-3.md`: passagem das escolhas da Fase 2, bloco A de regressão e bloco B; commit testado `2a9a6d1`).
+- **Correção do React duplicado validada em aparelho** junto com a Fase 3 (regressão das Fases 1 e 2 sem problemas).
 
 ## NÃO validado
-- Fase 3 inteira no aparelho, inclusive a passagem das escolhas da Fase 2 para a versão nova.
-- Rascunho de compromisso com data real: só teste automático (todo conteúdo ainda é EXEMPLO).
+- **Rascunho de compromisso com data real**: depende de item real; só teste automático.
 - **Ocultar "aguardando verificação" em release: SEM validação em aparelho**, porque ainda não existe build de release.
-- Notificação do sistema: não implementada (P15).
+- **Notificação local**: não implementada (P15: fica para uma fase própria).
 - Medidas (raios, espaçamentos, alturas): ainda ESTIMADAS.
 - Mascote: **provisório**. A origem das imagens de referência precisa ser confirmada com a equipe **antes de qualquer publicação em loja**.
 - Fonte: **ainda não definida**. Fonte do sistema; Outfit é candidata.
@@ -57,9 +57,10 @@ Fonte única de verdade. Atualizado ao fim de cada fase. Última atualização: 
 21. P14: datas dos itens EXEMPLO ficam no ano 2099.
 22. Tags: `fase-1-validada` no commit `08469c0`; `fase-2-validada` no commit `2184309` (criadas pelo responsável).
 23. Uma única cópia do React fixada na raiz (`overrides`), com teste automático.
+24. P15: notificação do sistema fica para uma fase própria: local, opcional por compromisso, desligada por padrão, texto genérico na tela bloqueada. Comportamento no Expo Go "a confirmar".
 
-## Perguntas abertas (detalhes em `docs/PLANO.md`, 7.2)
-- P15 Notificação do sistema para lembretes (seção 10 do PLANO)
+## Perguntas abertas
+- Nenhuma.
 
 ## Fases
-0 plano (aprovada) · 1 base (validada em Android) · 2 conteúdo (validada em Android) · 3 planejamento local (entregue, em teste) · P1–P3 painel do curador (próximo) · 4 API e conta · 5 dados reais e mapa
+0 plano (aprovada) · 1 base (validada em Android) · 2 conteúdo (validada em Android) · 3 planejamento local (validada em Android) · P1–P3 painel do curador (P1 em andamento) · 4 API e conta · 5 dados reais e mapa
