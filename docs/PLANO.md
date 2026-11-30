@@ -271,6 +271,7 @@ Os símbolos dourados têm contorno marinho; o nome na faixa é marinho sobre cr
 - Serve para bordado em uniforme, camiseta, carimbo e impressão em uma cor. Mesmos símbolos da versão com escudo; em Enfermagem só a lâmpada, como na referência.
 - Nomes longos (Segurança do Trabalho) ficam com letra menor para caber no arco.
 - Nome em arco: letras em curvas, fonte **Outfit** (SIL OFL 1.1), a mesma candidata da seção 3.4.
+- **Impressão (escolhida pelo responsável em 30/11/2026 para imprimir):** `design/brasoes/impressao/`, PDF A4 com um emblema por folha, ocupando a folha com margem de 12 mm: `brasoes-cursos-A4.pdf` (as 6 folhas) e um PDF por curso. Folha em pé, exceto Segurança do Trabalho, deitada por ser mais largo. PDF 100% vetorial; o vazado é branco, feito para papel branco.
 - **Falta decidir:** qual estilo vira o oficial (escudo, monocromático ou os dois para usos diferentes).
 
 ---
