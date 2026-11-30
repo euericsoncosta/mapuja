@@ -32,14 +32,29 @@ describe('textos sem os erros de digitação das imagens (D5)', () => {
 describe('texto branco nunca é usado no app (D1)', () => {
   it('nenhum estilo usa branco como cor de texto', () => {
     const regra = /color:\s*(cores\.branco|['"]#fff(fff)?['"]|['"]white['"])/i;
-    const achados = fontesApp.filter((p) => !p.includes(`${path.sep}tema${path.sep}`) && regra.test(fs.readFileSync(p, 'utf8')));
+    const achados = fontesApp.filter(
+      (p) => !p.includes(`${path.sep}tema${path.sep}`) && regra.test(fs.readFileSync(p, 'utf8')),
+    );
     expect(achados).toEqual([]);
   });
 });
 
 describe('sem rolagem horizontal', () => {
   it('nenhuma lista ou ScrollView usa horizontal', () => {
-    const achados = fontesApp.filter((p) => /\bhorizontal\b(\s*=\s*\{?\s*true)?/.test(fs.readFileSync(p, 'utf8').replace(/\/\/.*$/gm, '')));
+    const achados = fontesApp.filter((p) =>
+      /\bhorizontal\b(\s*=\s*\{?\s*true)?/.test(fs.readFileSync(p, 'utf8').replace(/\/\/.*$/gm, '')),
+    );
+    expect(achados).toEqual([]);
+  });
+});
+
+describe('privacidade: texto do estudante não entra em log', () => {
+  it('nenhum console.* no código do app', () => {
+    const achados = fontesApp.filter((p) => !p.includes('__tests__') && /\bconsole\.(log|info|warn|error|debug)\b/.test(fs.readFileSync(p, 'utf8')));
+    expect(achados).toEqual([]);
+  });
+  it('o app não faz chamada de rede (fetch/XMLHttpRequest)', () => {
+    const achados = fontesApp.filter((p) => !p.includes('__tests__') && /\b(fetch|XMLHttpRequest)\s*\(/.test(fs.readFileSync(p, 'utf8')));
     expect(achados).toEqual([]);
   });
 });

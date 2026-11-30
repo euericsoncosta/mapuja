@@ -45,6 +45,14 @@ npm run setup
 
 No fim deve aparecer `Conteúdo OK: 14 item(ns) (14 EXEMPLO)`.
 
+> **Reinstalar do zero** (quando um teste avisar que há cópias duplicadas do React, ou ao trocar de fase):
+>
+> ```powershell
+> Remove-Item -Recurse -Force node_modules, apps\mobile\node_modules -ErrorAction SilentlyContinue
+> ```
+>
+> e depois `npm run setup` de novo.
+
 ### 4. Abrir no celular
 
 Computador e celular na **mesma rede Wi-Fi**.
@@ -85,7 +93,7 @@ npm run typecheck
 | `npm run content` | valida `content/` e gera o conteúdo do app; mostra os erros, se houver |
 | `npm run mobile` | gera o conteúdo e abre o servidor do Expo (QR code) |
 | `npm run mobile:tunel` | o mesmo, em modo túnel |
-| `npm run test` | todos os testes automáticos |
+| `npm run test` | todos os testes automáticos (inclui o que impede cópias duplicadas do React) |
 | `npm run typecheck` | verificação de tipos do TypeScript |
 
 ## Estrutura

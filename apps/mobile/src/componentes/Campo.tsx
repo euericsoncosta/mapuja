@@ -12,12 +12,7 @@ export function Campo({ rotulo, rotuloOculto, ...resto }: Props) {
   return (
     <View style={styles.caixa}>
       {!rotuloOculto && <Text style={styles.rotulo}>{rotulo}</Text>}
-      <TextInput
-        accessibilityLabel={rotulo}
-        placeholderTextColor={cores.cinzaTexto}
-        style={styles.campo}
-        {...resto}
-      />
+      <TextInput accessibilityLabel={rotulo} placeholderTextColor={cores.cinzaTexto} style={styles.campo} {...resto} />
     </View>
   );
 }

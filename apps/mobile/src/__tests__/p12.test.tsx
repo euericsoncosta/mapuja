@@ -21,12 +21,15 @@ describe('P12, regra 1: "aguardando verificação" some em release', () => {
   ];
   it('em desenvolvimento aparece', () => {
     expect(itensVisiveis(itens, { desenvolvimento: true, hoje: '2026-12-01' }).map((i) => i.id)).toEqual([
-      'verificado', 'aguardando', 'exemplo',
+      'verificado',
+      'aguardando',
+      'exemplo',
     ]);
   });
   it('em release fica oculto; o resto continua', () => {
     expect(itensVisiveis(itens, { desenvolvimento: false, hoje: '2026-12-01' }).map((i) => i.id)).toEqual([
-      'verificado', 'exemplo',
+      'verificado',
+      'exemplo',
     ]);
   });
   it('aguardando nunca aparece como aberto, mesmo com data', () => {
@@ -54,7 +57,11 @@ describe('P12, regra 2: "data a confirmar"', () => {
 
 describe('situação do prazo', () => {
   it('aberto, em breve e encerrado só para item verificado', () => {
-    const comData = { ...base, inscricao_inicio: '2026-11-20T08:00:00-03:00', inscricao_fim: '2026-12-15T23:59:00-03:00' };
+    const comData = {
+      ...base,
+      inscricao_inicio: '2026-11-20T08:00:00-03:00',
+      inscricao_fim: '2026-12-15T23:59:00-03:00',
+    };
     expect(situacaoPrazo(comData, agora)).toBe('aberto');
     expect(situacaoPrazo(comData, new Date('2026-11-19T12:00:00-03:00'))).toBe('em_breve');
     expect(situacaoPrazo({ ...comData, validade_dias: 60 }, new Date('2026-12-16T00:00:00-03:00'))).toBe('encerrado');

@@ -10,7 +10,9 @@ export function trechos(linha: string): Trecho[] {
   return limpa
     .split(/(\*\*[^*]+\*\*)/g)
     .filter(Boolean)
-    .map((p) => (p.startsWith('**') && p.endsWith('**') ? { texto: p.slice(2, -2), negrito: true } : { texto: p, negrito: false }));
+    .map((p) =>
+      p.startsWith('**') && p.endsWith('**') ? { texto: p.slice(2, -2), negrito: true } : { texto: p, negrito: false },
+    );
 }
 
 export function interpretarMarkdown(md: string): Bloco[] {
@@ -23,7 +25,10 @@ export function interpretarMarkdown(md: string): Bloco[] {
   for (const bruta of md.replace(/\r\n?/g, '\n').split('\n')) {
     const linha = bruta.trim();
     const item = /^(-|\*|\d+\.)\s+(.*)$/.exec(linha);
-    if (!linha) { fecharParagrafo(); continue; }
+    if (!linha) {
+      fecharParagrafo();
+      continue;
+    }
     if (/^#{1,6}\s+/.test(linha)) {
       fecharParagrafo();
       blocos.push({ tipo: 'titulo', trechos: trechos(linha.replace(/^#{1,6}\s+/, '')) });

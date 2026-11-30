@@ -7,6 +7,8 @@ import { CabecalhoBusca } from '../../componentes/CabecalhoBusca';
 import { Chip } from '../../componentes/Chip';
 import { EstadoErro, EstadoVazio } from '../../componentes/Estados';
 import { Tela } from '../../componentes/Tela';
+import { useDados } from '../../dados/DadosContext';
+import { router } from 'expo-router';
 import { conteudo, itensVisiveis } from '../../conteudo';
 import {
   buscar,
@@ -34,6 +36,7 @@ const ICONES: Record<string, keyof typeof Ionicons.glyphMap> = {
 export default function Explorar() {
   const params = useLocalSearchParams<{ q?: string; categoria?: string }>();
   const { preferencias } = usePreferencias();
+  const { dados } = useDados();
   const [busca, setBusca] = useState(params.q ?? '');
   const [filtros, setFiltros] = useState<Filtros>({ ...FILTROS_VAZIOS, categoria: params.categoria ?? null });
 
@@ -49,10 +52,7 @@ export default function Explorar() {
     () => ordenarPorInteresse(itensVisiveis(conteudo.itens, { desenvolvimento: __DEV__ }), preferencias),
     [preferencias],
   );
-  const resultado = useMemo(
-    () => filtrar(buscar(base, busca, conteudo.categorias), filtros),
-    [base, busca, filtros],
-  );
+  const resultado = useMemo(() => filtrar(buscar(base, busca, conteudo.categorias), filtros), [base, busca, filtros]);
   const nomes = new Map(conteudo.categorias.map((c) => [c.id, c.nome]));
   const situacoesPresentes = new Set(base.map((i) => situacaoFiltro(i)));
   const opcoesSituacao = OPCOES_SITUACAO.filter((o) => situacoesPresentes.has(o.id) || filtros.situacao === o.id);
@@ -68,14 +68,28 @@ export default function Explorar() {
   if (conteudo.categorias.length === 0) {
     return (
       <Tela>
-        <EstadoErro mensagem="As categorias não foram carregadas." aoTentarDeNovo={limpar} rotuloAcao="Limpar filtros" />
+        <EstadoErro
+          mensagem="As categorias não foram carregadas."
+          aoTentarDeNovo={limpar}
+          rotuloAcao="Limpar filtros"
+        />
       </Tela>
     );
   }
 
   return (
     <Tela>
-      <CabecalhoBusca titulo="Explorar" subtitulo="Busca sem acento: “estagio” acha “Estágio”." busca={busca} aoBuscar={setBusca} />
+      <CabecalhoBusca
+        titulo="Explorar"
+        subtitulo="Busca sem acento: “estagio” acha “Estágio”."
+        busca={busca}
+        aoBuscar={setBusca}
+      />
+      <Chip
+        rotulo={`Meus salvos (${dados.salvos.length})`}
+        selecionado={false}
+        aoTocar={() => router.push('/salvos')}
+      />
 
       <Text accessibilityRole="header" style={texto.subtitulo}>
         Categorias
@@ -106,7 +120,12 @@ export default function Explorar() {
       </Text>
       <View style={styles.chips}>
         {ETAPAS.map((e) => (
-          <Chip key={e.id} rotulo={e.nome} selecionado={filtros.etapa === e.id} aoTocar={() => alternar('etapa', e.id)} />
+          <Chip
+            key={e.id}
+            rotulo={e.nome}
+            selecionado={filtros.etapa === e.id}
+            aoTocar={() => alternar('etapa', e.id)}
+          />
         ))}
       </View>
 
@@ -115,7 +134,12 @@ export default function Explorar() {
       </Text>
       <View style={styles.chips}>
         {opcoesSituacao.map((o) => (
-          <Chip key={o.id} rotulo={o.nome} selecionado={filtros.situacao === o.id} aoTocar={() => alternar('situacao', o.id)} />
+          <Chip
+            key={o.id}
+            rotulo={o.nome}
+            selecionado={filtros.situacao === o.id}
+            aoTocar={() => alternar('situacao', o.id)}
+          />
         ))}
       </View>
 
@@ -123,9 +147,7 @@ export default function Explorar() {
         <Text accessibilityLiveRegion="polite" style={[texto.corpo, styles.flex]}>
           {resultado.length === 1 ? '1 item' : `${resultado.length} itens`}
         </Text>
-        {algumFiltro ? (
-          <Chip rotulo="Limpar filtros" selecionado={false} aoTocar={limpar} />
-        ) : null}
+        {algumFiltro ? <Chip rotulo="Limpar filtros" selecionado={false} aoTocar={limpar} /> : null}
       </View>
 
       {resultado.length === 0 ? (

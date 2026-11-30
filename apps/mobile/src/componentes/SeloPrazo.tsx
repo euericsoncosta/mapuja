@@ -36,7 +36,11 @@ export function SeloPrazo(props: Props) {
   if (!rotulo) return null;
   const c = configPara(props.situacao);
   return (
-    <View accessible accessibilityLabel={`Prazo: ${rotulo}`} style={[styles.selo, { backgroundColor: c.fundo, borderColor: c.frente }]}>
+    <View
+      accessible
+      accessibilityLabel={`Prazo: ${rotulo}`}
+      style={[styles.selo, { backgroundColor: c.fundo, borderColor: c.frente }]}
+    >
       <Ionicons name={c.icone} size={18} color={c.frente} />
       <Text style={[styles.texto, { color: c.frente }]}>{rotulo}</Text>
     </View>

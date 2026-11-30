@@ -2,6 +2,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { ActivityIndicator, StyleSheet, Text, View } from 'react-native';
 import { cores, espaco, texto } from '../tema/tokens';
 import { Botao } from './Botao';
+import { Mascote } from './Mascote';
 
 export function EstadoCarregando({ mensagem = 'Carregando…' }: { mensagem?: string }) {
   return (
@@ -23,7 +24,7 @@ export function EstadoVazio({
 }) {
   return (
     <View style={styles.caixa}>
-      <Ionicons name="search" size={32} color={cores.marinho} accessibilityElementsHidden importantForAccessibility="no" />
+      <Mascote largura={88} />
       <Text style={[texto.subtitulo, styles.centro]}>{titulo}</Text>
       <Text style={[texto.secundario, styles.centro]}>{mensagem}</Text>
       {acao ? <Botao rotulo={acao.rotulo} variante="secundario" aoTocar={acao.aoTocar} /> : null}
@@ -42,7 +43,13 @@ export function EstadoErro({
 }) {
   return (
     <View style={styles.caixa}>
-      <Ionicons name="alert-circle" size={32} color={cores.erro} accessibilityElementsHidden importantForAccessibility="no" />
+      <Ionicons
+        name="alert-circle"
+        size={32}
+        color={cores.erro}
+        accessibilityElementsHidden
+        importantForAccessibility="no"
+      />
       <Text accessibilityRole="alert" style={[texto.subtitulo, styles.centro, { color: cores.erro }]}>
         Algo deu errado
       </Text>
@@ -54,20 +61,37 @@ export function EstadoErro({
 
 const MENSAGEM_SEM_CONEXAO = 'Sem conexão. O conteúdo salvo no aparelho continua disponível.';
 
-/** Aviso informativo: o conteúdo do app funciona sem internet. */
-export function AvisoSemConexao({ mensagem = MENSAGEM_SEM_CONEXAO }: { mensagem?: string }) {
+/** Aviso informativo em destaque. */
+export function AvisoInfo({
+  mensagem,
+  icone = 'information-circle',
+}: {
+  mensagem: string;
+  icone?: keyof typeof Ionicons.glyphMap;
+}) {
   return (
     <View style={styles.aviso} accessible accessibilityRole="alert" accessibilityLabel={mensagem}>
-      <Ionicons name="cloud-offline" size={20} color={cores.marinho} />
+      <Ionicons name={icone} size={20} color={cores.marinho} />
       <Text style={[texto.corpo, styles.flex]}>{mensagem}</Text>
     </View>
   );
 }
 
+/** Aviso informativo: o conteúdo do app funciona sem internet. */
+export function AvisoSemConexao({ mensagem = MENSAGEM_SEM_CONEXAO }: { mensagem?: string }) {
+  return <AvisoInfo mensagem={mensagem} icone="cloud-offline" />;
+}
+
 export function EmConstrucao({ tela, fase }: { tela: string; fase: string }) {
   return (
     <View style={styles.caixa}>
-      <Ionicons name="construct" size={32} color={cores.marinho} accessibilityElementsHidden importantForAccessibility="no" />
+      <Ionicons
+        name="construct"
+        size={32}
+        color={cores.marinho}
+        accessibilityElementsHidden
+        importantForAccessibility="no"
+      />
       <Text style={[texto.subtitulo, styles.centro]}>Em construção</Text>
       <Text style={[texto.secundario, styles.centro]}>
         {tela} chega na {fase}.

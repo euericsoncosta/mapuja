@@ -74,7 +74,10 @@ export function ordenarPorInteresse<T extends ItemConteudo>(itens: T[], p: Prefe
 /** Próximos prazos: itens com fim de inscrição no futuro, do mais próximo ao mais distante. */
 export function proximosPrazos<T extends ItemConteudo>(itens: T[], agora: Date = new Date(), limite = 3): T[] {
   return itens
-    .filter((i) => i.tipo !== 'guia' && !i.data_a_confirmar && i.inscricao_fim && Date.parse(i.inscricao_fim) > agora.getTime())
+    .filter(
+      (i) =>
+        i.tipo !== 'guia' && !i.data_a_confirmar && i.inscricao_fim && Date.parse(i.inscricao_fim) > agora.getTime(),
+    )
     .filter((i) => situacaoVerificacao(i) !== 'vencido')
     .sort((a, b) => Date.parse(a.inscricao_fim!) - Date.parse(b.inscricao_fim!))
     .slice(0, limite);
@@ -92,7 +95,11 @@ const INTERESSE_DA_CATEGORIA: Record<string, string> = {
 };
 
 /** Descoberta: primeira categoria (com itens) fora dos interesses do estudante; se não houver, a primeira com itens. */
-export function categoriaParaDescobrir(categorias: Categoria[], itens: ItemConteudo[], interesses: string[]): Categoria | null {
+export function categoriaParaDescobrir(
+  categorias: Categoria[],
+  itens: ItemConteudo[],
+  interesses: string[],
+): Categoria | null {
   const comItens = categorias.filter((c) => itens.some((i) => i.categoria === c.id));
   return comItens.find((c) => !interesses.includes(INTERESSE_DA_CATEGORIA[c.id] ?? c.id)) ?? comItens[0] ?? null;
 }

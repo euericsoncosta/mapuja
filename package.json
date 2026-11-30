@@ -13,9 +13,12 @@
     "mobile": "npm run content && npm run start -w apps/mobile",
     "mobile:tunel": "npm run content && npm run start -w apps/mobile -- --tunnel",
     "typecheck": "npm run content && npm run typecheck -w apps/mobile",
-    "test": "npm run content && node --test scripts/conteudo/importar.test.mjs && npm run test -w apps/mobile"
+    "test": "npm run content && node --test scripts/conteudo/importar.test.mjs scripts/verificar/dependencias.test.mjs && npm run test -w apps/mobile"
   },
   "devDependencies": {
     "js-yaml": "^4.3.2"
+  },
+  "overrides": {
+    "react": "19.3.0"
   }
 }
