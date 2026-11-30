@@ -137,7 +137,7 @@ Nada disso sai do aparelho até a Fase 4.
 ## 3. Tokens visuais
 
 Status de cada valor:
-- **EXTRAÍDO DA IMAGEM:** medido nos pixels das imagens de referência (`docs/referencia/`), pela mediana de uma área sem texto ou, em texto, pela mediana dos pixels mais escuros do traço.
+- **EXTRAÍDO DA IMAGEM (token oficial desde 30/11/2026):** medido nos pixels das imagens de referência (`docs/referencia/`), pela mediana de uma área sem texto ou, em texto, pela mediana dos pixels mais escuros do traço.
 - **AJUSTADO (Dn):** a cor da imagem reprova no contraste; o valor é a troca registrada em 3.3.1.
 - **PROPOSTO:** não existe nas imagens (erro, sucesso, selo EXEMPLO).
 - **DECIDIDO:** decisão do responsável. Se chegar o Figma ou o Canva, os valores EXTRAÍDOS são trocados pelos reais e passam a DECIDIDO.
@@ -225,20 +225,19 @@ Como as razões foram calculadas: luminância relativa de cada cor (fórmula da 
 
 ### 3.4 Tipografia
 
-- **Fonte do sistema** (Roboto no Android). Nenhum arquivo de fonte no repositório.
+- **Fonte do sistema** (Roboto no Android) na Fase 1 (DECIDIDO, P10). Nenhum arquivo de fonte no repositório. A Outfit fica como candidata; a decisão vem depois de ver o app no celular.
 - Motivo: a fonte das imagens **não foi identificada com segurança**. A mais parecida é a **Outfit** (Google Fonts, licença SIL Open Font License 1.1, que permite embutir em app): mesmo "a" de um andar, "M" de hastes retas e "j" com cauda curva. Mas o traço das imagens tem pontas arredondadas que a Outfit não tem, e nenhuma das 30 fontes comparadas por sobreposição (Outfit, Golos Text, Fredoka, Figtree, League Spartan, Poppins, Inter e outras) encaixou bem o bastante. Confiança: **baixa a média**. As imagens parecem geradas por ferramenta de imagem, e nesse caso pode não existir uma fonte real por trás do texto.
-- Se você quiser adotar a Outfit mesmo assim (P10), ela entra na Fase 1 com o arquivo `OFL.txt` ao lado, em `design/fontes/outfit/`.
 - Escala: título 28, subtítulo 20, corpo 16, legenda 14 (mínimo). Peso 700 para títulos.
 - `allowFontScaling` ligado em todo texto. Nenhuma altura fixa em contêiner com texto; teste manual a 150% e 200%.
 
 ### 3.5 Mascote e logo
 
 - **Uso autorizado pelo professor Ericson, responsável pelo projeto, em 30/11/2026** (logo e mascote, criação da equipe).
-- **Mascote: PROVISÓRIO: vetorizado da imagem**, até sua aprovação. Arquivos em `design/mascote/`: `mascote.svg` e `mascote@1x.png` (160 px), `@2x` (320 px), `@3x` (480 px), transparentes.
+- **Mascote: PROVISÓRIO: vetorizado da imagem. Aprovado como provisório em 30/11/2026 (P11)** para uso no app; oculto para leitor de tela e nunca como único portador de informação. A base do rosto termina em corte reto (sem degradê), para funcionar sobre qualquer fundo. Arquivos em `design/mascote/`: `mascote.svg` e `mascote@1x.png` (160 px), `@2x` (320 px), `@3x` (480 px), transparentes.
   - Origem: mascote da tela de login (`docs/referencia/telas-login-cadastro.png`), vetorizado com vtracer (licença MIT/Apache-2.0, usado só como ferramenta, não entra no app). As cores foram reduzidas à paleta da seção 3.1 antes do traçado; olhos, pupilas e brilhos foram ajustados a círculos medidos nos próprios pixels (centro e raio), sem redesenho.
   - SVG sem fundo, 8 caminhos e 8 círculos, cerca de 12 KB, `viewBox` recortado ao desenho, `aria-hidden="true"`.
   - Comparação lado a lado: `docs/comparacao-mascote-logo.png`.
-- **Logo:** não foi vetorizado como um todo. Ele é o mascote mais a palavra "Mapuja", e letras não são vetorizadas. No app, o logo será o componente `<Mascote />` mais o texto "Mapuja" em marinho, na fonte escolhida (hoje a do sistema).
+- **Logo (DECIDIDO):** mascote + a palavra "Mapuja" em texto. Não foi vetorizado como um todo. Ele é o mascote mais a palavra "Mapuja", e letras não são vetorizadas. No app, o logo será o componente `<Mascote />` mais o texto "Mapuja" em marinho, na fonte escolhida (hoje a do sistema).
 - No app, `<Mascote />` continua oculto para leitor de tela (`accessibilityElementsHidden`, `importantForAccessibility="no-hide-descendants"`).
 - Imagens de referência guardadas em `docs/referencia/` (só documentação; não entram no app).
 
@@ -307,14 +306,16 @@ Scripts na raiz (npm workspaces): `setup`, `content`, `mobile`, `test`. `api` s�
 | P7 | Fuso | America/Fortaleza; prazos guardados com fuso explícito e exibidos no formato brasileiro (seção 2.2) |
 | P8 | O que são "arquivos-fonte" | Os originais do design da equipe (seção 9) |
 | P6 | Cursos e Faculdades | Duas categorias separadas |
+| P10 | Fonte | Fonte do sistema na Fase 1; Outfit candidata, decisão depois de ver no celular |
+| P11 | Mascote vetorizado | Aprovado como PROVISÓRIO; base com corte reto |
+| D1–D6 | Desvios do design | Todos aprovados; cores medidas viram tokens oficiais; pares de contraste viram teste automático na Fase 1 |
 | P9 | Arquivos de design e autorização | Uso do logo e do mascote autorizado pelo professor Ericson, responsável pelo projeto, em 30/11/2026. Sem os originais, cores extraídas das imagens e mascote vetorizado (seção 3) |
 
 ### 7.2 Abertas
 
 | # | Pergunta | Recomendação |
 |---|---|---|
-| P10 | Fonte: ficar com a do sistema ou adotar a Outfit (OFL 1.1), que é parecida mas não idêntica (seção 3.4)? | Fonte do sistema na Fase 1; decidir a Outfit depois de ver o app no celular |
-| P11 | Aprovar o mascote vetorizado (`docs/comparacao-mascote-logo.png`)? | Aprovar como PROVISÓRIO, com as diferenças listadas na seção 9 |
+| — | Nenhuma pergunta aberta na Fase 0 | — |
 
 ---
 
@@ -337,8 +338,8 @@ Scripts na raiz (npm workspaces): `setup`, `content`, `mobile`, `test`. `api` s�
 |---|---|---|
 | 1 | Projeto do design (Figma ou Canva) com cores e medidas | **Não recebido.** Cores EXTRAÍDAS DA IMAGEM; medidas ESTIMADAS (seção 3). Se chegar, troca pelos valores reais (DECIDIDO) e recálculo do contraste |
 | 2 | Logo | **Não vetorizado como um todo**: é mascote + texto. Texto em fonte, não em curvas (seção 3.5) |
-| 3 | Mascote | **PROVISÓRIO: vetorizado da imagem**, em `design/mascote/`, aguardando aprovação (P11) |
-| 4 | Fonte tipográfica | **Não identificada com segurança.** Fonte do sistema; candidata Outfit (P10) |
+| 3 | Mascote | **PROVISÓRIO: vetorizado da imagem**, em `design/mascote/`, aprovado como provisório (P11) |
+| 4 | Fonte tipográfica | **Não definida.** Fonte do sistema na Fase 1; candidata Outfit (P10) |
 | 5 | Autorização de uso de logo e mascote | **Resolvido:** uso autorizado pelo professor Ericson, responsável pelo projeto, em 30/11/2026. A fonte segue a licença de quem a criou |
 
 ### 9.1 Fidelidade do mascote vetorizado
@@ -350,6 +351,6 @@ Medida sobrepondo o SVG renderizado à imagem original (fonte: 238 × 156 px, am
   - O sombreado cinza dentro do branco dos olhos e o degradê suave do corpo viraram cor chapada.
   - O aro escuro dos olhos é um círculo regular; no original ele é um pouco irregular e mais fino embaixo.
   - A borla do capelo ficou mais "ondulada" que a do original.
-  - A base do rosto (pêssego) termina num degradê, porque no original ela se funde com o título "Mapuja" e não tem borda definida.
+  - A base do rosto (pêssego) termina em corte reto; no original ela se funde com o título "Mapuja" e não tem borda definida.
   - O contorno esquerdo da cabeça tem pequenas ondulações que não existem no original.
 - Nenhuma deformação em olhos, contorno ou proporções acima de cerca de 1 px da imagem original; por isso o arquivo foi mantido como PROVISÓRIO em vez de descartado.
