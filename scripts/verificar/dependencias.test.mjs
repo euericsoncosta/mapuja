@@ -22,6 +22,7 @@ test('package-lock.json tem uma única cópia de react e react-native', () => {
 /** Procura pastas node_modules/<nome> instaladas, em qualquer profundidade. */
 function instaladas(nome) {
   const achados = [];
+  const vistos = new Set(); // caminho real: evita contar duas vezes a mesma pasta (links de workspace no Windows)
   const visitar = (dirNodeModules, escopo = '') => {
     let entradas;
     try { entradas = fs.readdirSync(dirNodeModules, { withFileTypes: true }); } catch { return; }
@@ -30,6 +31,9 @@ function instaladas(nome) {
       const p = path.join(dirNodeModules, e.name);
       if (e.isSymbolicLink()) continue; // workspaces (link para apps/...) são visitados pela raiz deles
       if (escopo + e.name === nome) {
+        const real = fs.realpathSync(p);
+        if (vistos.has(real)) continue;
+        vistos.add(real);
         const pj = path.join(p, 'package.json');
         if (fs.existsSync(pj)) achados.push(`${path.relative(RAIZ, p)}@${JSON.parse(fs.readFileSync(pj, 'utf8')).version}`);
       }

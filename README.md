@@ -2,6 +2,18 @@
 
 Aplicativo para estudantes reunirem informação confiável sobre ENEM, SISU, Prouni, UECE, olimpíadas, estágio, cursos e planejamento.
 
+## Comece por aqui
+
+Chegou agora no projeto? Leia **[`docs/GUIA-DA-EQUIPE.md`](docs/GUIA-DA-EQUIPE.md)**. Ele explica o que é o Mapuja, como rodar no Windows do zero, onde fica cada coisa, as regras e o fluxo de trabalho.
+
+Depois:
+- [`docs/ESTADO.md`](docs/ESTADO.md): onde o projeto está (fonte única de verdade)
+- [`docs/PLANO.md`](docs/PLANO.md): decisões fechadas, próximos passos e perguntas abertas
+- [`docs/TAREFAS.md`](docs/TAREFAS.md): tarefas pequenas para a equipe (comece pelas ⭐)
+- [`CONTRIBUTING.md`](CONTRIBUTING.md): fluxo de branch e PR
+- [`docs/PROMPT-BASE.md`](docs/PROMPT-BASE.md): texto para colar ao usar agente de IA
+
+Outros documentos:
 - Estado do projeto (fonte única de verdade): [`docs/ESTADO.md`](docs/ESTADO.md)
 - Plano: [`docs/PLANO.md`](docs/PLANO.md)
 - Roteiro de teste no celular: [`docs/TESTES-FASE-1.md`](docs/TESTES-FASE-1.md)
@@ -35,6 +47,10 @@ git clone https://github.com/euericsoncosta/mapuja.git
 
 ```powershell
 cd mapuja
+```
+
+```powershell
+git checkout main
 ```
 
 ### 3. Instalar dependências e gerar o conteúdo

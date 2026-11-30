@@ -1,12 +1,252 @@
-# Mapuja: plano (Fase 0)
+# Mapuja: plano
 
-Documento de planejamento. O estado do projeto fica só em `docs/ESTADO.md`.
+Documento de planejamento. O estado do dia a dia fica em `docs/ESTADO.md`. Para começar no projeto, leia antes `docs/GUIA-DA-EQUIPE.md`.
 
-Jornada: DESCOBRIR > ENTENDER > ESCOLHER > PLANEJAR.
+Jornada do estudante: DESCOBRIR > ENTENDER > ESCOLHER > PLANEJAR.
 Público: ensino fundamental, ensino médio e jovem adulto.
-Nome de trabalho: Mapuja. Sem identificador de pacote fixo e sem nome em loja até eu confirmar direitos.
+Nome de trabalho: Mapuja. Sem identificador de pacote fixo e sem nome em loja até o responsável confirmar direitos.
+
+Organização deste documento:
+- **Parte A. Onde estamos**
+- **Parte B. Próximos passos** (em ordem, com objetivo, entregas, aceite, dependências, riscos e esforço)
+- **Parte C. Decisões fechadas**
+- **Parte D. Perguntas abertas** (com quem decide)
+- **Parte E. Referência técnica** (seções 1 a 10: telas, conteúdo, visual, acessibilidade, pacotes, riscos, histórico de perguntas, design, notificação)
 
 ---
+
+## Parte A. Onde estamos (30/11/2026)
+
+### Pronto e integrado na `main`
+
+| Fase | O que entrega | Validada em Android real? |
+|---|---|---|
+| 0. Plano | Este plano, tokens visuais, desvios de contraste D1 a D6, mascote provisório | não se aplica (documento) |
+| 1. Base | Monorepo, app Expo SDK 58, tema único, componentes base, 4 abas, estados, importador de conteúdo | **Sim**, 30/11/2026 (commit `08469c0`) |
+| 2. Conteúdo | Primeiro acesso (etapa e interesses), Início, Explorar com filtros e busca sem acento, detalhe, 14 itens EXEMPLO | **Sim**, 30/11/2026 (commit `2184309`) |
+| 3. Planejamento local | Salvos, agenda, sugestão de compromisso, objetivos, "Apagar meus dados", esquema local versionado com migração | **Sim**, 30/11/2026 (commit `2a9a6d1`), com regressão das Fases 1 e 2 |
+
+Também validado em aparelho: comandos de PowerShell do README no Windows; correção do React duplicado; selos de P12 ("Data a confirmar" e "Aguardando verificação" em desenvolvimento).
+
+### Ainda NÃO validado em aparelho
+
+- Ocultar "aguardando verificação" em **build de release** (ainda não existe build de release; só teste automático).
+- Rascunho de compromisso com **data real** (depende do primeiro item real; só teste automático).
+- Notificação local (não implementada).
+- Medidas visuais (raios, espaçamentos, alturas): ainda **ESTIMADAS**.
+
+### Iniciado e NÃO integrado
+
+- Branch `claude/p1-api-conteudo`: rascunho interrompido da Etapa P1 (pacote compartilhado `packages/conteudo`, esquema Prisma e migração inicial). Não revisado. Ver `apps/api/README.md` nesse branch e a pergunta D3.
+
+### Conteúdo
+
+Todo o conteúdo do app é **EXEMPLO** (fictício, datas em 2099, links `example.org`). Nenhum item real foi cadastrado.
+
+---
+
+## Parte B. Próximos passos (ordem recomendada)
+
+Ordem e motivo:
+
+1. **Boas primeiras tarefas** (`docs/TAREFAS.md`): a equipe conhece o código com risco baixo antes de mexer em servidor.
+2. **Painel web do curador (P1, P2, P3), uso local**: o app só tem valor com conteúdo real verificado, e o curador precisa de uma ferramenta melhor que editar arquivos. P1 vem antes de P2 (o painel precisa da API) e P3 por último (o app só lê da API quando ela existir).
+3. **Rascunhos de conteúdo para verificação do curador**: com o painel pronto, existe onde revisar rascunhos com segurança (marca `[CONFIRMAR NA FONTE]` bloqueia a publicação).
+4. **Notificação local**: melhora o lembrete, mas só faz sentido quando houver prazos reais na agenda.
+5. **Conta de estudante**: só depois da revisão jurídica (dados de menores, LGPD).
+6. **Oportunidades reais e mapa**: dependem de fonte de dados confiável e de provedor de mapa aprovado.
+
+Esforço: **ESTIMATIVA** do assistente, em semanas de trabalho de uma equipe pequena de alunos com orientação. Serve para comparar passos, não como prazo.
+
+### B1. Boas primeiras tarefas
+
+- **Objetivo:** cada aluno roda o projeto, entende a estrutura e faz um PR pequeno aprovado.
+- **Entregar:** as tarefas marcadas como "boa primeira tarefa" em `docs/TAREFAS.md`.
+- **Aceite:** cada aluno com pelo menos 1 PR aprovado; `npm run test` e `npm run typecheck` verdes na `main`.
+- **Dependências:** proteção da `main` configurada (`docs/CONFIGURAR-GITHUB.md`).
+- **Riscos:** baixo.
+- **Esforço:** 1 semana (ESTIMATIVA).
+
+### B2. Painel web do curador (etapas P1, P2 e P3)
+
+- **Objetivo:** o conteúdo passa a ser cadastrado, verificado e publicado por um painel web, com a API e o banco como fonte de verdade. Uso **apenas local**; nada é publicado na internet.
+- **Entregar, aceite e regras:** o texto integral do pedido do responsável está abaixo (B2.1). As etapas são P1 (API e banco), P2 (painel) e P3 (app lendo da API); ao fim de cada uma, PR sem merge e parada para revisão.
+- **Dependências:** B1; Docker Desktop instalado no Windows do responsável; decisão D3 (aproveitar ou não o rascunho da P1).
+- **Riscos:**
+  - segurança do login (senha, sessão, limite de tentativas);
+  - um painel aberto na internet sem proteção (por isso só local);
+  - o app parar de funcionar offline (P3 precisa manter o pacote embutido);
+  - publicar item sem verificação (as regras de publicação precisam de teste).
+- **Esforço:** P1 3 a 4 semanas, P2 3 a 4 semanas, P3 2 a 3 semanas (ESTIMATIVA).
+
+#### B2.1 Pedido integral do responsável (painel web do curador)
+
+> Texto enviado pelo responsável, copiado sem alteração para a equipe não depender da conversa original.
+
+```
+PAINEL WEB DO CURADOR (com API e banco)
+Decisão minha: o conteúdo passa a ser alimentado por um painel web. Isso antecipa a parte de CONTEÚDO da Fase 4. Conta de estudante continua fora: nenhum dado de aluno é criado aqui.
+Três etapas. Ao fim de cada uma, PARE e aguarde. Branch por etapa, PR sem merge.
+
+ARQUITETURA
+- apps/api: Node, Express em MVC (routes, controllers, services, models), TypeScript, PostgreSQL com Prisma, Docker Compose para o banco local.
+- apps/painel: aplicação web separada do app do estudante. Proponha a tecnologia (preferência: React com Vite e TypeScript) e justifique. Nenhum código do painel entra no pacote do app.
+- O banco passa a ser a fonte de verdade do conteúdo. Os arquivos de content/ viram carga inicial e cópia de segurança (comando de exportar do banco para arquivos).
+- As regras de validação do importador são reaproveitadas pela API, em um pacote compartilhado, sem duplicar lógica.
+
+ETAPA P1: API DE CONTEÚDO E BANCO
+- Modelo: conteúdo, categoria, curador, sessão, registro de auditoria. Estados: rascunho, publicado, arquivado. Campos de rastreabilidade (fonte_url, verificado_em, validade_dias, exemplo, data a confirmar).
+- Rotas públicas, só leitura: listar e detalhar conteúdo publicado, catálogos, e sincronização incremental (alterados e removidos desde um carimbo, com versão do esquema).
+- Rotas do curador, autenticadas: criar, editar, publicar, renovar verificação, arquivar, fila de revisão (vencidos e a vencer), auditoria.
+- Regras: publicar exige fonte e verificação dentro da validade; item vencido nunca sai como aberto; item com marca [CONFIRMAR NA FONTE] não publica; rascunho nunca aparece nas rotas públicas.
+- Login do curador: sem cadastro público. Curador é criado por comando no servidor. Senha com hash forte (argon2 ou scrypt), limite de tentativas, sessão com expiração, saída de todas as sessões, mensagens que não revelam se o e-mail existe.
+- Segurança: validação de entrada em toda rota, formato único de erro, CORS restrito, cabeçalhos de segurança, limite de requisições, segredos só em variáveis de ambiente, nenhum segredo no repositório.
+- Carga inicial a partir de content/ e comando de exportação de volta para arquivos.
+- Testes: autenticação, permissões (rota de curador sem login responde 401), regras de publicação, sincronização com item removido, auditoria. Documentação das rotas em docs/API.md.
+
+ETAPA P2: PAINEL WEB
+- Login, visão geral por categoria e estado, fila de trabalho por urgência, lista com busca e filtros.
+- Formulário de criar e editar por tipo, com validação na hora, ajuda nos campos e pré-visualização de como aparece no app.
+- Botão "Abrir fonte" e botão "Confirmei na fonte hoje" (bloqueado enquanto houver marca pendente). Publicar e arquivar pedem confirmação.
+- Histórico de alterações de cada item.
+- O painel nunca busca nem sugere dado real por conta própria.
+- Funciona em notebook e celular, navegável por teclado, contraste adequado.
+- Testes dos fluxos principais e roteiro manual de 15 minutos.
+
+ETAPA P3: APP LENDO DA API
+- O app continua funcionando offline: leva um pacote de conteúdo embutido e, havendo conexão, sincroniza e guarda no aparelho.
+- Sem conexão ou com servidor fora do ar, mostra o último conteúdo guardado e a data da última atualização. Nunca tela vazia por falha de rede.
+- Endereço da API por configuração de ambiente. Versão de esquema incompatível mostra aviso claro para atualizar o app.
+- Salvos, agenda e objetivos do estudante continuam só no aparelho.
+- Testes: primeira abertura sem rede, sincronização, item removido, servidor fora do ar.
+
+AMBIENTE
+- Tudo roda no meu Windows com comandos da raiz: npm run banco (sobe o Docker), npm run api, npm run painel, npm run mobile. README atualizado para PowerShell.
+- Nesta tarefa NÃO publique nada na internet. Rode só em ambiente local.
+
+HOSPEDAGEM (só documentar)
+Em docs/HOSPEDAGEM.md, liste o que é necessário para colocar API, banco e painel no ar (domínio, HTTPS, cópia de segurança do banco, monitoramento), com opções e riscos. Não pesquise preços nem afirme valores; deixe a comparação de custo para eu preencher. A decisão é minha.
+
+REGRAS
+Dependência nova só com necessidade e licença justificadas. Sem force push. Não fixar identificador de pacote. Nada é "validado" sem meu teste. Não invente resultado. Atualize docs/ESTADO.md ao fim de cada etapa.
+
+RELATÓRIO POR ETAPA
+O que foi criado, saída real dos testes, comandos para eu rodar, o que não foi verificado, perguntas com recomendação.
+```
+
+Complementos do responsável dados depois, que também valem:
+- Se não houver Docker nem PostgreSQL no ambiente de quem desenvolve, dizer exatamente quais testes não rodaram e dar os comandos para rodar no Windows com Docker. Não marcar como passando o que não foi executado.
+- No README, documentar que, para o celular acessar a API na etapa P3, celular e computador precisam estar na mesma rede e o app deve apontar para o **IP do computador**, não para `localhost`.
+- Ao terminar a P1, parar; não iniciar a P2 sem aprovação.
+
+#### B2.2 Proposta técnica para a P1 (do assistente, NÃO decidida)
+
+Ponto de partida para a equipe discutir com o responsável:
+- **Sessão do curador:** cookie `HttpOnly`, `SameSite=Strict`, `Secure` fora do ambiente local; token aleatório de 32 bytes, guardado no banco só como hash SHA-256; expiração de 8 horas; "sair de todas" revoga todas as sessões.
+- **Senha:** `scrypt` nativo do Node (sem dependência extra), com sal aleatório e comparação em tempo constante. Para e-mail inexistente, fazer o mesmo cálculo, para a resposta levar o mesmo tempo.
+- **Bloqueio:** 5 falhas bloqueiam a conta por 15 minutos. A mensagem é sempre "E-mail ou senha incorretos." Também há limite de tentativas de login por IP.
+- **Sincronização:** `GET /api/v1/sync?desde=<carimbo>` devolve `versao_esquema`, `carimbo`, `alterados` (itens publicados com alteração desde o carimbo) e `removidos` (ids arquivados desde o carimbo).
+- **Item EXEMPLO:** publicação controlada por variável de ambiente (`PUBLICAR_EXEMPLO`), ligada só em desenvolvimento (pergunta D4).
+- **Formato único de erro:** `{ "erro": { "codigo": "...", "mensagem": "...", "detalhes": [{ "campo": "...", "mensagem": "..." }] } }`.
+
+### B3. Rascunhos de conteúdo para verificação do curador
+
+- **Objetivo:** acelerar o cadastro de conteúdo real. Rascunhos chegam ao painel com a marca `[CONFIRMAR NA FONTE]` em todo dado não conferido, e **só o curador** confirma na fonte e publica.
+- **Entregar, aceite e regras:** **A DEFINIR.** O texto integral do pedido do responsável sobre rascunhos de conteúdo **não está neste repositório nem no histórico disponível ao assistente**. O responsável precisa colar esse texto aqui, na seção B3.1 (pergunta D1).
+- **O que já está decidido e vale:**
+  - item com marca `[CONFIRMAR NA FONTE]` não publica;
+  - o painel nunca busca nem sugere dado real por conta própria;
+  - ninguém inventa dado real.
+- **Dependências:** B2 (P1 e P2).
+- **Riscos:** rascunho com dado errado ser publicado. Isso é mitigado pela marca obrigatória e pela confirmação do curador.
+- **Esforço:** a definir quando o texto existir (ESTIMATIVA impossível sem o escopo).
+
+#### B3.1 Pedido integral do responsável (rascunhos de conteúdo)
+
+**PENDENTE:** o responsável cola aqui o texto original.
+
+### B4. Notificação local
+
+- **Objetivo:** avisar o estudante de compromissos por notificação do sistema.
+- **Entregar:** os termos decididos em P15 e o detalhe da seção 10 da Parte E:
+  - só notificação local;
+  - opcional por compromisso e desligada por padrão;
+  - texto genérico na tela bloqueada;
+  - cancelar ao apagar ou editar;
+  - nunca a partir de data de EXEMPLO, "data a confirmar", item não verificado ou vencido.
+- **Aceite:** testes automáticos do agendamento e do cancelamento; roteiro manual em aparelho, incluindo permissão negada e reinício do aparelho.
+- **Dependências:** B2 (P3) e itens reais com data, para o teste fazer sentido. Confirmar se notificação local funciona no Expo Go com SDK 58. Se não funcionar, é preciso *development build*.
+- **Riscos:** permissões do Android 13+; alarmes atrasados; texto pessoal aparecendo na tela bloqueada.
+- **Esforço:** 1 a 2 semanas (ESTIMATIVA).
+
+### B5. Conta de estudante
+
+- **Objetivo:** salvar e sincronizar salvos, agenda e objetivos entre aparelhos.
+- **Entregar:** só o que a decisão 3 permite (apelido, e-mail, senha, ano de nascimento, interesses), **depois da revisão jurídica**.
+- **Aceite:**
+  - parecer jurídico aprovado;
+  - consentimento adequado para menores;
+  - exportação e exclusão de conta;
+  - nada de nome completo, CPF, endereço ou localização precisa.
+- **Dependências:** revisão jurídica (pergunta D8); B2.
+- **Riscos:** altos (LGPD, dados de menores, vazamento).
+- **Esforço:** 4 semanas ou mais, depois da revisão (ESTIMATIVA).
+
+### B6. Oportunidades reais e mapa
+
+- **Objetivo:** oportunidades com dado real e, se houver dados e provedor aprovado, um mapa.
+- **Entregar:** a definir com o responsável. O mapa nunca usa a localização precisa do estudante sem consentimento.
+- **Dependências:** B2, fonte de dados confiável e provedor de mapa aprovado (licença e custo decididos pelo responsável).
+- **Riscos:** dado desatualizado; custo e licença do mapa; privacidade da localização.
+- **Esforço:** 4 semanas ou mais (ESTIMATIVA).
+
+---
+
+## Parte C. Decisões fechadas
+
+Não reabrir sem o responsável. Detalhes na Parte E e no histórico (seção 7).
+
+| # | Decisão |
+|---|---|
+| C1 | Monorepo: `apps/mobile` (Expo, TypeScript, Expo Router); `apps/api` (Express em MVC, Prisma, PostgreSQL, Docker Compose); `apps/painel` (web, separado do app) |
+| C2 | Conta de estudante opcional e só depois da revisão jurídica. Todo conteúdo funciona sem login e offline |
+| C3 | Menores: nunca nome completo, CPF, endereço ou localização precisa. Painel e API não criam nenhum dado de aluno |
+| C4 | Conteúdo com rastreabilidade (`fonte_url`, `origem_referencia`, `verificado_em`, `responsavel_cadastro`, `validade_dias`). Não verificado = EXEMPLO. EXEMPLO, aguardando ou vencido nunca aparecem como aberto. Ninguém inventa dado real. Curador: o responsável |
+| C5 | Banco passa a ser a fonte de verdade do conteúdo quando o painel existir; `content/` vira carga inicial e cópia de segurança |
+| C6 | Navegação: 4 abas (Início, Explorar, Agenda, Perfil), busca no topo, Salvos a no máximo 2 toques, sem menu lateral |
+| C7 | Acessibilidade: contraste 4,5:1 (texto) e 3:1 (texto grande, ícones, limites) com teste automático; fonte a 150%; TalkBack; alvos de 48 dp; sem rolagem horizontal |
+| C8 | Tema único. Texto sobre laranja sempre marinho (nunca branco). Botão laranja com contorno marinho. Cores medidas nas imagens são os tokens oficiais |
+| C9 | Sem mapa, push e API do governo nas primeiras fases. O "sem área administrativa" foi alterado pelo responsável em 30/11/2026 (painel do curador antecipado) |
+| C10 | P12: "Aguardando verificação" só em desenvolvimento, oculto em release; "Data a confirmar" sem data inventada, nunca aberto |
+| C11 | Interesses e etapa só ordenam; nunca escondem conteúdo |
+| C12 | Fuso America/Fortaleza; prazos com fuso explícito; datas no formato brasileiro |
+| C13 | Dados do estudante só no aparelho, em esquema versionado com migração testada |
+| C14 | Fonte do sistema (Outfit é só candidata); mascote provisório, oculto para leitor de tela |
+| C15 | Notificação local: só em fase própria, nos termos de P15 |
+| C16 | Uma única cópia do React, fixada na raiz, com teste automático |
+| C17 | Fluxo: branch por tarefa, PR com revisão do professor, sem push direto na `main`, sem force push. Nada é "validado" sem teste em aparelho |
+
+---
+
+## Parte D. Perguntas abertas
+
+| # | Pergunta | Quem decide | Recomendação |
+|---|---|---|---|
+| D1 | Texto integral do pedido sobre "rascunhos de conteúdo" (B3.1) | Responsável (colar o texto) | Colar antes de iniciar B3 |
+| D2 | O branch padrão do GitHub é `claude/compassionate-knuth-ol57yc` (Fase 0), não a `main`. Trocar para `main`? | Responsável | Sim, antes da equipe clonar (ver `docs/CONFIGURAR-GITHUB.md`) |
+| D3 | Aproveitar o rascunho da P1 (branch `claude/p1-api-conteudo`) ou recomeçar? | Responsável, ouvindo a equipe | Aproveitar o pacote `packages/conteudo` (testado pelo importador) por um PR revisado; revisar o esquema Prisma antes de usar |
+| D4 | Permitir publicar itens EXEMPLO no servidor? | Responsável | Só em desenvolvimento (`PUBLICAR_EXEMPLO=true` local; desligado em produção) |
+| D5 | Hospedagem de API, banco e painel (`docs/HOSPEDAGEM.md`, a escrever na P1) | Responsável | Só depois de P1 a P3 validadas localmente |
+| D6 | Origem e direitos das imagens de referência e do mascote antes de qualquer loja | Responsável, com a equipe de design | Confirmar por escrito |
+| D7 | Adotar a fonte Outfit | Responsável | Decidir vendo o app no celular |
+| D8 | Revisão jurídica para conta de estudante | Responsável (com assessoria jurídica) | Antes de qualquer código de conta |
+| D9 | Identificador de pacote e nome na loja | Responsável | Só depois de verificar disponibilidade e direitos |
+
+---
+
+## Parte E. Referência técnica
+
+As seções abaixo são o detalhe técnico construído nas Fases 0 a 3.
 
 ## 1. Telas
 
@@ -320,7 +560,9 @@ Scripts na raiz: `setup`, `content`, `mobile`, `mobile:tunel`, `test`, `typechec
 
 ---
 
-## 7. Perguntas e respostas
+## 7. Histórico de perguntas e respostas (Fases 0 a 3)
+
+Perguntas abertas atuais: Parte D.
 
 ### 7.1 Respondidas (revisão da Fase 0)
 
