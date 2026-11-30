@@ -1,7 +1,11 @@
-# apps/api (esqueleto vazio)
+# apps/api: RASCUNHO INCOMPLETO da Etapa P1 (não revisado)
 
-Reservado para a API do Mapuja, que só começa na **Fase 4**, depois da aprovação do responsável e da revisão jurídica.
+Este branch (`claude/p1-api-conteudo`) foi interrompido no início da Etapa P1, por decisão do responsável (passagem do projeto para a equipe).
 
-Planejado (docs/PLANO.md, decisão 1): Node + Express em MVC (`routes`, `controllers`, `services`, `models`), PostgreSQL com Prisma, Docker Compose para o banco local.
+O que existe aqui:
+- `packages/conteudo`: regras de validação do conteúdo extraídas do importador para um pacote compartilhado (o importador `npm run content` já usa este pacote; os testes do importador passam).
+- `apps/api/prisma/schema.prisma` e a primeira migração (`prisma/migrations/`): conteúdo, categoria, curador, sessão, registro de auditoria.
+- Dependências da API instaladas (Express 5, Prisma 7.10.1 com adaptador `pg`, zod, helmet, cors, express-rate-limit; testes com tsx e supertest).
 
-Nesta fase não há código, banco, conta nem Docker. Esta pasta não é um workspace npm ainda.
+O que NÃO existe: rotas, controllers, services, autenticação, Docker Compose, carga inicial, exportação, testes da API, docs/API.md.
+Nada aqui foi revisado nem testado além do importador. Ver docs/PLANO.md ("Próximos passos") e docs/TAREFAS.md na main.

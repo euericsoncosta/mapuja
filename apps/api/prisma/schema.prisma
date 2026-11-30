@@ -1,0 +1,103 @@
+// Banco do conteúdo do Mapuja (fonte de verdade do conteúdo).
+// NÃO guarda nenhum dado de estudante: salvos, agenda e objetivos ficam só no aparelho.
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum EstadoConteudo {
+  rascunho
+  publicado
+  arquivado
+}
+
+model Categoria {
+  id        String     @id
+  nome      String
+  ordem     Int
+  conteudos Conteudo[]
+}
+
+model Conteudo {
+  id                  String         @id
+  estado              EstadoConteudo @default(rascunho)
+  tipo                String
+  categoriaId         String
+  categoria           Categoria      @relation(fields: [categoriaId], references: [id])
+  titulo              String
+  resumo              String
+  publico             String[]
+  interesses          String[]
+  exemplo             Boolean
+  fonteUrl            String?
+  fonteNome           String?
+  origemReferencia    String?
+  /// Data da última verificação, AAAA-MM-DD.
+  verificadoEm        String?
+  responsavelCadastro String?
+  validadeDias        Int
+  dataAConfirmar      Boolean        @default(false)
+  /// Data e hora com fuso explícito (ISO 8601), como no arquivo.
+  inscricaoInicio     String?
+  inscricaoFim        String?
+  local               Json?
+  etapas              String[]
+  requisitos          String[]
+  destaque            Boolean        @default(false)
+  corpo               String
+  versao              Int            @default(1)
+  criadoEm            DateTime       @default(now())
+  atualizadoEm        DateTime       @updatedAt
+  publicadoEm         DateTime?
+  /// Quando o item deixou de ser público (arquivado). Usado na sincronização.
+  removidoEm          DateTime?
+  auditoria           RegistroAuditoria[]
+
+  @@index([estado, atualizadoEm])
+  @@index([estado, removidoEm])
+}
+
+model Curador {
+  id           String              @id @default(uuid())
+  email        String              @unique
+  nome         String
+  senhaHash    String
+  ativo        Boolean             @default(true)
+  falhasLogin  Int                 @default(0)
+  bloqueadoAte DateTime?
+  criadoEm     DateTime            @default(now())
+  sessoes      Sessao[]
+  registros    RegistroAuditoria[]
+}
+
+model Sessao {
+  id         String    @id @default(uuid())
+  /// SHA-256 do token; o token em si nunca é guardado.
+  tokenHash  String    @unique
+  curadorId  String
+  curador    Curador   @relation(fields: [curadorId], references: [id], onDelete: Cascade)
+  criadaEm   DateTime  @default(now())
+  expiraEm   DateTime
+  revogadaEm DateTime?
+
+  @@index([curadorId])
+}
+
+model RegistroAuditoria {
+  id         BigInt    @id @default(autoincrement())
+  criadoEm   DateTime  @default(now())
+  curadorId  String?
+  curador    Curador?  @relation(fields: [curadorId], references: [id], onDelete: SetNull)
+  acao       String
+  conteudoId String?
+  conteudo   Conteudo? @relation(fields: [conteudoId], references: [id])
+  detalhes   Json?
+
+  @@index([conteudoId, criadoEm])
+  @@index([criadoEm])
+}
